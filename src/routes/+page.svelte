@@ -310,7 +310,7 @@
 
 
   {#if homeRepair}
-    <section class="section home-repair-example" aria-labelledby="home-repair-heading">
+    <section class="section section-effect home-repair-example" aria-labelledby="home-repair-heading">
       <div class="home-repair-intro">
         <p class="eyebrow">A repair from the work log</p>
         <h2 id="home-repair-heading">A broken visitor form, traced to script timing.</h2>
