@@ -3,14 +3,13 @@
   import Hero from "$lib/components/Hero.svelte";
   import Breadcrumbs from "$lib/components/Breadcrumbs.svelte";
   import SectionHeading from "$lib/components/SectionHeading.svelte";
-  import CtaBand from "$lib/components/CtaBand.svelte";
   import FaqList from "$lib/components/FaqList.svelte";
   import RecentFixesCarousel from "$lib/components/RecentFixesCarousel.svelte";
   import HomepageProblemTabs from "$lib/components/HomepageProblemTabs.svelte";
   import HomepageSkillsTabs from "$lib/components/HomepageSkillsTabs.svelte";
   import { faqs } from "$lib/data/faqs.js";
   import { staticHeroImages } from "$lib/data/hero-images.js";
-  import { blogCategoryMap, blogPosts, blogUrl } from "$lib/data/content.js";
+  import { blogCategoryMap, blogPosts, blogUrl, fixNotes, fixNoteUrl } from "$lib/data/content.js";
   import { formatContentDate, publishedDateForUrl } from "$lib/data/content-dates.js";
   import { locationPages, locationUrl } from "$lib/data/locations.js";
   import { breadcrumbSchema, faqSchema, organizationSchema, schemaList, serviceCatalogFromPages, websiteSchema } from "$lib/data/schema.js";
@@ -51,28 +50,7 @@
     breadcrumbSchema(breadcrumbs, "/"),
     faqSchema(homepageFaqs)
   );
-  const proofSignals = [
-    {
-      label: "10+ years",
-      title: "Website, WordPress, and SEO implementation experience",
-      copy: "Practical support for existing sites, agency overflow, technical cleanup, and launch work."
-    },
-    {
-      label: "WordPress, Shopify, custom",
-      title: "CMS and front-end development coverage",
-      copy: "Theme, plugin, Liquid, JavaScript, CSS, templates, APIs, and production debugging."
-    },
-    {
-      label: "SEO + development",
-      title: "Technical SEO changes that actually ship",
-      copy: "Schema, redirects, headings, crawl fixes, internal links, and page structure handled in the site."
-    },
-    {
-      label: "Direct developer access",
-      title: "No account-manager handoff",
-      copy: "Send the URL, symptom, audit note, or task list directly to the person doing the work."
-    }
-  ];
+  const homeRepair = fixNotes.find(note => note.slug === "repaired-recaptcha-loading-without-disabling-page-optimization");
 
   const problemRoutes = [
     {
@@ -327,32 +305,34 @@
 
   <Breadcrumbs items={breadcrumbs} />
 
+
+
+
+
+  {#if homeRepair}
+    <section class="section home-repair-example" aria-labelledby="home-repair-heading">
+      <div class="home-repair-intro">
+        <p class="eyebrow">A repair from the work log</p>
+        <h2 id="home-repair-heading">A broken visitor form, traced to script timing.</h2>
+        <a class="text-link" href={fixNoteUrl(homeRepair.slug)} title={`Read the ${homeRepair.title} repair and verification checks`}>Read the repair and checks</a>
+      </div>
+      <dl class="home-repair-comparison">
+        <div><dt>Before</dt><dd>{homeRepair.problemSummary}</dd></div>
+        <div><dt>After</dt><dd>{homeRepair.resultSummary}</dd></div>
+      </dl>
+    </section>
+  {/if}
+
+  <HomepageProblemTabs items={problemRoutes} showImages={false} />
+
+  <RecentFixesCarousel />
+
   <section class="section split-section home-ai-review-section section-effect section-effect--signals section-effect--low">
     <div><SectionHeading eyebrow="AI Development Oversight" h2="Build With AI. Ship With an Engineer." body="Already building with Codex, Claude Code, Cursor, or another AI tool? Get human review of the code, the system around it, and the checks your next release needs." /><a class="button button-primary" href="/ai-development-oversight/">Explore AI Development Oversight</a></div>
     <div class="summary-copy-panel home-ai-review-panel"><h3>Have something ready for review?</h3><p>Start with a focused code review, pre-launch website QA, or ongoing oversight for your team. You receive findings and a practical next step within an agreed scope.</p><a class="text-link" href="/ai-development-oversight/ai-code-review/">See what an AI code review covers</a></div>
   </section>
 
-  <section class="section soft-section section-effect section-effect--signals section-effect--low" aria-label="The Web Guy proof signals">
-    <div class="cluster-grid">
-      {#each proofSignals as signal}
-        <article class="cluster-panel">
-          <span>{signal.label}</span>
-          <h3>{signal.title}</h3>
-          <p>{signal.copy}</p>
-        </article>
-      {/each}
-    </div>
-  </section>
 
-  <HomepageProblemTabs items={problemRoutes} />
-
-  <CtaBand
-    heading="Need web work handled without babysitting?"
-    copy="Send the URL, what is broken or needed, and the outcome you want. The reply can start with the most useful next step."
-    label="Get a Free Quote"
-    secondaryLabel="View Services"
-    secondaryHref="/services/"
-  />
 
   <section class="section home-blog-section section-effect section-effect--hex section-effect--medium">
     <div class="home-blog-heading">
@@ -376,9 +356,12 @@
     </div>
   </section>
 
-  <HomepageSkillsTabs items={homepageSkills} />
+  <details class="home-technical-details">
+    <summary>Want to see the technical skills behind the work?</summary>
+    <HomepageSkillsTabs items={homepageSkills} />
+  </details>
 
-  <RecentFixesCarousel />
+
 
   <section class="section split-section local-remote-section section-effect section-effect--grid section-effect--low">
     <div>
@@ -457,6 +440,15 @@
     margin-top: 20px;
   }
 
+  .home-repair-example { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(30px, 5vw, 72px); border-block: 1px solid var(--line); }
+  .home-repair-intro h2 { max-width: 19ch; margin-bottom: 28px; }
+  .home-repair-comparison { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .home-repair-comparison > div { padding-left: 22px; border-left: 2px solid var(--accent-dark); }
+  .home-repair-comparison dt { margin-bottom: 10px; padding: 0; border: 0; font: 500 11px/1.5 var(--font-mono); text-transform: uppercase; color: var(--accent-dark); }
+  .home-repair-comparison dd { margin: 0; padding: 0; border: 0; font-size: 18px; line-height: 1.6; color: var(--ink); }
+  .home-technical-details { margin: 0; border-block: 1px solid var(--line); }
+  .home-technical-details > summary { padding: 30px var(--page-gutter); font-size: clamp(21px, 3vw, 30px); }
+  @media (max-width: 640px) { .home-repair-example { grid-template-columns: minmax(0, 1fr); } }
   .home-ai-review-section { align-items: stretch; }
   .home-ai-review-panel {
     align-content: center;

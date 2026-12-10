@@ -216,6 +216,20 @@
     ]),
     " so the technical fix is tied to what a visitor, marketer, or site owner actually sees."
   ]] : []);
+  const quoteBriefs = {
+    "shopify-plus-liquid": "Send the storefront or theme-preview URL, the affected product or collection, and the change you want. Include the theme and relevant app names so I can scope the Liquid work.",
+    "wordpress-plugin-development": "Describe the feature or admin workflow, the plugin it needs to work with, and one example of the expected result. For an integration, name the receiving system; leave out credentials and customer details.",
+    "wordpress-theme-development": "Send the current URL or design, the page types that need work, and how you need to edit them in WordPress. For a layout problem, include the screen size and expected appearance.",
+    "cloudflare-dns-ssl": "Send the affected hostname, the exact browser error or redirect behavior, and when DNS, hosting or Cloudflare settings last changed. Leave out account passwords and private keys.",
+    "programmatic-seo": "Send a few example URLs, a redacted sample of the source data, and the distinct question each page should answer. Include the page family and any existing audit priorities.",
+    "schema-structured-data": "Send the page URL, the schema or validation issue, and the visible facts the markup should describe. Note which theme, plugin or template currently produces it.",
+    "crawl-analysis-internal-linking": "Send the site URL, a dated crawl export if available, and the pages or broken paths you want investigated. Include the intended destination for any redirect or internal-link change.",
+    "google-merchant-center-product-data": "Send an example product URL, item ID, and the exact Merchant Center issue. Include the feed source and which page or feed values disagree; leave out account credentials.",
+    "production-debugging": "Send the affected URL, steps that reproduce the failure, what should happen, and when it last worked. Leave out passwords and customer details.",
+    "performance-engineering": "Send the slow URL, device, the action that feels slow, and any dated Lighthouse or field-data report. We can scope the investigation from that evidence.",
+    "ga4-gtm-measurement-integrity": "Send the URL, the business action you need to measure, the expected event, and where the numbers disagree. Leave out customer details.",
+    "rest-api-webhook-integrations": "Describe the source and receiving systems, the record that should move, and the step that fails. Include a redacted payload or error if available; leave out credentials."
+  };
   const editorial = $derived(updates.skills[skill.slug]);
   const allSkillInternalParagraphs = $derived(Object.entries(editorial?.copy || {})
     .filter(([heading]) => !/Hero paragraph|answer|FAQ|Performance proof|Shopify proof|Theme proof|table/i.test(heading))
@@ -224,7 +238,7 @@
 
 <Seo title={skill.title} description={skill.meta} schema={seoSchema} />
 
-<main>
+<main class="skills-page">
   <Hero eyebrow={skill.eyebrow} h1={skill.h1} intro={skill.intro} cta={`Get ${skill.eyebrow} Help`} image={skillHeroImage(skill)} />
 
   <Breadcrumbs items={breadcrumbs} />
@@ -280,7 +294,7 @@
     <FixNotesPanel category={fixNoteCategory} serviceSlug={skill.slug} />
   {/if}
 
-  <CtaBand heading={`Need ${skill.eyebrow} help?`} copy="Send the URL, technical context, what changed recently, and what should happen next." label={`Get ${skill.eyebrow} Help`} sourceTitle={skill.h1} />
+  <CtaBand heading={`Need ${skill.eyebrow} help?`} copy={quoteBriefs[skill.slug] || "Send the URL, technical context, what changed recently, and what should happen next."} label={`Get ${skill.eyebrow} Help`} sourceTitle={skill.h1} />
 
   <section class="section section-effect section-effect--traces section-effect--low">
     <SectionHeading eyebrow="FAQ" h2={`${skill.eyebrow} questions`} />

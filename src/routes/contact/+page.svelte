@@ -336,7 +336,7 @@
 <main class="contact-page">
   <Hero
     eyebrow="Free website quote"
-    h1="Get a Free Quote From The Web Guy"
+    h1="Get a free website quote."
     intro="Tell me what is happening, what you need to change, or what you want to build. I will use that context to scope the next step and provide a quote. You do not need to know the technical cause before getting in touch."
     cta="Get a Free Quote"
     ctaHref="#request-form"
@@ -355,13 +355,16 @@
       <div>
         <SectionHeading
           eyebrow="Free quote request form"
-          h2="Get a free quote for website support"
+          h2="Start with the URL and the result you need."
           body="The page URL and expected result are useful. Screenshots or a short description of recent changes help when something is broken. Do not send passwords, API keys, or private customer information."
         />
-        <div class="rate-callout light">
-          <span>Start with your project</span>
-          <strong>Free quote</strong>
-          <p>Tell me what you need. I will confirm fit, scope, and cost before you commit. Engineering review, diagnostics, and implementation are paid work.</p>
+        <div class="contact-next-steps">
+          <h3>What happens next</h3>
+          <ol>
+            <li>I review the request and confirm whether the work is a fit.</li>
+            <li>We agree the next step, scope, and cost.</li>
+            <li>Paid investigation or implementation starts after your approval.</li>
+          </ol>
           <p class="contact-channel-note">{updates.static["/contact/"].copy["Contact-channel paragraph"]}</p>
         </div>
       </div>
@@ -450,10 +453,13 @@
     </div>
   </section>
 
+  <details class="contact-service-details">
+    <summary>Need service details or pricing before requesting a quote?</summary>
   <TopicalLinks
     eyebrow="Helpful context"
     heading="Want to learn more before sending a request?"
     intro="These service pages explain the work. You can also send the form above with a rough description and I will help identify the right starting point."
     items={contactTopicalLinks}
   />
+  </details>
 </main>

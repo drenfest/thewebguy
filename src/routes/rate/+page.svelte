@@ -22,7 +22,7 @@
 
 <Seo title="How Website Quotes Work | The Web Guy" description="Website support typically ranges from $70 to $90 per hour, with volume rates and fixed project quotes available. Agree the scope and cost before paid work begins." schema={schemaList(breadcrumbSchema(breadcrumbs, "/rate/"), faqSchema(questions))} />
 <main>
-  <Hero eyebrow="How quotes work" h1="Start With the Problem. Get a Clear Quote." intro="You should know what the work covers and what it costs before committing. Send the site or project goal, and I will help define a useful next step." cta="Get a Free Quote" ctaHref="#quote-form" secondary="What to Send" secondaryHref="#quote-details" image={staticHeroImages.rate} />
+  <Hero compact={true} showCapabilityLinks={false} eyebrow="How quotes work" h1="Start With the Problem. Get a Clear Quote." intro="You should know what the work covers and what it costs before committing. Send the site or project goal, and I will help define a useful next step." cta="Get a Free Quote" ctaHref="#quote-form" secondary="What to Send" secondaryHref="#quote-details" image={staticHeroImages.rate} />
   <Breadcrumbs items={breadcrumbs} />
   <section class="section">
     <SectionHeading eyebrow="From request to useful work" h2="A Simple Way to Start" />
@@ -33,7 +33,7 @@
         ["03", "Approve the next step", "Paid investigation, review, or implementation begins after you agree the scope."],
         ["04", "Get a clear handoff", "See what changed, what was checked, and anything that still needs a decision."]
       ] as [number, title, copy]}
-        <article><span>{number}</span><h3>{title}</h3><p>{copy}</p></article>
+        <article><h3>{title}</h3><p>{copy}</p></article>
       {/each}
     </div>
   </section>
@@ -43,23 +43,11 @@
       h2="Hourly, Volume, and Project-Based Pricing"
       body="Choose the pricing structure that best fits the work. The scope, expected workload, complexity, and timing are confirmed before paid work begins."
     />
-    <div class="process-grid">
-      <article>
-        <span>01</span>
-        <h3>$70 - $90 per hour</h3>
-        <p>Hourly pricing generally falls within this range. Project-based pricing is also available when the scope and deliverables are clear.</p>
-      </article>
-      <article>
-        <span>02</span>
-        <h3>Lower rates for more work</h3>
-        <p>The hourly rate can decrease for larger engagements, recurring support, or a consistent quantity of scheduled work. Defined scopes can also be quoted at a project-based price.</p>
-      </article>
-      <article>
-        <span>03</span>
-        <h3>Project-based quotes</h3>
-        <p>When the scope and deliverables are clear, work can be quoted at a fixed project price instead of billed by the hour.</p>
-      </article>
-    </div>
+    <CardGrid items={[
+      ["$70 - $90 per hour", "Hourly pricing generally falls within this range. Project-based pricing is also available when the scope and deliverables are clear."],
+      ["Lower rates for more work", "The hourly rate can decrease for larger engagements, recurring support, or a consistent quantity of scheduled work. Defined scopes can also be quoted at a project-based price."],
+      ["Project-based quotes", "When the scope and deliverables are clear, work can be quoted at a fixed project price instead of billed by the hour."]
+    ]} />
   </section>
   <section class="section soft-section" id="quote-details">
     <SectionHeading eyebrow="No technical brief required" h2="Send What You Know" body="A short explanation is enough to start. Do not include passwords, API keys, or other secrets. Repository access can be arranged later if the work needs it." />
@@ -86,3 +74,13 @@
     submitText="Request My Free Quote"
   />
 </main>
+
+<style>
+  :global(body.twg-ui) .process-grid article::before {
+    width: auto;
+    height: auto;
+    bottom: auto;
+    background: transparent;
+    clip-path: none;
+  }
+</style>

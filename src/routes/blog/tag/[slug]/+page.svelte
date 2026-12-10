@@ -53,12 +53,13 @@
   schema={seoSchema}
 />
 
-<main>
+<main class="blog-category-discovery blog-tag-discovery">
   <section class="section blog-taxonomy-hero section-effect section-effect--grid section-effect--low">
     <div class="blog-taxonomy-hero__inner">
       <p class="eyebrow">Blog tag</p>
       <h1>{tag.label}</h1>
       <p>{tag.description}</p>
+      <p class="blog-category-actions"><a class="text-link" href="#tag-articles" title="Browse website troubleshooting articles for this topic">Browse {sortedPosts.length} {sortedPosts.length === 1 ? "article" : "articles"} ↓</a> <a class="text-link" href="/blog/#topics" title="Browse all website troubleshooting blog topics">All blog topics</a></p>
       {#if relatedCategories.length}
         <div class="blog-taxonomy-chip-row" aria-label={`${tag.label} related categories`}>
           {#each relatedCategories as category}
@@ -71,7 +72,7 @@
 
   <Breadcrumbs items={breadcrumbs} />
 
-  <section class="section section-effect section-effect--signals section-effect--low">
+  <section class="section section-effect section-effect--signals section-effect--low" id="tag-articles">
     <SectionHeading
       eyebrow="Tagged posts"
       h2={`${tag.label} troubleshooting posts`}
@@ -86,6 +87,7 @@
     label="Get a Free Quote"
     secondaryLabel="View Blog"
     secondaryHref="/blog/"
+    sourceTitle={tag.label}
   />
 </main>
 

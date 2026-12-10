@@ -114,7 +114,7 @@
   schema={seoSchema}
 />
 
-<main>
+<main class="skills-page">
   <Hero
     eyebrow="Technical implementation skills"
     h1="Technical Web Skills for WordPress, SEO, Tracking, APIs, and Performance"

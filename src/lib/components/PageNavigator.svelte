@@ -6,7 +6,7 @@
   let active = $state(0);
   let progress = $state(0);
   let expanded = $state(false);
-  let minimized = $state(false);
+  let minimized = $state(true);
   let headings = [];
   let frame = 0;
 

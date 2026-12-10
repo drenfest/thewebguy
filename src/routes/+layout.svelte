@@ -86,8 +86,8 @@
 {/if}
 {@render children()}
 <SeasonalLightning />
-{#if TopologyBridgeComponent && !isInformationalArticle}
+{#if TopologyBridgeComponent && !isInformationalArticle && page.url.pathname !== "/contact/"}
   <TopologyBridgeComponent />
 {/if}
-<Footer showCta={!isInformationalArticle} />
+<Footer showCta={!isInformationalArticle && page.url.pathname !== "/contact/"} />
 <PageNavigator />

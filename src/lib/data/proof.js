@@ -196,21 +196,14 @@ export const serviceProofBySlug = {
     ]
   },
   "agency-overflow": {
-    eyebrow: "Agency proof",
-    heading: "Proof of production support for overloaded web and SEO teams",
-    intro: "Agency overflow is most useful when someone can take a scoped task and turn it into shipped website work.",
+    eyebrow: "Implementation examples",
+    heading: "Deliverables your reviewer can inspect",
+    intro: "This work note shows concrete implementation output and its review status, so you can judge the fit for your next ticket.",
     items: [
       {
-        label: "SEO production",
-        copy: "Implemented audit notes, metadata, headings, schema, redirects, internal links, and crawl cleanup when strategy was already defined."
-      },
-      {
-        label: "Client-site cleanup",
-        copy: "Handled WordPress edits, landing pages, tracking QA, performance cleanup, ecommerce fixes, and recurring production tasks."
-      },
-      {
-        label: "Low-drama handoff",
-        copy: "Worked from URLs, screenshots, spreadsheets, priority lists, CMS access, and task notes without requiring a large agency process."
+        label: "Reusable WordPress blocks",
+        href: "/fix-notes/rebuilt-wordpress-site-from-crawl-into-reusable-blocks/",
+        copy: "Imported content was moved into editable WordPress sections instead of scattered, hardcoded layouts. The work note records the content model and checks."
       }
     ]
   },

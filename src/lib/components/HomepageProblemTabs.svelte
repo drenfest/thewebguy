@@ -1,7 +1,7 @@
 <script>
   import SectionHeading from "./SectionHeading.svelte";
 
-  let { items = [] } = $props();
+  let { items = [], showImages = true } = $props();
 
   let activeIndex = $state(0);
   const activeRoute = $derived(items[activeIndex] || items[0]);
@@ -87,9 +87,9 @@
             </div>
           </div>
 
-          <figure class="homepage-problem-media">
+          {#if showImages}<figure class="homepage-problem-media">
             <img src={activeRoute.image} alt={activeRoute.imageAlt} width="1200" height="675" loading="lazy" decoding="async" />
-          </figure>
+          </figure>{/if}
         </div>
       {/key}
     </div>

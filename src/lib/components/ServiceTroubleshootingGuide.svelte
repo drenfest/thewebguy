@@ -7,6 +7,7 @@
   let {
     service = null,
     showDiagnosis = true,
+    showSymptoms = true,
     showProcess = true,
     showDelivery = true,
     showSend = true,
@@ -26,7 +27,8 @@
     detailItems = [],
     proofSlugsOverride = [],
     proofMatch = "related",
-    proofId = ""
+    proofId = "",
+    standaloneProof = false
   } = $props();
 
   const examples = $derived(proofSlugsOverride.length
@@ -62,7 +64,8 @@
     body={diagnosisBody}
   />
 
-  <div class="service-guide__top">
+  <div class="service-guide__top" class:service-guide__top--single={!showSymptoms}>
+    {#if showSymptoms}
     <article class="service-guide__panel service-guide__panel--symptoms">
       <span class="service-guide__number" aria-hidden="true">01</span>
       <h3>What’s happening on your site?</h3>
@@ -70,6 +73,7 @@
         {#each symptoms as symptom}<li>{symptom}</li>{/each}
       </ul>
     </article>
+    {/if}
 
     <article class="service-guide__panel service-guide__panel--investigate">
       <span class="service-guide__number" aria-hidden="true">02</span>
@@ -138,10 +142,10 @@
   {#if showProof && examples.length}
     <div class="service-guide__examples" id={proofId || undefined}>
       <div class="service-guide__examples-heading">
-        <span class="service-guide__number" aria-hidden="true">06</span>
+        {#if !standaloneProof}<span class="service-guide__number" aria-hidden="true">06</span>{/if}
         <div>
           <p class="eyebrow">Relevant Web Fixes</p>
-          <h3>{service?.evidenceHeading || (examples.length === 1 ? "Actual troubleshooting example" : "Actual troubleshooting examples")}</h3>
+          <svelte:element this={standaloneProof ? 'h2' : 'h3'}>{service?.evidenceHeading || (examples.length === 1 ? "Actual troubleshooting example" : "Actual troubleshooting examples")}</svelte:element>
           {#if service?.evidenceIntro}
             <InternalLinkCopy paragraphs={[linkedCopy(service.evidenceIntro, service.evidenceLinks || [])]} />
           {:else}
@@ -157,11 +161,11 @@
               <time datetime={note.date}>{fixNoteDisplayDate(note)}</time>
               {#each note.matchedTags.slice(0, 3) as tag}<span>{tag}</span>{/each}
             </div>
-            <h4><a href={fixNoteUrl(note.slug)} title={`Read the Web Fix: ${note.title}`}>{note.title}</a></h4>
+            <svelte:element this={standaloneProof ? 'h3' : 'h4'}><a href={fixNoteUrl(note.slug)} title={`Read the Web Fix: ${note.title}`}>{note.title}</a></svelte:element>
             <dl>
               <div><dt>Symptom</dt><dd>{note.problemSummary}</dd></div>
               <div><dt>Evidence</dt><dd>{firstItem(note.whatIChecked, note.excerpt)}</dd></div>
-              <div><dt>Change</dt><dd>{firstItem(note.whatIChanged, "The agreed repair was implemented and documented.")}</dd></div>
+              <div><dt>Change</dt><dd>{note.slug === 'implemented-redirect-map-for-reported-broken-urls' ? note.whatIChanged[2] : firstItem(note.whatIChanged, "The agreed repair was implemented and documented.")}</dd></div>
               <div><dt>Verified result</dt><dd>{exampleResult(note)}</dd></div>
             </dl>
             <a class="service-guide__example-link" href={fixNoteUrl(note.slug)} title={`Read the Web Fix: ${note.title}`}>Read the full Web Fix -&gt;</a>
@@ -210,6 +214,7 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 14px;
   }
+  .service-guide__top.service-guide__top--single { grid-template-columns: minmax(0, 1fr); }
 
   .service-guide__panel,
   .service-guide__process,

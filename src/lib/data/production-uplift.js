@@ -132,17 +132,17 @@ export const productionServiceUplifts = {
     title: "API Integration Development | The Web Guy",
     meta: "Connect your website to CRMs, APIs, and business tools. Scoped development for forms, webhooks, and data workflows, with testing and handoff.",
     h1: "API Integrations for Websites and Business Tools",
-    eyebrow: "Build useful connections between your systems",
+    eyebrow: "API Integrations",
     intro: "Need website inquiries in your CRM, form data in an internal tool, or an existing workflow extended? I build API integrations and webhooks around the information you need to move, the systems you use, and the result your team needs.",
     cta: "Get an Integration Build Quote",
     heroSecondary: "See Integration Build Examples", heroSecondaryHref: "#integration-build-examples", heroNote: quoteBoundary,
     scope: { heading: "Describe the workflow in plain language", paragraphs: ["Tell me what starts the process, which systems are involved, what information should move, and what a successful result looks like. Link to public API documentation when you have it.", "You do not need to design the integration yourself. Feasibility, access, and any paid investigation needed are part of defining the scope."] },
     sections: [
       { h2: "Connections built around a real task", cards: [
-        ["Website forms to a CRM or lead workflow", "Capture the agreed fields, validate the request, and create or update the intended record with a clear success or failure state."],
-        ["Webhooks between existing tools", "Use an event in one system to start a defined action in another, with the payload, authentication, and receiving behavior checked against the available interfaces."],
-        ["Website data for internal tools", "Connect the information your team needs for follow-up, status tracking, or reporting rather than adding another disconnected manual process."],
-        ["Ecommerce data workflows", "Scope the supported movement of product, order, or related operational data. Direction, update rules, and platform limitations are established before implementation."],
+        ["Website inquiry → CRM record", "Map the agreed inquiry fields, validate the request, then create or update the intended record. Check the receiving result separately from the form’s visible success message."],
+        ["Tool event → receiving action", "Use an event in one system to start a defined action in another. Check the payload, authentication, response, and receiving behavior against the available interfaces."],
+        ["Website data → internal tool", "Move the agreed information into the tool your staff uses for follow-up, status tracking, or reporting. Define what a complete, usable result should contain."],
+        ["Store data → connected system", "Scope the supported movement of product, order, or related operational data. Agree direction, ownership, update rules, and platform limitations before implementation."],
         ["Extensions to an existing connection", "Add an agreed field, event, destination, or workflow step without treating the whole integration as a rewrite by default."],
         ["Already have a failing connection?", [link("Website integration troubleshooting", "/services/website-integration-help/"), " starts with repairing what is there."]]
       ]},
@@ -168,7 +168,7 @@ export const productionServiceUplifts = {
     title: "WordPress Troubleshooting Service | The Web Guy",
     meta: "WordPress errors, broken layouts, or problems after an update? I isolate the cause, make the agreed repair, and retest the affected behavior.",
     h1: "WordPress Troubleshooting for Problems You Can’t Pin Down",
-    eyebrow: "Diagnose the problem before changing more things",
+    eyebrow: "WordPress Troubleshooting",
     intro: "Something changed, and your WordPress site no longer behaves the way it should. I investigate the affected page or workflow, narrow down the cause, and make the agreed repair with checks that reflect how visitors actually use the site.",
     cta: "Get a Troubleshooting Quote", heroSecondary: "See WordPress Repair Examples", heroSecondaryHref: "#wordpress-repair-examples", heroNote: "Start with a free quote. Diagnosis and repair are paid work, scoped and agreed before they begin.",
     scope: { heading: "Start with what changed", paragraphs: ["Send the affected URL, what is happening, and what you expected. Include the approximate start time and any update, plugin, theme, hosting, or content change you know about.", "An incomplete description is still a starting point. You do not need to know which plugin or line of code caused the issue to request a quote."] },
@@ -291,10 +291,10 @@ export function applyTargetedServicePatch(service) {
 const supportingServiceBridges = {
   "wordpress-support": ["WordPress support can cover the changes you already know you need and the problems that need investigation first. A specific failure can be scoped through ", link("WordPress troubleshooting", "/services/wordpress-troubleshooting/"), "; routine checks and updates can be organized through ", link("WordPress maintenance", "/services/wordpress-maintenance/"), ". The important distinction is what work is agreed, what result is expected, and how additional findings are handled."],
   "website-fixes": ["A website repair should restore the intended behavior without losing sight of what already works. Missing content, broken navigation, form failures, and layout problems need different tests. For WordPress-specific behavior, ", link("WordPress troubleshooting", "/services/wordpress-troubleshooting/"), " explains the investigation process. A ", link("documented service-site image and navigation rebuild", "/fix-notes/rebuilt-large-service-site-image-system-mega-menu/"), " shows how presentation and navigation work can be checked together when both are part of the scope."],
-  "schema-implementation-service": ["Structured data should describe the real business and match the content visitors can see. I check how values are generated so a change to a phone number, service detail, or answer does not leave conflicting versions around the site. In this ", link("shared business-data and schema cleanup", "/fix-notes/centralized-business-data-faq-schema-pull-request-review/"), ", one source of information reduced repeated values and made the implementation easier to review."],
+  "schema-implementation-service": ["A phone number, service detail, or FAQ answer may appear in several places. The implementation should identify which source owns each value and recheck the pages that consume it, so a later content edit does not leave conflicting markup behind."],
   "security-hosting-reliability": ["Hosting and domain changes need a plan for the existing site as well as the destination. The work can include checking dependencies, preparing the target environment, and agreeing on the cutover and rollback steps. This ", link("domain-migration preparation note", "/fix-notes/prepared-domain-migration-without-dropping-existing-hostname/"), " documents a setup kept ready for DNS verification while the existing hostname remained in place; preparation is not the same as a completed migration."],
   "react-static-sites": ["A site’s features need to match the environment that will host it. Static output cannot quietly depend on private server-only behavior that the destination does not provide. This ", link("Next.js static-hosting refactor", "/fix-notes/refactored-nextjs-site-static-hosting/"), " documents the work of aligning the build and form handoff with the target hosting model. The right architecture depends on what the site actually needs to do."],
-  "conversion-tracking-troubleshooting": ["Measurement should follow the actual outcome, not just the interaction that started it. I compare the relevant form or website action with the tags and events that report it. This ", link("call-tracking and tag-management repair", "/fix-notes/added-call-tracking-tag-management-site-verification-static-site/"), " addressed competing loaders and client-side navigation behavior. When the underlying record itself is missing, ", link("integration troubleshooting", "/services/website-integration-help/"), " separates that operational failure from the measurement problem."]
+  "conversion-tracking-troubleshooting": ["Measurement should follow the actual outcome, not just the interaction that started it. I compare the relevant form or website action with the tags and events that report it. When the underlying record itself is missing, ", link("integration troubleshooting", "/services/website-integration-help/"), " separates that operational failure from the measurement problem."]
 };
 
 export function applySupportingServiceBridge(service) {

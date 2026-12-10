@@ -163,6 +163,7 @@
     heading="Need help with something similar?"
     copy="Send the page and request a free quote. Diagnostics and implementation are paid work, scoped and agreed first."
     label="Request a Free Quote"
+    sourceTitle={note.title}
   />
 </main>
 

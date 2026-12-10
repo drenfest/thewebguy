@@ -552,7 +552,7 @@ export const fixNotes = [
       "Staged the old-domain redirect plan without activating it prematurely",
       "Added supplied social links and verified the staged deployment"
     ],
-    resultSummary: "The migration was ready for the external DNS step, while the current domain and live traffic remained intact until the cutover could be completed safely.",
+    resultSummary: "The new-domain configuration and redirect plan were prepared while the existing hostname remained active. DNS cutover and final redirect checks were still pending.",
     whatToWatchNext: [
       "Whether DNS records are added exactly as documented",
       "Whether TLS certificates finish provisioning before redirect activation",

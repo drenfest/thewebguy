@@ -5,6 +5,7 @@
   import "$lib/styles/relevance-article.css";
 
   let root;
+  let tocExpanded = $state(false);
   const sections = [...content.matchAll(/<section class="article-section[^>]* id="([^"]+)"[^>]*>\s*<h2[^>]*>([^<]+)<\/h2>/g)]
     .map(([, id, label]) => ({ id, label }));
   onMount(() => mountRelevanceEvidence(root));
@@ -13,9 +14,10 @@
 <!-- Reviewed, repository-owned article markup; never supplied by a visitor. -->
 <section class="section blog-article relevance-article" bind:this={root}>
   <div class="article-layout">
-    <nav class="article-toc" aria-label="Article table of contents">
+    <nav class="article-toc" class:is-expanded={tocExpanded} aria-label="Article table of contents">
       <strong>In this guide</strong>
-      <ol>
+      <button class="article-toc-toggle" aria-expanded={tocExpanded} aria-controls="relevance-article-contents" onclick={() => tocExpanded = !tocExpanded}>In this guide · {sections.length} sections {tocExpanded ? "−" : "+"}</button>
+      <ol id="relevance-article-contents">
         {#each sections as section}
           <li><a href={`#${section.id}`} title={`Jump to ${section.label} in this guide`}>{section.label}</a></li>
         {/each}

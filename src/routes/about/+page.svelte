@@ -127,7 +127,7 @@
   schema={seoSchema}
 />
 
-<main>
+<main class="about-page">
   <Hero
     eyebrow="Contract website support"
     h1="About The Web Guy"

@@ -579,7 +579,7 @@
   }
 
   .detail-section-grid {
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
   }
 
   @media (max-width: 960px) {

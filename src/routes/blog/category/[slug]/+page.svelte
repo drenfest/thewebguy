@@ -53,12 +53,13 @@
   schema={seoSchema}
 />
 
-<main>
+<main class="blog-category-discovery">
   <section class="section blog-taxonomy-hero section-effect section-effect--grid section-effect--low">
     <div class="blog-taxonomy-hero__inner">
       <p class="eyebrow">Blog category</p>
       <h1>{category.label}</h1>
       <p>{category.description}</p>
+      <p class="blog-category-actions"><a class="text-link" href="#category-articles" title="Browse articles in this website troubleshooting category">Browse {sortedPosts.length} {sortedPosts.length === 1 ? "article" : "articles"} ↓</a> <a class="text-link" href="/blog/#topics" title="Browse all website troubleshooting blog topics">All blog topics</a></p>
       {#if featuredTags.length}
         <div class="blog-taxonomy-chip-row" aria-label={`${category.label} featured tags`}>
           {#each featuredTags as tag}
@@ -71,7 +72,7 @@
 
   <Breadcrumbs items={breadcrumbs} />
 
-  <section class="section section-effect section-effect--signals section-effect--low">
+  <section id="category-articles" class="section section-effect section-effect--signals section-effect--low">
     <SectionHeading
       eyebrow="Articles"
       h2={`${category.label} troubleshooting posts`}
@@ -81,8 +82,9 @@
   </section>
 
   <CtaBand
-    heading={editorial?.copy["Final quote-section heading."] || "Need help with this on your website?"}
-    copy="Send the URL, the symptom, what should happen instead, and any recent changes."
+    heading={editorial?.copy["Final quote-section heading."] || (category.slug === "seo-pages-ai" ? "Have an audit or page ready to implement?" : "Need help with this on your website?")}
+    copy={category.slug === "seo-pages-ai" ? "Send the affected URL, the audit finding or page goal, and what needs to be ready for launch." : "Send the URL, the symptom, what should happen instead, and any recent changes."}
+    sourceTitle={category.label}
     label="Get a Free Quote"
     secondaryLabel="View Blog"
     secondaryHref="/blog/"

@@ -46,6 +46,12 @@
   );
 
   const startHerePosts = sortedStartHerePosts;
+  let articleQuery = $state("");
+  let articleCategory = $state("");
+  const matchingPosts = $derived(sortedBlogPosts.filter((post) =>
+    (!articleCategory || post.category === articleCategory || post.categories?.includes(articleCategory)) &&
+    `${post.title} ${post.summary} ${(post.tags || []).map(slug => blogTagMap[slug]?.label || slug).join(" ")}`.toLowerCase().includes(articleQuery.trim().toLowerCase())
+  ));
   const blogHubLinks = [
     {
       label: "Broken-site service",
@@ -179,14 +185,18 @@
   schema={seoSchema}
 />
 
-<main>
+<main class="blog-discovery">
   <Hero
     eyebrow="Website troubleshooting blog"
     h1="Website Troubleshooting Notes"
     intro="Practical explanations for the kinds of website problems businesses and agencies run into: broken layouts, scripts, forms, embeds, tracking, CMS weirdness, and the web work that gets pushed off."
-    cta="Get a Free Quote"
-    secondary="View Website Fixes"
-    secondaryHref="/services/website-fixes/"
+    cta="Browse articles"
+    ctaHref="#articles"
+    secondary="Choose a topic"
+    secondaryHref="#topics"
+    showCapabilityLinks={false}
+    compact={true}
+    note="Start with the symptom. Each guide explains what to check and where to go next."
     image={staticHeroImages.blog}
   />
 
@@ -200,7 +210,7 @@
       <li><a href="/blog/category/seo-pages-ai/">A launch or SEO task</a>: define what the page must do and verify the implementation.</li>
     </ul>
   </section>
-  <section class="section section-effect section-effect--grid section-effect--low">
+  <section id="topics" class="section section-effect section-effect--grid section-effect--low">
     <SectionHeading
       eyebrow="Categories and tags"
       h2="All topics"
@@ -226,6 +236,8 @@
   </section>
 
   <section id="blog-tags" class="section soft-section section-effect section-effect--signals section-effect--low">
+    <details class="blog-topic-directory">
+      <summary>Browse all {tagSections.length} symptom and platform tags</summary>
     <SectionHeading
       eyebrow="Tags"
       h2="Find posts by symptom, platform, or implementation detail"
@@ -243,16 +255,29 @@
         </article>
       {/each}
     </div>
+    </details>
   </section>
 
-  <section class="section section-effect section-effect--signals section-effect--low">
+  <section id="articles" class="section section-effect section-effect--signals section-effect--low">
     <SectionHeading
       eyebrow="Latest articles"
       h2="Newest website support articles"
       body="Browse the latest troubleshooting notes, or choose a topic to narrow the list."
     />
-    <div class="latest-article-list">
-      {#each sortedBlogPosts as post}
+    <div class="blog-article-filters">
+      <label>Find an article
+        <input type="search" bind:value={articleQuery} placeholder="Try forms, mobile, or plugin updates" aria-controls="article-results" />
+      </label>
+      <label>Topic
+        <select bind:value={articleCategory} aria-controls="article-results">
+          <option value="">All topics</option>
+          {#each categorySections as category}<option value={category.slug}>{category.label}</option>{/each}
+        </select>
+      </label>
+    </div>
+    <p class="blog-result-count" role="status">{matchingPosts.length} {matchingPosts.length === 1 ? "article" : "articles"}{articleCategory || articleQuery.trim() ? " matching your filters" : " · newest updates first"}</p>
+    <div id="article-results" class="latest-article-list">
+      {#each matchingPosts as post}
         <article class="latest-article-card">
           <div>
             <span>{formatArticleDate(post)} · {categoryLabel(post.category)}</span>
@@ -268,6 +293,12 @@
             Read article
           </a>
         </article>
+      {:else}
+        <div class="blog-empty-state">
+          <h3>No articles match those filters.</h3>
+          <p>Try a broader symptom, or clear the filters to browse all troubleshooting guides.</p>
+          <button class="button button-secondary" onclick={() => { articleQuery = ""; articleCategory = ""; }}>Clear filters</button>
+        </div>
       {/each}
     </div>
   </section>

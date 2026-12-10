@@ -108,7 +108,7 @@
 
 <Seo title={location.title} description={location.meta} schema={seoSchema} />
 
-<main>
+<main class="location-detail-page">
   <Hero
     eyebrow={`${location.city}, ${location.state}`}
     h1={`Local Website Support for ${location.city}, ${location.state} Businesses`}

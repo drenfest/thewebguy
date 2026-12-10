@@ -2,6 +2,7 @@
   import { cleanTitle } from "$lib/data/editorial-updates.js";
   import RelevanceArticle from "$lib/components/RelevanceArticle.svelte";
   import Seo from "$lib/components/Seo.svelte";
+  import { contactHrefWithContext } from "$lib/contact-context.js";
   import Hero from "$lib/components/Hero.svelte";
   import Breadcrumbs from "$lib/components/Breadcrumbs.svelte";
   import SectionHeading from "$lib/components/SectionHeading.svelte";
@@ -20,6 +21,13 @@
 
   let { data } = $props();
   const post = $derived(data.post);
+  let tocExpanded = $state(false);
+  const readingActions = {
+    "embeds-iframes-widgets-breaking-pages": { label: "Send the Broken Embed", secondary: "View Website Fixes", href: "/services/website-fixes/", heading: "Need the embed checked on your page?", copy: "Send the page URL, provider, expected behavior and device where it fails. Include whether the frame is blank, too wide or blocking another action." },
+    "cms-plugin-theme-weirdness": { label: "Send the WordPress Problem", secondary: "View WordPress Troubleshooting", href: "/services/wordpress-troubleshooting/", heading: "Need help isolating the WordPress layer?", copy: "Send the affected URL, plugin and theme names, recent changes, and whether the problem appears logged out, in the editor, or both." },
+    "tracking-scripts-pixels-broken": { label: "Send the Tracking Problem", secondary: "View Analytics Help", href: "/services/analytics-tracking/", heading: "Need the event path checked?", copy: "Send the page, expected event, destination and what the business record shows. Note whether the event is absent, duplicated or different from the report." }
+  };
+  const readingAction = $derived(readingActions[post.slug]);
   const postPath = $derived(blogUrl(post.slug));
   const breadcrumbTitle = $derived(post.h1 || post.title.replace(" | The Web Guy", ""));
   const breadcrumbs = $derived([
@@ -42,7 +50,26 @@
     href,
     copy: copy || "Use this page when the issue needs hands-on website support instead of another generic troubleshooting article."
   })));
-  const contextualSupportItems = $derived([...(post.links || []), ...(post.contextCards || []).map((card) => [contextLabel(card), contextHref(card), contextCopy(card)])].filter((item, index, items) => items.findIndex((other) => other[1] === item[1]) === index).map(([label, href, copy]) => ({
+  const readingNextSteps = {
+    "seo-audit-done-now-implement-it": [["Technical SEO implementation", "/services/technical-seo-implementation/", "Turn a prioritized audit item into a scoped change with affected URLs and a before/after check."], ["Crawl analysis and internal linking", "/skills/crawl-analysis-internal-linking/", "Use this for orphaned pages, crawl paths and contextual links identified in the audit."], ["Agency overflow", "/services/agency-overflow/", "Send one implementation ticket with the recommendation, platform and review criteria."]],
+    "need-a-page-live-fast": [["Landing pages", "/services/landing-pages/", "Send the page goal, audience, platform, deadline and main action to scope the build."], ["Form tracking guide", "/blog/gtm-form-tracking-ga4/", "Choose a success signal that matches the form before a campaign depends on its reports."], ["AI-built launch checklist", "/blog/ai-built-website-not-ready-to-launch/", "Check direct route loads, form delivery and deployment details when the page came from a generated build."]],
+    "website-data-systems-not-connecting": [["Forms and modals", "/blog/forms-modals-not-working/", "Start here if the form never accepts the submission."], ["GTM form tracking", "/blog/gtm-form-tracking-ga4/", "Use this when the lead reaches the destination but its success event is missing or duplicated."], ["Website Integration Help", "/services/website-integration-help/", "Trace the saved entry, outgoing payload and destination response when the handoff loses a record or field."]],
+    "tracking-scripts-pixels-broken": [["GTM form tracking", "/blog/gtm-form-tracking-ga4/", "Match a missing or duplicated form event to the actual success signal."], ["Google Ads conversions", "/blog/google-ads-conversion-tracking-not-working/", "Continue here when the tag fires but Ads reporting still disagrees with the business record."], ["Analytics and tracking", "/services/analytics-tracking/", "Send the event, destination ID, installation points and one reproducible test action."]],
+    "woocommerce-checkout-not-working": [["WooCommerce checkout repair", "/services/woocommerce-checkout-error-fix/", "Send the exact error, failed checkout step and time, without customer or payment details."], ["Plugin-update recovery", "/blog/wordpress-site-broken-after-plugin-update/", "Use this when an extension, theme or WooCommerce update immediately preceded the failure."], ["Conversion tracking troubleshooting", "/services/conversion-tracking-troubleshooting/", "Use this after orders work if the purchase event, transaction ID or reported value is still wrong."]],
+    "gtm-form-tracking-ga4": [["Forms and modals", "/blog/forms-modals-not-working/", "Repair acceptance or delivery first if a real lead never reaches the destination."], ["Google Ads conversions", "/blog/google-ads-conversion-tracking-not-working/", "Check imports and attribution after the intended GA4 success event has been verified."], ["GA4 and GTM setup", "/services/ga4-gtm-setup-help/", "Scope the form behavior, success signal, destination and non-private parameters before implementation."]],
+    "google-ads-conversion-tracking-not-working": [["GTM form tracking", "/blog/gtm-form-tracking-ga4/", "Verify confirmed form success before debugging an imported GA4 conversion."], ["Tracking scripts and pixels", "/blog/tracking-scripts-pixels-broken/", "Inventory installation points when hard-coded tags, plugins and GTM may send the same event."], ["Conversion tracking troubleshooting", "/services/conversion-tracking-troubleshooting/", "Send the conversion action, landing URL, tag path and business record used for comparison."]],
+    "ai-built-website-not-ready-to-launch": [["Page launch planning", "/blog/need-a-page-live-fast/", "Define the page's job and separate launch blockers from improvements that can follow."], ["Forms and modals", "/blog/forms-modals-not-working/", "Follow acceptance, storage and delivery when the success message is only cosmetic."], ["AI-built website cleanup", "/services/ai-built-website-cleanup/", "Send the build, hosting target, failed route or action and what must work for launch."]],
+    "javascript-issues-website-troubleshooting": [["CSS or JavaScript?", "/blog/css-javascript-errors-website-bugs/", "Compare state and styles if the failed action still looks like a layout problem."], ["Forms and modals", "/blog/forms-modals-not-working/", "Follow the submission and delivery path when the script failure affects a lead form."], ["Production debugging", "/skills/production-debugging/", "Send the reproducible action, first relevant error and failed request for browser-level diagnosis."]],
+    "broken-layouts-mobile-website-fixes": [["CSS or JavaScript?", "/blog/css-javascript-errors-website-bugs/", "Check whether styles are wrong or a script never changed the component's state."], ["Elementor layout repair", "/services/elementor-layout-broken/", "Use this for a builder section whose spacing, columns or responsive settings changed."], ["Website Fixes", "/services/website-fixes/", "Send the affected URL, viewport and expected layout for a bounded CSS or template repair."]],
+    "embeds-iframes-widgets-breaking-pages": [["Layout troubleshooting", "/blog/broken-layouts-mobile-website-fixes/", "Check the host container when a frame is wider than the page or overlaps nearby content."], ["JavaScript troubleshooting", "/blog/javascript-issues-website-troubleshooting/", "Follow blocked requests and script errors when the widget stays blank or will not open."], ["Website Fixes", "/services/website-fixes/", "Send the provider, embed URL, affected page and device; provider-owned frame content may need vendor support."]],
+    "cms-plugin-theme-weirdness": [["After a plugin update", "/blog/wordpress-site-broken-after-plugin-update/", "Use the change log and recovery checks when a known update preceded the failure."], ["Layout troubleshooting", "/blog/broken-layouts-mobile-website-fixes/", "Compare template output, cached styles and builder settings when the symptom is visual."], ["WordPress troubleshooting", "/services/wordpress-troubleshooting/", "Send the affected URL, recent changes and plugin/theme names to isolate the failing layer."]],
+    "wordpress-site-broken-after-plugin-update": [["Plugin and theme diagnosis", "/blog/cms-plugin-theme-weirdness/", "Compare a working page, public output and admin output before changing another component."], ["Plugin conflict help", "/services/wordpress-plugin-conflict-help/", "Request a controlled compatibility check with versions, timing and the action that fails."], ["WordPress emergency support", "/services/wordpress-emergency-support/", "Use the urgent path when a public page, lead form, checkout or admin access is down."]],
+    "something-broke-on-your-website": [["Safe repair order", "/blog/fix-my-broken-website/", "Once the symptom is known, preserve the current state and test one reversible change."], ["Website Fixes", "/services/website-fixes/", "Send the failed URL and action when you need help tracing or repairing the cause."], ["WordPress troubleshooting", "/services/wordpress-troubleshooting/", "Use this when the failing layer is inside WordPress but the cause is still unclear."]],
+    "fix-my-broken-website": [["Diagnose the symptom", "/blog/something-broke-on-your-website/", "Use the broader guide if you cannot yet identify the failing part of the site."], ["Plugin-update recovery", "/blog/wordpress-site-broken-after-plugin-update/", "Check versions, staging and rollback implications when an update preceded the failure."], ["Website Fixes", "/services/website-fixes/", "Request a bounded repair with the URL, timeline and business action affected."]],
+    "css-javascript-errors-website-bugs": [["JavaScript troubleshooting", "/blog/javascript-issues-website-troubleshooting/", "Follow Console, Network and script ownership when the action fails before styles change."], ["Layout troubleshooting", "/blog/broken-layouts-mobile-website-fixes/", "Inspect responsive rules, assets and container constraints when markup and state are correct."], ["Website Fixes", "/services/website-fixes/", "Send the reproducible action, URL and device when the browser evidence needs a repair."]],
+    "forms-modals-not-working": [["GTM form tracking for GA4", "/blog/gtm-form-tracking-ga4/", "Check the event after the submission and destination record are confirmed."], ["Website Integration Help", "/services/website-integration-help/", "Trace an accepted submission whose fields or record do not reach the CRM or other destination."], ["Contact form repair", "/services/contact-form-not-working-wordpress/", "Use the WordPress repair path when validation, submission or notification delivery fails."]]
+  };
+  const contextualSupportItems = $derived((readingNextSteps[post.slug] || [...(post.links || []), ...(post.contextCards || []).map((card) => [contextLabel(card), contextHref(card), contextCopy(card)])]).filter((item, index, items) => items.findIndex((other) => other[1] === item[1]) === index).map(([label, href, copy]) => ({
     title: label,
     href,
     titleAttr: `View ${label} from this troubleshooting article`,
@@ -130,7 +157,20 @@
     check: sectionList(section).slice(0, 2).join(", ") || "URL, symptom, expected behavior, and recent changes",
     supportPath: articleSupportLinks[0] ? { text: articleSupportLinks[0][0], href: articleSupportLinks[0][1] } : { text: "Website Fixes", href: "/services/website-fixes/" }
   })));
-  const otherCards = $derived((post.otherItems || relatedPosts.map((item) => [
+  const readingRelatedSlugs = {
+    "tracking-scripts-pixels-broken": ["gtm-form-tracking-ga4", "google-ads-conversion-tracking-not-working", "website-data-systems-not-connecting"],
+    "woocommerce-checkout-not-working": ["wordpress-site-broken-after-plugin-update", "tracking-scripts-pixels-broken", "website-data-systems-not-connecting"],
+    "gtm-form-tracking-ga4": ["forms-modals-not-working", "google-ads-conversion-tracking-not-working", "tracking-scripts-pixels-broken"],
+    "google-ads-conversion-tracking-not-working": ["gtm-form-tracking-ga4", "tracking-scripts-pixels-broken", "website-data-systems-not-connecting"],
+    "ai-built-website-not-ready-to-launch": ["need-a-page-live-fast", "forms-modals-not-working", "seo-audit-done-now-implement-it"],
+    "javascript-issues-website-troubleshooting": ["css-javascript-errors-website-bugs", "embeds-iframes-widgets-breaking-pages", "tracking-scripts-pixels-broken"],
+    "broken-layouts-mobile-website-fixes": ["css-javascript-errors-website-bugs", "cms-plugin-theme-weirdness", "embeds-iframes-widgets-breaking-pages"],
+    "embeds-iframes-widgets-breaking-pages": ["broken-layouts-mobile-website-fixes", "javascript-issues-website-troubleshooting", "forms-modals-not-working"],
+    "cms-plugin-theme-weirdness": ["wordpress-site-broken-after-plugin-update", "broken-layouts-mobile-website-fixes", "forms-modals-not-working"],
+    "wordpress-site-broken-after-plugin-update": ["cms-plugin-theme-weirdness", "broken-layouts-mobile-website-fixes", "woocommerce-checkout-not-working"],
+    "forms-modals-not-working": ["gtm-form-tracking-ga4", "website-data-systems-not-connecting", "tracking-scripts-pixels-broken"], "css-javascript-errors-website-bugs": ["javascript-issues-website-troubleshooting", "broken-layouts-mobile-website-fixes", "embeds-iframes-widgets-breaking-pages"] };
+  const readingRelated = $derived(readingRelatedSlugs[post.slug]?.map(slug => blogPosts.find(item => item.slug === slug)).filter(Boolean));
+  const otherCards = $derived((readingRelated?.map(item => [cleanTitle(item.title), item.summary, blogUrl(item.slug), "Read the guide", item.relatedService]) || post.otherItems || relatedPosts.map((item) => [
     cleanTitle(item.title),
     item.summary,
     blogUrl(item.slug),
@@ -285,10 +325,10 @@
     showCapabilityLinks={false}
     eyebrow={post.eyebrow}
     h1={post.h1 || post.title}
-    intro={post.summary}
-    cta={post.heroCta || "Send This Website Problem"}
-    secondary={post.heroSecondary || "View Website Fixes"}
-    secondaryHref={post.heroSecondaryHref || "/services/website-fixes/"}
+    intro={post.heroIntro || post.summary}
+    cta={readingAction?.label || post.heroCta || "Send This Website Problem"}
+    secondary={readingAction?.secondary || post.heroSecondary || "View Website Fixes"}
+    secondaryHref={readingAction?.href || post.heroSecondaryHref || "/services/website-fixes/"}
     image={blogHeroImage(post)}
   />
   {/if}
@@ -300,9 +340,10 @@
   {:else}
   <section class="section blog-article">
     <div class="article-layout">
-      <nav class="article-toc" aria-label="Article table of contents">
+      <nav class="article-toc" class:is-expanded={tocExpanded} aria-label="Article table of contents">
         <strong>In this guide</strong>
-        <ol>
+        <button class="article-toc-toggle" aria-expanded={tocExpanded} aria-controls="article-contents" onclick={() => tocExpanded = !tocExpanded}>In this guide · {tocItems(post).length} sections {tocExpanded ? "−" : "+"}</button>
+        <ol id="article-contents">
           {#each tocItems(post) as item}
             <li><a href={`#${item.id}`} title={`Jump to ${item.label} in this guide`}>{item.label}</a></li>
           {/each}
@@ -466,7 +507,7 @@
               <strong>{post.midArticleCta.heading}</strong>
               <p>{post.midArticleCta.copy}</p>
               <div class="article-callout-actions">
-                <a class="button button-primary" href="/contact/" title={post.midArticleCta.heading}>{post.midArticleCta.label}</a>
+                <a class="button button-primary" href={contactHrefWithContext("/contact/#request-form", {sourcePath: postPath, sourceTitle: breadcrumbTitle, sourceCta: post.midArticleCta.label})} title={post.midArticleCta.heading}>{post.midArticleCta.label}</a>
                 {#if post.midArticleCta.secondaryHref}
                   <a class="text-link" href={post.midArticleCta.secondaryHref} title={post.midArticleCta.secondaryLabel}>{post.midArticleCta.secondaryLabel}</a>
                 {/if}
@@ -512,9 +553,9 @@
   />
 
   <CtaBand
-    heading={post.finalCta?.heading || "Need this fixed on a real site?"}
-    copy={post.finalCta?.copy || post.cta || "Send the URL, the symptom, what should happen instead, and anything that changed recently."}
-    label={post.finalCta?.label || "Send This Website Problem"}
+    heading={readingAction?.heading || post.finalCta?.heading || "Need this fixed on a real site?"}
+    copy={readingAction?.copy || post.finalCta?.copy || post.cta || "Send the URL, the symptom, what should happen instead, and anything that changed recently."}
+    label={readingAction?.label || post.finalCta?.label || "Send This Website Problem"}
     secondaryLabel={post.finalCta?.secondaryLabel || ""}
     secondaryHref={post.finalCta?.secondaryHref || ""}
     sourceTitle={post.h1 || post.title}

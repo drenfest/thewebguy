@@ -140,7 +140,7 @@
     </details>{/each}</div>
     </section>
   <div id="get-quote">
-    <CtaBand heading="A second set of eyes. A clearer next step." copy="Share the goal and current state. I will confirm fit and propose a scope. The quote is free; hands-on engineering starts after approval." label="Get an AI Review Quote" secondaryLabel="See AI Code Review" secondaryHref="/ai-development-oversight/ai-code-review/" />
+    <CtaBand heading="A second set of eyes. A clearer next step." copy="Share the goal and current state. I will confirm fit and propose a scope. The quote is free; hands-on engineering starts after approval." label="Get an AI Review Quote" sourceTitle={hub.h1} secondaryLabel="See AI Code Review" secondaryHref="/ai-development-oversight/ai-code-review/" />
     </div>
   <section class="section ai-contained ai-faq-layout" id="questions">
     <div class="ai-section-intro">

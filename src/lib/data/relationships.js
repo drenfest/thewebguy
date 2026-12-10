@@ -151,7 +151,7 @@ export function serviceRelatedProjectItems(service, relatedServices = [], relate
     ...relatedServices.map((related) => ({
       label: "Related service",
       title: related.eyebrow || related.h1,
-      copy: `Useful when this ${service.eyebrow.toLowerCase()} project also needs ${conciseCopy(related.intro).replace(/^[A-Z]/, (letter) => letter.toLowerCase())}`,
+      copy: related.intro,
       href: serviceUrl(related.slug),
       linkLabel: `View ${related.eyebrow || related.h1}`
     })),

@@ -10,11 +10,9 @@
   import TopicalLinks from "$lib/components/TopicalLinks.svelte";
   import ContextualSupport from "$lib/components/ContextualSupport.svelte";
   import InternalLinkCopy from "$lib/components/InternalLinkCopy.svelte";
-  import ProofPanel from "$lib/components/ProofPanel.svelte";
   import SortableTable from "$lib/components/SortableTable.svelte";
   import { blogUrl, servicePages, serviceUrl, somethingBrokePosts } from "$lib/data/content.js";
   import { staticHeroImages } from "$lib/data/hero-images.js";
-  import { servicesHubProof } from "$lib/data/proof.js";
   import { breadcrumbSchema, schemaList, serviceCatalogFromPages, serviceListSchema } from "$lib/data/schema.js";
 
   const breadcrumbs = [
@@ -147,7 +145,7 @@
   const coreServiceSummaryItems = coreServicePages.map((service) => summaryForService(service));
   const focusedSupportSummaryGroups = focusedSupportGroups.map(([group, pages]) => [
     group,
-    pages.map((service) => summaryForService(service, group))
+    pages.map((service) => ({ ...summaryForService(service, ""), bullets: [] }))
   ]);
   const symptomSummaryBullets = [
     "Name the symptom before choosing a service",
@@ -232,15 +230,19 @@
 
 <main>
   <Hero
+    compact={true}
+    showCapabilityLinks={false}
     eyebrow="Contract website services"
-    h1="Contract Website Services for WordPress, SEO, Tracking, and Site Fixes"
+    h1="Website fixes, builds, and support."
     intro="Practical contract web support for businesses, agencies, ecommerce stores, SEO teams, and overloaded marketing teams that need useful website work done."
+    secondary="Browse all services"
+    secondaryHref="#service-catalog"
     image={staticHeroImages.services}
   />
 
   <Breadcrumbs items={breadcrumbs} />
 
-  <section class="section soft-section section-effect section-effect--signals section-effect--low">
+  <section class="section soft-section service-directory section-effect section-effect--signals section-effect--low">
     <SectionHeading eyebrow="Start with the task" h2="Choose your starting point" />
     <ul class="check-list">
       <li>Something broke: <a class="text-link" href="/services/website-fixes/">website fixes</a>.</li>
@@ -252,24 +254,18 @@
   </section>
 
 
-  <section class="section split-section soft-section">
-    <div><SectionHeading eyebrow="AI Development Oversight" h2="Using AI to Build or Change Your Website?" body="Add experienced engineering review around the work. Start with a code review, pre-launch QA, production oversight, or practical guardrails for your team." /></div>
-    <div><a class="button button-primary" href="/ai-development-oversight/">Explore AI Development</a><p>Free quote. Review and implementation are paid work with scope agreed first.</p></div>
-  </section>
-
-  <section class="section section-effect section-effect--hex section-effect--medium">
+  <section id="service-catalog" class="section section-effect section-effect--hex section-effect--medium" style="scroll-margin-top: 96px;">
     <SectionHeading
       eyebrow="Website services"
       h2="Choose the help closest to the actual problem"
       body="Start with what is broken, what needs to change, or what you want to build. You do not need to choose the perfect category before contacting me."
     />
+    <p>For a review of an existing build, <a class="text-link" href="/ai-development-oversight/" title="Compare AI code review, website launch QA and cleanup services">compare code review, launch QA, and cleanup</a>. To inspect completed work first, <a class="text-link" href="/fix-notes/" title="Browse documented website repair and implementation work">browse the Web Fixes work log</a>.</p>
     <SummaryLinkGrid items={coreServiceSummaryItems} />
     <details class="service-comparison-details"><summary>Compare the inputs and deliverables for common services</summary>
       <SortableTable caption="Service comparison and handoff table" columns={serviceTableColumns} rows={serviceRows} />
     </details>
   </section>
-
-  <ProofPanel proof={servicesHubProof} />
 
   <section class="section soft-section section-effect section-effect--signals section-effect--low">
     <SectionHeading
@@ -278,8 +274,10 @@
       body="Know what is broken or what needs to change? Start with the closest problem below. Each service explains what I check, what the work can include, and what to send for a quote. You do not need to choose the perfect category before contacting me."
     />
     {#each focusedSupportSummaryGroups as [group, pages]}
-      <SectionHeading eyebrow="Service options" h2={group} />
-      <SummaryLinkGrid className="summary-link-grid summary-link-grid--compact" items={pages} />
+      <details class="service-directory-group">
+        <summary>{group}<span>{pages.length} options</span></summary>
+        <SummaryLinkGrid className="summary-link-grid summary-link-grid--compact" items={pages} />
+      </details>
     {/each}
   </section>
 

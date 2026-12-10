@@ -119,18 +119,12 @@
 
   function locationSummaryItem(location) {
     return {
-      label: location.region,
       title: `${location.city}, ${location.state}`,
-      copy: `Hourly or project-based WordPress, SEO, tracking, website fixes, and webmaster support for businesses in and around ${location.city}.`,
-      bullets: [
-        "Local-friendly city page",
-        "Remote-friendly support",
-        "Routes into WordPress, fixes, SEO, tracking, and webmaster help"
-      ],
       href: locationUrl(location.slug),
-      linkLabel: `View ${location.city} support`
+      linkLabel: `View ${location.city} website support`
     };
   }
+
 </script>
 
 <Seo
@@ -139,11 +133,11 @@
   schema={seoSchema}
 />
 
-<main>
+<main class="locations-index-page">
   <Hero
     eyebrow="Website support service areas"
     h1="Local-Friendly Website Support by City and Region"
-    intro={updates.static["/locations/"].copy["Hero introduction"]}
+    intro={`${updates.static["/locations/"].copy["Hero introduction"]} Support includes WordPress, website fixes, technical SEO, tracking, and ongoing webmaster help.`}
     cta="Request Local Web Support"
     image={staticHeroImages.locations}
   />

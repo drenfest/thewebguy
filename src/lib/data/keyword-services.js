@@ -338,6 +338,7 @@ export const keywordLandingSpecs = [
       },
       {
         h2: "What gets checked first",
+        intro: "Seeing an internal server error at checkout? Send the exact message, the step where it appeared, and when it happened. Leave out customer and payment details.",
         cards: [
           ["Reproduce the checkout path", "Test product, cart, checkout, payment option, shipping/tax calculation, order creation, thank-you state, and customer/admin notifications."],
           ["Inspect JavaScript and network errors", "Check console errors, failed AJAX requests, blocked scripts, plugin assets, checkout fragments, and theme or optimization conflicts."],
@@ -1281,7 +1282,7 @@ export function buildKeywordLandingPage(spec) {
             const relatedService = coreServicePages.find((service) => service.slug === slug) || keywordLandingSpecs.find((item) => item.slug === slug);
             const title = relatedService?.eyebrow || slug.split("-").map((part) => part[0].toUpperCase() + part.slice(1)).join(" ");
             const relatedContext = relatedService?.intent || relatedService?.intro || `the request also needs ${title.toLowerCase()}`;
-            return [title, `Use ${title} when ${relatedContext.replace(/^[A-Z]/, (letter) => letter.toLowerCase()).replace(/[.]$/, "")}.`, `/services/${slug}/`, `View ${title}`];
+            return [title, relatedContext, `/services/${slug}/`, `View ${title}`];
           }))
         ]
       },

@@ -2106,12 +2106,12 @@
       },
       "links": [
         {
-          "text": "Shopify staging-theme performance work",
-          "href": "/fix-notes/optimized-shopify-theme-page-speed-core-web-vitals/"
-        },
-        {
           "text": "Shopify performance release and rollback",
           "href": "/fix-notes/turned-shopify-speed-audit-verified-theme-release/"
+        },
+        {
+          "text": "Shopify staging-theme performance work",
+          "href": "/fix-notes/optimized-shopify-theme-page-speed-core-web-vitals/"
         }
       ],
       "meta": "Browse Shopify work notes covering theme-file review, staging performance changes, product and cart checks, and release preparation with rollback."

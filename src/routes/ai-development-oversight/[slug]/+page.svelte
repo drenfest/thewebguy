@@ -383,7 +383,7 @@
     </section>
   {/if}
   <div id="get-quote">
-    <CtaBand heading="Start with your project and a question." copy="Tell me what exists, what you need checked, and your next deadline. I will confirm fit, scope, and cost. No repository URL required." label={service.cta} sourceTitle={service.eyebrow} />
+    <CtaBand heading={service.slug === "ai-code-review" ? "Send the change you want reviewed." : service.slug === "ai-production-oversight" ? "Plan the next release review." : service.slug === "ai-website-qa" ? "Choose the journey to test first." : "Start with the mistake that keeps returning."} copy={service.slug === "ai-code-review" ? "Describe the change, what it should do, and your merge or launch deadline. Private code access can be arranged after scope and cost are agreed." : service.slug === "ai-production-oversight" ? "Share your release cadence, the next change, and who owns approval and deployment. We can start with one review before agreeing recurring support." : service.slug === "ai-website-qa" ? "Send the public or staging URL, the visitor action that matters most, and your launch date. We will agree the devices, browsers, delivery checks, and retesting in scope." : "Describe a recent failure, how your team caught it, and the checks you already run. I will scope a targeted check and document who responds when it fails."} label={service.cta} sourceTitle={service.eyebrow} />
     </div>
   <section class="section ai-contained ai-faq-layout" id="questions">
     <div class="ai-section-intro">

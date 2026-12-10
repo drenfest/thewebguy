@@ -45,11 +45,11 @@
       h2={category.heading || `Recent ${category.label} notes`}
       body="Short work notes from related cleanup, debugging, implementation, and support tasks."
     />
-    <FixNoteList notes={category.notes} currentCategorySlug={category.slug} />
     {#if updates.noteCategories[category.slug]?.links.length}
       <h3>Related Shopify work</h3>
       <ul>{#each updates.noteCategories[category.slug].links as link}<li><a class="text-link" href={link.href}>{link.text}</a></li>{/each}</ul>
     {/if}
+    <FixNoteList notes={category.notes} currentCategorySlug={category.slug} />
   </section>
 
   <CtaBand
