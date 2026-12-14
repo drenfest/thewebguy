@@ -4,6 +4,7 @@
   import Hero from "$lib/components/Hero.svelte";
   import Seo from "$lib/components/Seo.svelte";
   import Breadcrumbs from "$lib/components/Breadcrumbs.svelte";
+  import ArchiveGuidance from "$lib/components/ArchiveGuidance.svelte";
   import SectionHeading from "$lib/components/SectionHeading.svelte";
   import SummaryLinkGrid from "$lib/components/SummaryLinkGrid.svelte";
   import CtaBand from "$lib/components/CtaBand.svelte";
@@ -74,6 +75,7 @@
   </Hero>
 
   <Breadcrumbs items={breadcrumbs} />
+  <ArchiveGuidance path={tagPath} />
 
   <section class="section section-effect section-effect--signals section-effect--low" id="tag-articles">
     <SectionHeading

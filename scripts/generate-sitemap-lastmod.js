@@ -1,150 +1,62 @@
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath, pathToFileURL } from "node:url";
-import { aiDevelopmentPages, aiDevelopmentUrl } from "../src/lib/data/ai-development.js";
+import { readFileSync, writeFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { fixNotes, fixNoteUrl } from "../src/lib/data/content.js";
+import { sitemapGroups } from "../src/lib/data/sitemap.js";
+import { revisedDates, siteDate, validateDates } from "./content-date-utils.js";
 
-const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const contentModule = await import(pathToFileURL(resolve(root, "src/lib/data/content.js")).href);
-const {
-  coreServicePages,
-  blogCategories,
-  blogCategoryUrl,
-  blogPosts,
-  blogTags,
-  blogTagUrl,
-  blogUrl,
-  fixNoteCategories,
-  fixNoteCategoryUrl,
-  fixNotes,
-  fixNoteUrl,
-  keywordServicePages,
-  locationPages,
-  locationUrl,
-  servicePages,
-  serviceUrl,
-  sitesForSale,
-  siteForSaleUrl,
-  skillPages,
-  skillUrl
-} = contentModule;
+const root = new URL("../", import.meta.url);
+const registryFile = new URL("src/lib/data/content-dates.json", root);
+const lastmodFile = new URL("src/lib/data/sitemap-lastmod.json", root);
+const fingerprintFile = new URL("scripts/content-fingerprints.json", root);
+const today = siteDate();
+const existing = JSON.parse(readFileSync(registryFile, "utf8"));
+const paths = Object.values(sitemapGroups()).flat();
+const catalog = new Set(paths);
+if (!paths.length || catalog.size !== paths.length) throw new Error("Empty or duplicate sitemap paths");
 
-const registryPath = resolve(root, "src/lib/data/content-dates.json");
-const generatedPath = resolve(root, "src/lib/data/sitemap-lastmod.json");
-const today = new Date().toISOString().slice(0, 10);
-const existingRegistry = existsSync(registryPath)
-  ? JSON.parse(readFileSync(registryPath, "utf8"))
-  : {};
-const registry = {};
+function writeJson(file, value) {
+  const json = JSON.stringify(value, null, 2) + "\n";
+  if (readFileSync(file, "utf8").replaceAll("\r\n", "\n") !== json) writeFileSync(file, json);
+}
 
-function gitDates(paths = [], search = "") {
-  try {
-    const args = ["log", "--format=%ad", "--date=short", "--reverse"];
-    if (search) args.push("-S", search);
-    args.push("--", ...paths.filter(Boolean));
-    const dates = execFileSync("git", args, { cwd: root, encoding: "utf8" })
-      .split(/\r?\n/)
-      .map((value) => value.trim())
-      .filter(Boolean);
-    return dates.length ? { published: dates[0], updated: dates.at(-1) } : null;
-  } catch {
-    return null;
+// Retain established publication dates and file order. New work notes can have
+// an explicit historical date. Other new pages start on their first build.
+const notes = new Map(fixNotes.map(note => [fixNoteUrl(note.slug), note]));
+let registry = Object.fromEntries(Object.entries(existing).filter(([path]) => catalog.has(path)));
+for (const path of paths) {
+  const note = notes.get(path);
+  const published = note?.date || today;
+  registry[path] ??= { published, updated: note?.lastUpdated || published };
+  validateDates(path, registry[path], today);
+  if (note && registry[path].published !== note.date) throw new Error("Check Web Fix publication date for " + path);
+}
+
+let rebuild = false;
+if (process.argv.includes("--rendered")) {
+  const { renderedFingerprints } = await import("./content-fingerprint.js");
+  const previous = JSON.parse(readFileSync(fingerprintFile, "utf8"));
+  const current = await renderedFingerprints(paths);
+  const revised = revisedDates(registry, previous, current, today);
+  const changed = paths.filter(path => revised[path].updated !== registry[path].updated);
+  if (changed.length) {
+    console.log("Updated content dates for " + changed.length + " pages", changed.slice(0, 20));
+    registry = revised;
+    rebuild = true;
   }
+  writeJson(fingerprintFile, current);
 }
 
-function add(url, { paths = [], search = "", published = "", updated = "" } = {}) {
-  const existing = existingRegistry[url];
-  if (existing?.published && existing?.updated) {
-    registry[url] = existing;
-    return;
-  }
+writeJson(registryFile, registry);
+writeJson(lastmodFile, Object.fromEntries(Object.entries(registry).map(([path, dates]) => [path, dates.updated])));
+console.log("Checked publication and update dates for " + paths.length + " URLs.");
 
-  const history = gitDates(paths, search);
-  const publishedDate = published || existing?.published || history?.published || today;
-  registry[url] = {
-    published: publishedDate,
-    updated: updated || existing?.updated || history?.updated || publishedDate
-  };
+// The first build contains the old dates. Only rebuild if the rendered content
+// actually changed. A fresh process also catches changes to date-sorted archives.
+if (rebuild) {
+  const pass = Number(process.argv[3] || 1);
+  if (pass >= 3) throw new Error("Rendered content dates did not stabilize");
+  const options = { cwd: fileURLToPath(root), stdio: "inherit", windowsHide: true };
+  execFileSync(process.execPath, ["node_modules/vite/bin/vite.js", "build"], options);
+  execFileSync(process.execPath, [fileURLToPath(import.meta.url), "--rendered", String(pass + 1)], options);
 }
-
-const coreServicesDataPath = "src/lib/data/services.js";
-const keywordServicesDataPath = "src/lib/data/keyword-services.js";
-const blogDataPath = "src/lib/data/blog.js";
-const fixNotesDataPath = "src/lib/data/fix-notes.js";
-const skillsDataPath = "src/lib/data/skills.js";
-const locationsDataPath = "src/lib/data/locations.js";
-const sitesForSaleDataPath = "src/lib/data/sites-for-sale.js";
-const coreServiceSlugs = new Set(coreServicePages.map((service) => service.slug));
-const keywordServiceSlugs = new Set(keywordServicePages.map((service) => service.slug));
-
-add("/", { paths: ["src/routes/+page.svelte"] });
-add("/services/", { paths: ["src/routes/services/+page.svelte"] });
-add("/ai-development-oversight/", { paths: ["src/routes/ai-development-oversight/+page.svelte"] });
-add("/blog/", { paths: ["src/routes/blog/+page.svelte"] });
-add("/fix-notes/", { paths: ["src/routes/fix-notes/+page.svelte"] });
-add("/sites-for-sale/", { paths: ["src/routes/sites-for-sale/+page.svelte"] });
-add("/skills/", { paths: ["src/routes/skills/+page.svelte"] });
-add("/locations/", { paths: ["src/routes/locations/+page.svelte"] });
-for (const route of ["about", "rate", "contact", "faq", "privacy", "terms"]) {
-  add(`/${route}/`, { paths: [`src/routes/${route}/+page.svelte`] });
-}
-
-for (const page of aiDevelopmentPages) {
-  add(aiDevelopmentUrl(page.slug), { paths: ["src/lib/data/ai-development.js"], search: page.slug });
-}
-
-for (const service of servicePages) {
-  const dataPath = coreServiceSlugs.has(service.slug)
-    ? coreServicesDataPath
-    : keywordServiceSlugs.has(service.slug)
-      ? keywordServicesDataPath
-      : coreServicesDataPath;
-  add(serviceUrl(service.slug), { paths: [dataPath], search: service.slug });
-}
-
-for (const post of blogPosts) {
-  add(blogUrl(post.slug), { paths: [blogDataPath], search: post.slug });
-}
-
-for (const category of blogCategories) {
-  add(blogCategoryUrl(category.slug), { paths: [blogDataPath], search: category.slug });
-}
-
-for (const tag of blogTags) {
-  add(blogTagUrl(tag.slug), { paths: [blogDataPath], search: tag.slug });
-}
-
-for (const note of fixNotes) {
-  add(fixNoteUrl(note.slug), {
-    paths: [fixNotesDataPath],
-    search: note.slug,
-    published: note.date,
-    updated: note.lastUpdated || note.date
-  });
-}
-
-for (const category of fixNoteCategories) {
-  add(fixNoteCategoryUrl(category.slug), { paths: [fixNotesDataPath], search: category.slug });
-}
-
-for (const site of sitesForSale) {
-  add(siteForSaleUrl(site.slug), { paths: [sitesForSaleDataPath], search: site.slug });
-}
-
-for (const skill of skillPages) {
-  add(skillUrl(skill.slug), { paths: [skillsDataPath], search: skill.slug });
-}
-
-for (const location of locationPages) {
-  add(locationUrl(location.slug), { paths: [locationsDataPath], search: location.slug });
-}
-
-const lastmod = Object.fromEntries(
-  Object.entries(registry).map(([url, dates]) => [url, dates.updated])
-);
-
-mkdirSync(dirname(registryPath), { recursive: true });
-writeFileSync(registryPath, `${JSON.stringify(registry, null, 2)}\n`);
-writeFileSync(generatedPath, `${JSON.stringify(lastmod, null, 2)}\n`);
-
-console.log(`Stored publication and update dates for ${Object.keys(registry).length} URLs.`);

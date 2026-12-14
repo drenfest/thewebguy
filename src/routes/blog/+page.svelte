@@ -294,7 +294,7 @@
       {#each matchingPosts as post (post.slug)}
         <article class="latest-article-card">
           <div>
-            <span class="reading-byline">{formatArticleDate(post)} · {categoryLabel(post.category)}</span>
+            <span class="reading-byline"><time datetime={updatedDateForUrl(blogUrl(post.slug))}>{formatArticleDate(post)}</time> · {categoryLabel(post.category)}</span>
             <h3><a href={blogUrl(post.slug)} title={`Read ${post.title.replace(" | The Web Guy", "")}`}>{post.title.replace(" | The Web Guy", "")}</a></h3>
             <p>{post.summary}</p>
             <div class="blog-card-tags" aria-label={`${post.title.replace(" | The Web Guy", "")} tags`}>

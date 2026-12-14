@@ -234,6 +234,14 @@ The `/ai-development-oversight/` hub and its four child services use `src/lib/da
 - `/llms-full.txt`: fuller Markdown context with service summaries, skill summaries, blog guide summaries, FAQs, location pages, and guardrails.
 - `/robots.txt`: links to the LLM files, points to the sitemap, and blocks `/api/` from crawlers.
 
+## XML sitemaps and content dates
+
+`/sitemap.xml` lists eight child sitemaps. The [sitemap route guide](src/routes/sitemap.xml/README.md "Read about XML sitemap coverage and content update dates") describes their coverage. Tools that need individual page URLs can call `readSitemap(origin)` from `scripts/sitemap-reader.mjs`.
+
+`npm run build` compares the rendered pages with the previous release. Review and commit changes to `scripts/content-fingerprints.json`, `src/lib/data/content-dates.json` and `src/lib/data/sitemap-lastmod.json` with the corresponding content. The production build refreshes changed dates before serving the site. Build artifacts on Render are temporary, so committing these files locally preserves the same baseline on future deployments.
+
+Run `node --test tests/verification/sitemap.test.mjs tests/verification/content-dates.test.mjs` for offline checks. With a local production preview running, `node scripts/verify-quote-routes.mjs http://127.0.0.1:4173` checks every child file and its canonical pages. Use the port shown by the preview server.
+
 ## IndexNow
 
 The IndexNow key file is committed under `static/` so it deploys at the site root:
@@ -243,7 +251,7 @@ The IndexNow key file is committed under `static/` so it deploys at the site roo
 - Key URL: `https://thewebguy.app/70a004fc5cee483aaaef7d2b98043fd0.txt`
 - URL source: `https://thewebguy.app/sitemap.xml`
 
-After a deploy, submit the live sitemap URLs to IndexNow with the current key. Local helper scripts may live in an ignored `tools/` directory, but `tools/` is not part of the tracked project.
+After a deploy, use the changed page URLs from the child sitemaps for IndexNow. Local helper scripts may live in an ignored `tools/` directory.
 
 ## Project Structure
 

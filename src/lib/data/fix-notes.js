@@ -2299,11 +2299,6 @@ for (const note of fixNotes) {
   note.billing = fixNoteBilling[note.slug] || null;
   note.serviceSlug = serviceAliases[note.serviceSlug] || note.serviceSlug;
   note.relatedServices = (note.relatedServices || []).map(slug => serviceAliases[slug] || slug);
-  if (note.billing && note.date < "2026-10-21") note.lastUpdated = "2026-10-21";
-  // The dated content registry owns publication/update events, rather than
-  // inferring a content revision from the historical client-work date.
-  const recorded = contentDates[`/fix-notes/${note.slug}/`];
-  if (recorded?.updated && recorded.updated > note.date) note.lastUpdated = recorded.updated;
 }
 
 function slugify(value = "") {
@@ -2424,7 +2419,12 @@ function fixNoteMatchDetails(note, service = {}) {
   };
 }
 
-fixNotes.forEach(applyEditorialNote);
+for (const note of fixNotes) {
+  applyEditorialNote(note);
+  // The visible byline and BlogPosting use the same update as the sitemap.
+  const dates = contentDates[fixNoteUrl(note.slug)];
+  if (dates) note.lastUpdated = dates.updated > dates.published ? dates.updated : null;
+}
 for (const category of fixNoteCategoryDefinitions) {
   const headings = {"ai-website-cleanup":"Recent AI website cleanup notes", "api-integrations":"Recent API integration notes", "automation-internal-tools":"Recent automation and internal tools notes", "ecommerce-support":"Recent ecommerce support notes", "landing-pages":"Recent landing page notes", "page-speed":"Recent page speed notes", "production-debugging":"Recent production debugging notes", "security-hosting":"Recent security and hosting notes", "technical-seo":"Recent technical SEO notes", "tracking-analytics":"Recent tracking and analytics notes", "website-fixes":"Recent website repair notes", "wordpress-support":"Recent WordPress support notes"};
   category.heading = headings[category.slug];

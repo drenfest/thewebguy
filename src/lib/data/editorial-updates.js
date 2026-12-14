@@ -607,7 +607,6 @@ export function applyEditorialNote(note) {
   if (copy["The problem"]) note.problemSummary = copy["The problem"];
   if (copy["Hero description"]) note.excerpt = copy["Hero description"];
   if (copy["What I changed list"]) note.whatIChanged = [copy["What I changed list"]];
-  if (Object.keys(copy).length || patch.title || patch.meta) note.lastUpdated = "2026-11-02";
   note.editorialBridge = copy["Where this fix usually leads next"] || copy["How this relates to your project"];
   if (note.slug === "cleaned-up-crawl-paths-google-slow-to-index") note.editorialBridge = "Crawl analysis and internal linking can identify the contextual routes and page distinctions that need attention.";
   if (note.slug === "fixed-wordpress-critical-error-caused-cache-plugin") note.editorialBridge = "For failures caused by interacting extensions, use WordPress plugin-conflict help to scope the investigation.";

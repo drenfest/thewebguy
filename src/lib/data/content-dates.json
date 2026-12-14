@@ -1,35 +1,35 @@
 {
   "/": {
     "published": "2026-06-11",
-    "updated": "2026-12-10"
+    "updated": "2026-12-13"
   },
   "/services/": {
     "published": "2026-06-11",
-    "updated": "2026-12-10"
+    "updated": "2026-12-13"
   },
   "/ai-development-oversight/": {
     "published": "2026-09-30",
-    "updated": "2026-09-30"
+    "updated": "2026-12-13"
   },
   "/blog/": {
     "published": "2026-06-11",
-    "updated": "2026-12-10"
+    "updated": "2026-12-13"
   },
   "/fix-notes/": {
     "published": "2026-06-30",
-    "updated": "2026-12-10"
+    "updated": "2026-12-13"
   },
   "/sites-for-sale/": {
     "published": "2026-07-22",
-    "updated": "2026-12-10"
+    "updated": "2026-12-13"
   },
   "/skills/": {
     "published": "2026-06-11",
-    "updated": "2026-11-02"
+    "updated": "2026-12-13"
   },
   "/locations/": {
     "published": "2026-06-11",
-    "updated": "2026-12-10"
+    "updated": "2026-12-13"
   },
   "/about/": {
     "published": "2026-06-11",
@@ -37,15 +37,15 @@
   },
   "/rate/": {
     "published": "2026-06-11",
-    "updated": "2026-12-10"
+    "updated": "2026-12-13"
   },
   "/contact/": {
     "published": "2026-06-11",
-    "updated": "2026-12-10"
+    "updated": "2026-12-13"
   },
   "/faq/": {
     "published": "2026-06-11",
-    "updated": "2026-12-10"
+    "updated": "2026-12-13"
   },
   "/privacy/": {
     "published": "2026-06-12",
@@ -57,43 +57,43 @@
   },
   "/ai-development-oversight/ai-code-review/": {
     "published": "2026-09-30",
-    "updated": "2026-12-10"
+    "updated": "2026-12-13"
   },
   "/ai-development-oversight/ai-production-oversight/": {
     "published": "2026-09-30",
-    "updated": "2026-12-10"
+    "updated": "2026-12-13"
   },
   "/ai-development-oversight/ai-website-qa/": {
     "published": "2026-09-30",
-    "updated": "2026-12-10"
+    "updated": "2026-12-13"
   },
   "/ai-development-oversight/ai-development-guardrails/": {
     "published": "2026-09-30",
-    "updated": "2026-12-10"
+    "updated": "2026-12-13"
   },
   "/services/wordpress-support/": {
     "published": "2026-06-29",
-    "updated": "2026-12-10"
+    "updated": "2026-12-13"
   },
   "/services/technical-seo-implementation/": {
     "published": "2026-06-29",
-    "updated": "2026-12-10"
+    "updated": "2026-12-13"
   },
   "/services/landing-pages/": {
     "published": "2026-06-29",
-    "updated": "2026-12-10"
+    "updated": "2026-12-13"
   },
   "/services/site-speed-performance/": {
     "published": "2026-06-29",
-    "updated": "2026-12-10"
+    "updated": "2026-12-13"
   },
   "/services/website-fixes/": {
     "published": "2026-06-29",
-    "updated": "2026-12-10"
+    "updated": "2026-12-13"
   },
   "/services/ai-built-website-cleanup/": {
     "published": "2026-06-29",
-    "updated": "2026-12-10"
+    "updated": "2026-12-13"
   },
   "/services/agency-overflow/": {
     "published": "2026-06-29",
@@ -101,11 +101,11 @@
   },
   "/services/ecommerce-support/": {
     "published": "2026-06-29",
-    "updated": "2026-12-10"
+    "updated": "2026-12-13"
   },
   "/services/analytics-tracking/": {
     "published": "2026-06-29",
-    "updated": "2026-12-10"
+    "updated": "2026-12-13"
   },
   "/services/api-integrations/": {
     "published": "2026-06-29",
@@ -113,31 +113,31 @@
   },
   "/services/security-hosting-reliability/": {
     "published": "2026-06-29",
-    "updated": "2026-12-10"
+    "updated": "2026-12-13"
   },
   "/services/automation-internal-tools/": {
     "published": "2026-06-29",
-    "updated": "2026-12-10"
+    "updated": "2026-12-13"
   },
   "/services/ongoing-webmaster-support/": {
     "published": "2026-06-29",
-    "updated": "2026-12-10"
+    "updated": "2026-12-13"
   },
   "/services/react-static-sites/": {
     "published": "2026-06-29",
-    "updated": "2026-12-10"
+    "updated": "2026-12-13"
   },
   "/services/wordpress-help/": {
     "published": "2026-06-29",
-    "updated": "2026-12-10"
+    "updated": "2026-12-13"
   },
   "/services/wordpress-website-support/": {
     "published": "2026-06-29",
-    "updated": "2026-12-10"
+    "updated": "2026-12-13"
   },
   "/services/wordpress-maintenance/": {
     "published": "2026-06-29",
-    "updated": "2026-12-10"
+    "updated": "2026-12-13"
   },
   "/services/wordpress-troubleshooting/": {
     "published": "2026-06-29",
@@ -145,11 +145,11 @@
   },
   "/services/fix-wordpress-issue/": {
     "published": "2026-06-29",
-    "updated": "2026-12-10"
+    "updated": "2026-12-13"
   },
   "/services/fix-broken-wordpress-site/": {
     "published": "2026-06-29",
-    "updated": "2026-12-10"
+    "updated": "2026-12-13"
   },
   "/services/wordpress-emergency-support/": {
     "published": "2026-06-29",
@@ -157,11 +157,11 @@
   },
   "/services/wordpress-white-screen-of-death-fix/": {
     "published": "2026-06-29",
-    "updated": "2026-12-10"
+    "updated": "2026-12-13"
   },
   "/services/woocommerce-checkout-error-fix/": {
     "published": "2026-06-29",
-    "updated": "2026-12-10"
+    "updated": "2026-12-13"
   },
   "/services/contact-form-not-working-wordpress/": {
     "published": "2026-06-29",
@@ -169,31 +169,31 @@
   },
   "/services/elementor-layout-broken/": {
     "published": "2026-06-29",
-    "updated": "2026-12-10"
+    "updated": "2026-12-13"
   },
   "/services/wordpress-plugin-conflict-help/": {
     "published": "2026-06-29",
-    "updated": "2026-12-10"
+    "updated": "2026-12-13"
   },
   "/services/wordpress-developer-for-small-tasks/": {
     "published": "2026-06-29",
-    "updated": "2026-12-10"
+    "updated": "2026-12-13"
   },
   "/services/hourly-wordpress-developer/": {
     "published": "2026-06-29",
-    "updated": "2026-12-10"
+    "updated": "2026-12-13"
   },
   "/services/seo-audit-implementation/": {
     "published": "2026-06-29",
-    "updated": "2026-12-10"
+    "updated": "2026-12-13"
   },
   "/services/technical-seo-developer/": {
     "published": "2026-06-29",
-    "updated": "2026-12-10"
+    "updated": "2026-12-13"
   },
   "/services/schema-implementation-service/": {
     "published": "2026-06-29",
-    "updated": "2026-12-10"
+    "updated": "2026-12-13"
   },
   "/services/website-integration-help/": {
     "published": "2026-07-08",
@@ -201,39 +201,39 @@
   },
   "/services/web-services-automation/": {
     "published": "2026-07-08",
-    "updated": "2026-12-10"
+    "updated": "2026-12-13"
   },
   "/services/ga4-gtm-setup-help/": {
     "published": "2026-06-29",
-    "updated": "2026-12-10"
+    "updated": "2026-12-13"
   },
   "/services/conversion-tracking-troubleshooting/": {
     "published": "2026-06-29",
-    "updated": "2026-12-10"
+    "updated": "2026-12-13"
   },
   "/services/agency-overflow-developer/": {
     "published": "2026-06-29",
-    "updated": "2026-12-10"
+    "updated": "2026-12-13"
   },
   "/services/white-label-wordpress-support/": {
     "published": "2026-06-29",
-    "updated": "2026-12-10"
+    "updated": "2026-12-13"
   },
   "/services/website-maintenance-for-agencies/": {
     "published": "2026-06-29",
-    "updated": "2026-12-10"
+    "updated": "2026-12-13"
   },
   "/services/website-support-for-agencies/": {
     "published": "2026-06-29",
-    "updated": "2026-12-10"
+    "updated": "2026-12-13"
   },
   "/services/shopify-liquid-support/": {
     "published": "2026-06-29",
-    "updated": "2026-12-10"
+    "updated": "2026-12-13"
   },
   "/services/woocommerce-support/": {
     "published": "2026-06-29",
-    "updated": "2026-12-10"
+    "updated": "2026-12-13"
   },
   "/blog/something-broke-on-your-website/": {
     "published": "2026-06-29",
@@ -321,19 +321,19 @@
   },
   "/blog/category/wordpress-cms/": {
     "published": "2026-06-29",
-    "updated": "2026-12-10"
+    "updated": "2026-12-14"
   },
   "/blog/category/seo-pages-ai/": {
     "published": "2026-06-29",
-    "updated": "2026-12-10"
+    "updated": "2026-12-14"
   },
   "/blog/category/ai-development/": {
     "published": "2026-10-09",
-    "updated": "2026-12-10"
+    "updated": "2026-12-14"
   },
   "/blog/category/ecommerce-checkout/": {
     "published": "2026-06-29",
-    "updated": "2026-12-10"
+    "updated": "2026-12-14"
   },
   "/blog/tag/website-fixes/": {
     "published": "2026-06-29",
@@ -353,7 +353,7 @@
   },
   "/blog/tag/embeds-iframes/": {
     "published": "2026-06-29",
-    "updated": "2026-12-10"
+    "updated": "2026-12-14"
   },
   "/blog/tag/forms/": {
     "published": "2026-06-29",
@@ -389,7 +389,7 @@
   },
   "/blog/tag/themes/": {
     "published": "2026-06-29",
-    "updated": "2026-12-10"
+    "updated": "2026-12-14"
   },
   "/blog/tag/page-builders/": {
     "published": "2026-06-29",
@@ -397,7 +397,7 @@
   },
   "/blog/tag/woocommerce/": {
     "published": "2026-06-29",
-    "updated": "2026-12-10"
+    "updated": "2026-12-14"
   },
   "/blog/tag/ecommerce/": {
     "published": "2026-06-29",
@@ -405,7 +405,7 @@
   },
   "/blog/tag/checkout/": {
     "published": "2026-06-29",
-    "updated": "2026-12-10"
+    "updated": "2026-12-14"
   },
   "/blog/tag/landing-pages/": {
     "published": "2026-06-29",
@@ -413,11 +413,11 @@
   },
   "/blog/tag/technical-seo/": {
     "published": "2026-06-29",
-    "updated": "2026-12-10"
+    "updated": "2026-12-14"
   },
   "/blog/tag/seo-audit/": {
     "published": "2026-06-29",
-    "updated": "2026-12-10"
+    "updated": "2026-12-14"
   },
   "/blog/tag/internal-links/": {
     "published": "2026-06-29",
@@ -425,7 +425,7 @@
   },
   "/blog/tag/crawl-analysis/": {
     "published": "2026-06-29",
-    "updated": "2026-12-10"
+    "updated": "2026-12-14"
   },
   "/blog/tag/ai-built/": {
     "published": "2026-06-29",
@@ -437,11 +437,11 @@
   },
   "/blog/tag/automation/": {
     "published": "2026-06-29",
-    "updated": "2026-12-10"
+    "updated": "2026-12-14"
   },
   "/blog/tag/emergency-support/": {
     "published": "2026-06-29",
-    "updated": "2026-12-10"
+    "updated": "2026-12-14"
   },
   "/fix-notes/traced-deceptive-page-warning-obfuscated-database-payload/": {
     "published": "2026-09-26",
@@ -1329,47 +1329,47 @@
   },
   "/fix-notes/category/website-fixes/": {
     "published": "2026-06-30",
-    "updated": "2026-12-10"
+    "updated": "2026-12-13"
   },
   "/fix-notes/category/page-speed/": {
     "published": "2026-06-30",
-    "updated": "2026-12-10"
+    "updated": "2026-12-13"
   },
   "/fix-notes/category/technical-seo/": {
     "published": "2026-06-30",
-    "updated": "2026-12-10"
+    "updated": "2026-12-13"
   },
   "/fix-notes/category/wordpress-support/": {
     "published": "2026-06-30",
-    "updated": "2026-12-10"
+    "updated": "2026-12-13"
   },
   "/fix-notes/category/ai-website-cleanup/": {
     "published": "2026-06-30",
-    "updated": "2026-10-21"
+    "updated": "2026-12-14"
   },
   "/fix-notes/category/tracking-analytics/": {
     "published": "2026-06-30",
-    "updated": "2026-10-21"
+    "updated": "2026-12-13"
   },
   "/fix-notes/category/api-integrations/": {
     "published": "2026-06-30",
-    "updated": "2026-12-10"
+    "updated": "2026-12-13"
   },
   "/fix-notes/category/ecommerce-support/": {
     "published": "2026-06-30",
-    "updated": "2026-12-10"
+    "updated": "2026-12-13"
   },
   "/fix-notes/category/landing-pages/": {
     "published": "2026-06-30",
-    "updated": "2026-12-10"
+    "updated": "2026-12-13"
   },
   "/fix-notes/category/production-debugging/": {
     "published": "2026-06-30",
-    "updated": "2026-10-21"
+    "updated": "2026-12-13"
   },
   "/fix-notes/category/security-hosting/": {
     "published": "2026-07-03",
-    "updated": "2026-10-21"
+    "updated": "2026-12-13"
   },
   "/fix-notes/category/automation-internal-tools/": {
     "published": "2026-07-03",
@@ -1381,7 +1381,7 @@
   },
   "/sites-for-sale/roof-king/": {
     "published": "2026-12-10",
-    "updated": "2026-12-10"
+    "updated": "2026-12-13"
   },
   "/sites-for-sale/modemind/": {
     "published": "2026-07-22",
@@ -1389,51 +1389,51 @@
   },
   "/skills/shopify-plus-liquid/": {
     "published": "2026-06-29",
-    "updated": "2026-12-10"
+    "updated": "2026-12-13"
   },
   "/skills/wordpress-plugin-development/": {
     "published": "2026-06-29",
-    "updated": "2026-12-10"
+    "updated": "2026-12-13"
   },
   "/skills/wordpress-theme-development/": {
     "published": "2026-06-29",
-    "updated": "2026-12-10"
+    "updated": "2026-12-13"
   },
   "/skills/performance-engineering/": {
     "published": "2026-06-29",
-    "updated": "2026-12-10"
+    "updated": "2026-12-13"
   },
   "/skills/production-debugging/": {
     "published": "2026-06-29",
-    "updated": "2026-12-10"
+    "updated": "2026-12-13"
   },
   "/skills/ga4-gtm-measurement-integrity/": {
     "published": "2026-06-29",
-    "updated": "2026-12-10"
+    "updated": "2026-12-13"
   },
   "/skills/rest-api-webhook-integrations/": {
     "published": "2026-06-29",
-    "updated": "2026-12-10"
+    "updated": "2026-12-13"
   },
   "/skills/programmatic-seo/": {
     "published": "2026-06-29",
-    "updated": "2026-12-10"
+    "updated": "2026-12-13"
   },
   "/skills/schema-structured-data/": {
     "published": "2026-06-29",
-    "updated": "2026-12-10"
+    "updated": "2026-12-13"
   },
   "/skills/crawl-analysis-internal-linking/": {
     "published": "2026-06-29",
-    "updated": "2026-12-10"
+    "updated": "2026-12-13"
   },
   "/skills/google-merchant-center-product-data/": {
     "published": "2026-06-29",
-    "updated": "2026-12-10"
+    "updated": "2026-12-13"
   },
   "/skills/cloudflare-dns-ssl/": {
     "published": "2026-06-29",
-    "updated": "2026-12-10"
+    "updated": "2026-12-13"
   },
   "/locations/freeport-il/": {
     "published": "2026-06-29",
