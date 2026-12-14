@@ -5,6 +5,7 @@ import { aiDevelopmentPages, aiDevelopmentUrl, aiDevelopmentRedirects } from "..
 import { sitemapGroups } from "../src/lib/data/sitemap.js";
 import { archiveGuidance } from "../src/lib/data/archive-guidance.js";
 import { readSitemap, siteOrigin } from "./sitemap-reader.mjs";
+import { verifyServiceExamples } from "./verify-service-examples.mjs";
 
 const target = new URL(process.argv[2] || "http://127.0.0.1:4194");
 assert(["localhost", "127.0.0.1", "[::1]"].includes(target.hostname), "Use a local verification server");
@@ -135,4 +136,5 @@ for (const route of ["/llms.txt", "/llms-full.txt"]) {
   assert(!/\$(?:90|55)\/hr/.test(body), `${route}: no old rate`);
 }
 assert.deepEqual(failures, [], "Route verification failed");
+verifyServiceExamples(htmlByPath);
 console.log(`PASS: ${paths.length} sitemap pages in ${Object.keys(groups).length} files; ${aiPaths.length} AI routes; ${linkTargets.size} internal targets; indexing, metadata, schema dates, pricing, anchors, discovery files, and unknown-route 404.`);

@@ -60,7 +60,7 @@
   import { onMount } from 'svelte';
   import SectionHeading from '$lib/components/SectionHeading.svelte';
 
-  let { slug = '' } = $props();
+  let { slug = '', prompts = undefined } = $props();
   const id = $props.id();
   let selected = $state(0);
   let paused = $state(false);
@@ -68,7 +68,7 @@
   let hidden = $state(false);
   let stage;
   const topic = $derived(slug ? category(slug) : routes[selected][3]);
-  const steps = $derived(briefs[topic]);
+  const steps = $derived(prompts ?? briefs[topic]);
   const layer = $derived(slug ? selected : [0, 1, 0, 1, 2][selected]);
   const colors = ['#98eed2', '#7fcdff', '#ada9ff'];
   const planes = [2, 1, 0];

@@ -5,7 +5,7 @@
   },
   "/services/": {
     "published": "2026-06-11",
-    "updated": "2026-12-13"
+    "updated": "2026-12-14"
   },
   "/ai-development-oversight/": {
     "published": "2026-09-30",
@@ -41,7 +41,7 @@
   },
   "/contact/": {
     "published": "2026-06-11",
-    "updated": "2026-12-13"
+    "updated": "2026-12-14"
   },
   "/faq/": {
     "published": "2026-06-11",
@@ -73,7 +73,7 @@
   },
   "/services/wordpress-support/": {
     "published": "2026-06-29",
-    "updated": "2026-12-13"
+    "updated": "2026-12-14"
   },
   "/services/technical-seo-implementation/": {
     "published": "2026-06-29",
@@ -101,7 +101,7 @@
   },
   "/services/ecommerce-support/": {
     "published": "2026-06-29",
-    "updated": "2026-12-13"
+    "updated": "2026-12-14"
   },
   "/services/analytics-tracking/": {
     "published": "2026-06-29",
@@ -113,7 +113,7 @@
   },
   "/services/security-hosting-reliability/": {
     "published": "2026-06-29",
-    "updated": "2026-12-13"
+    "updated": "2026-12-14"
   },
   "/services/automation-internal-tools/": {
     "published": "2026-06-29",
@@ -141,7 +141,7 @@
   },
   "/services/wordpress-troubleshooting/": {
     "published": "2026-06-29",
-    "updated": "2026-12-10"
+    "updated": "2026-12-14"
   },
   "/services/fix-wordpress-issue/": {
     "published": "2026-06-29",
@@ -161,11 +161,11 @@
   },
   "/services/woocommerce-checkout-error-fix/": {
     "published": "2026-06-29",
-    "updated": "2026-12-13"
+    "updated": "2026-12-14"
   },
   "/services/contact-form-not-working-wordpress/": {
     "published": "2026-06-29",
-    "updated": "2026-12-10"
+    "updated": "2026-12-14"
   },
   "/services/elementor-layout-broken/": {
     "published": "2026-06-29",
@@ -229,11 +229,11 @@
   },
   "/services/shopify-liquid-support/": {
     "published": "2026-06-29",
-    "updated": "2026-12-13"
+    "updated": "2026-12-14"
   },
   "/services/woocommerce-support/": {
     "published": "2026-06-29",
-    "updated": "2026-12-13"
+    "updated": "2026-12-14"
   },
   "/blog/something-broke-on-your-website/": {
     "published": "2026-06-29",
@@ -453,7 +453,7 @@
   },
   "/fix-notes/allowed-form-embed-wordpress-security-without-broad-bypass/": {
     "published": "2026-09-28",
-    "updated": "2026-12-10"
+    "updated": "2026-12-14"
   },
   "/fix-notes/added-call-tracking-tag-management-site-verification-static-site/": {
     "published": "2026-09-29",
@@ -549,7 +549,7 @@
   },
   "/fix-notes/fixed-contact-form-email-delivery-authenticated-sending/": {
     "published": "2026-07-01",
-    "updated": "2026-12-10"
+    "updated": "2026-12-14"
   },
   "/fix-notes/resolved-unused-instagram-feed-plugin-issue/": {
     "published": "2026-07-01",
@@ -617,7 +617,7 @@
   },
   "/fix-notes/migrated-site-content-between-domains-without-rebuild/": {
     "published": "2026-05-26",
-    "updated": "2026-11-02"
+    "updated": "2026-12-14"
   },
   "/fix-notes/reviewed-wordpress-site-suspicious-plugin-like-files/": {
     "published": "2026-05-26",
@@ -881,7 +881,7 @@
   },
   "/fix-notes/corrected-repetitive-shopify-collection-titles/": {
     "published": "2026-10-21",
-    "updated": "2026-10-21"
+    "updated": "2026-12-14"
   },
   "/fix-notes/updated-phone-reference-and-cleared-page-cache/": {
     "published": "2026-10-21",
@@ -1025,11 +1025,11 @@
   },
   "/fix-notes/redesigned-shopify-collection-page-in-draft-theme/": {
     "published": "2026-10-21",
-    "updated": "2026-12-10"
+    "updated": "2026-12-14"
   },
   "/fix-notes/implemented-redirect-map-for-reported-broken-urls/": {
     "published": "2026-10-21",
-    "updated": "2026-10-21"
+    "updated": "2026-12-14"
   },
   "/fix-notes/published-sourced-article-with-inline-visual-support/": {
     "published": "2026-10-21",
@@ -1321,7 +1321,7 @@
   },
   "/fix-notes/repaired-form-mail-routing-and-customer-confirmation-mapping/": {
     "published": "2026-12-10",
-    "updated": "2026-12-10"
+    "updated": "2026-12-14"
   },
   "/fix-notes/rebuilt-site-with-editable-block-theme-and-preserved-integrations/": {
     "published": "2026-12-10",
@@ -1429,7 +1429,7 @@
   },
   "/skills/google-merchant-center-product-data/": {
     "published": "2026-06-29",
-    "updated": "2026-12-13"
+    "updated": "2026-12-14"
   },
   "/skills/cloudflare-dns-ssl/": {
     "published": "2026-06-29",
@@ -1474,5 +1474,33 @@
   "/locations/madison-wi/": {
     "published": "2026-06-29",
     "updated": "2026-12-10"
+  },
+  "/services/wordpress-migration-services/": {
+    "published": "2026-12-14",
+    "updated": "2026-12-14"
+  },
+  "/services/woocommerce-product-import/": {
+    "published": "2026-12-14",
+    "updated": "2026-12-14"
+  },
+  "/services/woocommerce-emails-not-sending/": {
+    "published": "2026-12-14",
+    "updated": "2026-12-14"
+  },
+  "/services/wordpress-email-delivery/": {
+    "published": "2026-12-14",
+    "updated": "2026-12-14"
+  },
+  "/services/shopify-migration-services/": {
+    "published": "2026-12-14",
+    "updated": "2026-12-14"
+  },
+  "/services/wordpress-redirect-loops/": {
+    "published": "2026-12-14",
+    "updated": "2026-12-14"
+  },
+  "/services/wordpress-403-forbidden/": {
+    "published": "2026-12-14",
+    "updated": "2026-12-14"
   }
 }

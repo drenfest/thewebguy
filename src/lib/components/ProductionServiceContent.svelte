@@ -1,4 +1,5 @@
 <script>
+  import ServiceExamples from "$lib/components/ServiceExamples.svelte";
   import SectionHeading from "./SectionHeading.svelte";
   import InternalLinkCopy from "./InternalLinkCopy.svelte";
   import FaqList from "./FaqList.svelte";
@@ -7,6 +8,7 @@
 
   let {
     service,
+    guide = undefined,
     sectionStart = 0,
     showProofSection = true,
     showWorkflow = true,
@@ -52,6 +54,8 @@
     {#if section.paragraphs}<InternalLinkCopy paragraphs={section.paragraphs} className="internal-link-copy--wide" />{/if}
   </section>
 {/each}
+
+<ServiceExamples {guide} />
 
 {#if showProofSection}
   <section class="section section-effect section-effect--signals section-effect--low" id={content.proofId}>

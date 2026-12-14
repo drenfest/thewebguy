@@ -1164,8 +1164,8 @@ export const keywordLandingSpecs = [
       {
         h2: "WooCommerce technical work across the store",
         cards: [
-          ["Storefront and product experience", "Build or improve product data, product templates, variations, categories, search, merchandising UI, themes, and front-end behavior."],
-          ["Cart, checkout, and orders", "Work on cart logic, checkout fields, coupons, orders, customer flows, payment gateways, shipping rules, and tax behavior."],
+          ["Storefront and product experience", "Build or improve product data, product templates, variations, categories, search, merchandising UI, themes, and front-end behavior.", "/services/woocommerce-product-import/", "Plan a WooCommerce product import"],
+          ["Cart, checkout, and orders", "Work on cart logic, checkout fields, coupons, orders, customer flows, payment gateways, shipping rules, and tax behavior.", "/services/woocommerce-emails-not-sending/", "Trace missing WooCommerce order emails"],
           ["Plugins and custom functionality", "Develop or customize plugins, hooks, templates, business rules, admin workflows, and store-specific WordPress functionality."],
           ["Feeds, APIs, and integrations", "Connect product feeds, marketplaces, CRMs, fulfillment tools, analytics systems, APIs, and webhooks."],
           ["Measurement and search implementation", "Implement analytics, ecommerce events, conversion tracking, schema, product data, and technical SEO changes."],

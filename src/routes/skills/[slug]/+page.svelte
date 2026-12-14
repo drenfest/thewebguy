@@ -1,4 +1,5 @@
 <script>
+  import ServiceExamples from "$lib/components/ServiceExamples.svelte";
   import { updates, linkedCopy } from "$lib/data/editorial-updates.js";
   import Seo from "$lib/components/Seo.svelte";
   import Hero from "$lib/components/Hero.svelte";
@@ -248,6 +249,7 @@
     <SkillScope {skill} />
   {/key}
 
+  <ServiceExamples guide={data.guide} />
   <ProofPanel proof={skillProof} />
   {#if skill.slug === "programmatic-seo"}
     <section class="section"><p>See the <a class="text-link" href="/blog/topological-relevance-vector-seo/" title="Read the TopoRank page relevance and search query study">TopoRank page and query study</a> for a dated example of comparing page meaning, internal links, and disclosed queries.</p></section>

@@ -182,6 +182,9 @@
 
       {/if}
 
+      {#if data.nextStep}
+        <InternalLinkCopy paragraphs={[data.nextStep]} />
+      {/if}
       <RelatedServicesBlock {note} />
       <RelatedFixNotes {note} />
     </article>

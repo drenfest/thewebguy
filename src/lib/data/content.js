@@ -1,3 +1,4 @@
+import { focusedServices } from "./focused-services.js";
 import { coreServicePages } from "./services.js";
 import { keywordServicePages } from "./keyword-services.js";
 import { applyProductionServiceUplift, applySupportingServiceBridge, applyTargetedServicePatch } from "./production-uplift.js";
@@ -41,7 +42,7 @@ export { skillPages, skillMap, skillUrl, serviceSkillMap } from "./skills.js";
 export { locationPages, locationMap, locationUrl } from "./locations.js";
 export { sitesForSale, siteForSaleMap, siteForSaleUrl } from "./sites-for-sale.js";
 
-export const servicePages = [...coreServicePages, ...keywordServicePages]
+export const servicePages = [...coreServicePages, ...keywordServicePages, ...focusedServices]
   .map(applyTargetedServicePatch)
   .map(applySupportingServiceBridge)
   .map(applyProductionServiceUplift);

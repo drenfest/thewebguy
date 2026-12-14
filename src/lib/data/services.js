@@ -30,9 +30,9 @@ export const coreServicePages = [
         h2: "Common WordPress tasks",
         cards: [
           ["Theme and child theme edits", "PHP template changes, header/footer work, custom fields, layout cleanup, and small feature edits without rebuilding the whole site by default."],
-          ["Elementor and builder cleanup", "Spacing problems, duplicate sections, mobile layout issues, bloated pages, broken modules, and builder pages that need to look intentional again."],
-          ["Plugin troubleshooting", "Conflicts, update issues, broken shortcodes, form problems, admin errors, performance drag, and plugin settings that need a technical review."],
-          ["WordPress SEO implementation", "Metadata, heading structure, redirects, internal links, schema support, indexation cleanup, and recommendations moved out of the audit doc and into the site."],
+          ["Elementor and builder cleanup", "Spacing problems, duplicate sections, mobile layout issues, bloated pages, broken modules, and builder pages that need to look intentional again.", "/services/wordpress-migration-services/", "Plan a WordPress builder migration"],
+          ["Plugin troubleshooting", "Conflicts, update issues, broken shortcodes, form problems, admin errors, performance drag, and plugin settings that need a technical review.", "/services/wordpress-email-delivery/", "Trace missing WordPress notifications"],
+          ["WordPress SEO implementation", "Metadata, heading structure, redirects, internal links, schema support, indexation cleanup, and recommendations moved out of the audit doc and into the site.", "/services/wordpress-redirect-loops/", "Troubleshoot WordPress redirect loops"],
           ["Speed and cleanup support", "Plugin bloat review, image cleanup, script placement, caching considerations, layout shift issues, and practical performance improvements."],
           ["Content and page updates", "New pages, content swaps, image changes, navigation edits, embeds, tracking scripts, and cleanup work that keeps getting pushed off."]
         ]

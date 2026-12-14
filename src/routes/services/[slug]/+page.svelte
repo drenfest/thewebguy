@@ -1,4 +1,6 @@
 <script>
+  import ServiceExamples from "$lib/components/ServiceExamples.svelte";
+  import FocusedService from "../FocusedService.svelte";
   import Seo from "$lib/components/Seo.svelte";
   import Hero from "$lib/components/Hero.svelte";
   import Breadcrumbs from "$lib/components/Breadcrumbs.svelte";
@@ -446,7 +448,7 @@
     {#each service.uplift.scope.paragraphs as paragraph}<p>{paragraph}</p>{/each}
   {/snippet}
   <Hero
-    compact={focusedSupport || isS01RecoveryHero || ["agency-overflow", "wordpress-emergency-support", "api-integrations", "wordpress-troubleshooting"].includes(service.slug)}
+    compact={service.taskGuide || focusedSupport || isS01RecoveryHero || ["agency-overflow", "wordpress-emergency-support", "api-integrations", "wordpress-troubleshooting"].includes(service.slug)}
     eyebrow={isS01RecoveryHero ? "WordPress Form Fixes" : service.eyebrow}
     h1={service.h1}
     intro={isS01RecoveryHero
@@ -459,7 +461,7 @@
     note={isS01RecoveryHero
       ? "Free quote. Scope and cost agreed before paid work begins."
       : service.uplift?.heroNote || "Free quote. Scope and cost agreed before paid work begins."}
-    showCapabilityLinks={!focusedSupport && !isS01RecoveryHero && !["agency-overflow", "wordpress-emergency-support"].includes(service.slug) && !service.uplift}
+    showCapabilityLinks={!service.taskGuide && !focusedSupport && !isS01RecoveryHero && !["agency-overflow", "wordpress-emergency-support"].includes(service.slug) && !service.uplift}
     panel={service.uplift && !isS01RecoveryHero ? upliftPanel : undefined}
     panelHeading={service.uplift?.scope.heading || conversion.statusAction}
     panelStatus={conversion.status}
@@ -472,7 +474,16 @@
     panelProof={conversion.proof}
   />
   <Breadcrumbs items={breadcrumbs} />
-  {#if service.uplift && isS01RecoveryHero}
+  {#if service.taskGuide}
+    {#key service.slug}
+      <FocusedService {service} guide={data.guide} walkthrough={data.walkthrough} />
+    {/key}
+    <CtaBand heading={service.quoteHeading} copy={service.intake} label={service.cta} sourceTitle={service.h1} />
+    <section class="section section-effect section-effect--traces section-effect--low">
+      <SectionHeading eyebrow="FAQ" h2={data.walkthrough.faq} />
+      <FaqList items={serviceFaqs} questionContext={`service_${service.slug}`} />
+    </section>
+  {:else if service.uplift && isS01RecoveryHero}
     <section class="section split-section audience-section section-effect section-effect--hex section-effect--medium" id="form-fix-fit">
       <div>
         <SectionHeading
@@ -510,6 +521,7 @@
       />
       </div>
     </section>
+    <ServiceExamples guide={data.guide} />
     <ServiceTroubleshootingGuide
       {service}
       showProcess={true}
@@ -578,7 +590,7 @@
       <FaqList items={service.uplift.faqs} askQuestion={true} questionContext={`service_${service.slug}`} />
     </section>
   {:else if service.uplift}
-    <ProductionServiceContent {service} />
+    <ProductionServiceContent {service} guide={data.guide} />
   {:else}
   <section class="section split-section audience-section section-effect section-effect--hex section-effect--medium" class:service-fit={focusedSupport}>
     <div>
@@ -712,6 +724,9 @@
       {/if}
       {/if}
     </section>
+    {#if data.guide && visibleIndex === 0}
+      <ServiceExamples guide={data.guide} />
+    {/if}
     {#if service.leadProof && service.proofAfterTasks && visibleIndex === 0}
       <ProofPanel proof={service.leadProof} />
     {/if}
