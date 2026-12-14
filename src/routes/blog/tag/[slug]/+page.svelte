@@ -59,7 +59,7 @@
       <p class="eyebrow">Blog tag</p>
       <h1>{tag.label}</h1>
       <p>{tag.description}</p>
-      <p class="blog-category-actions"><a class="text-link" href="#tag-articles">Browse {sortedPosts.length} {sortedPosts.length === 1 ? "article" : "articles"} ↓</a> <a class="text-link" href="/blog/#topics">All blog topics</a></p>
+      <p class="blog-category-actions"><a class="text-link" href="#tag-articles" title="Browse website troubleshooting articles for this topic">Browse {sortedPosts.length} {sortedPosts.length === 1 ? "article" : "articles"} ↓</a> <a class="text-link" href="/blog/#topics" title="Browse all website troubleshooting blog topics">All blog topics</a></p>
       {#if relatedCategories.length}
         <div class="blog-taxonomy-chip-row" aria-label={`${tag.label} related categories`}>
           {#each relatedCategories as category}
