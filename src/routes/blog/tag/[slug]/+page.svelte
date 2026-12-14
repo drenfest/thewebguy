@@ -1,6 +1,7 @@
 <script>
   import { updates, linkedCopy } from "$lib/data/editorial-updates.js";
   import InternalLinkCopy from "$lib/components/InternalLinkCopy.svelte";
+  import Hero from "$lib/components/Hero.svelte";
   import Seo from "$lib/components/Seo.svelte";
   import Breadcrumbs from "$lib/components/Breadcrumbs.svelte";
   import SectionHeading from "$lib/components/SectionHeading.svelte";
@@ -54,7 +55,8 @@
 />
 
 <main class="blog-category-discovery blog-tag-discovery">
-  <section class="section blog-taxonomy-hero section-effect section-effect--grid section-effect--low">
+  <Hero compact>
+    <div class="blog-taxonomy-hero">
     <div class="blog-taxonomy-hero__inner">
       <p class="eyebrow">Blog tag</p>
       <h1>{tag.label}</h1>
@@ -68,7 +70,8 @@
         </div>
       {/if}
     </div>
-  </section>
+  </div>
+  </Hero>
 
   <Breadcrumbs items={breadcrumbs} />
 

@@ -12,6 +12,7 @@
   import FaqList from "$lib/components/FaqList.svelte";
   import ProofPanel from "$lib/components/ProofPanel.svelte";
   import ServiceTroubleshootingGuide from "$lib/components/ServiceTroubleshootingGuide.svelte";
+  import ServiceBrief from "../ServiceBrief.svelte";
   import ProductionServiceContent from "$lib/components/ProductionServiceContent.svelte";
   import { serviceUrl, skillUrl } from "$lib/data/content.js";
   import { serviceHeroImage } from "$lib/data/hero-images.js";
@@ -579,7 +580,7 @@
   {:else if service.uplift}
     <ProductionServiceContent {service} />
   {:else}
-  <section class="section split-section audience-section section-effect section-effect--hex section-effect--medium">
+  <section class="section split-section audience-section section-effect section-effect--hex section-effect--medium" class:service-fit={focusedSupport}>
     <div>
       <SectionHeading eyebrow={`${service.eyebrow} fit`} h2={audienceHeading} body={audienceBody} />
       {#if service.targetedPatch}
@@ -594,7 +595,11 @@
         </ul>
       {/if}
     </div>
-    {#if !focusedSupport}<InternalLinkCopy paragraphs={allServiceInternalParagraphs} className="internal-link-copy--wide" />{/if}
+    {#if focusedSupport}
+      {#key service.slug}<ServiceBrief slug={service.slug} />{/key}
+    {:else}
+      <InternalLinkCopy paragraphs={allServiceInternalParagraphs} className="internal-link-copy--wide" />
+    {/if}
   </section>
 
   {#if service.leadProof}
@@ -670,7 +675,7 @@
           <div class="handoff-board__intro">
             <SectionHeading eyebrow="A useful first message" h2={section.h2} />
             <p>{section.body}</p>
-            <aside><strong>No diagnosis required</strong><p>{section.handoffNote}</p><a class="button button-primary" href="/contact/?source_path=%2Fservices%2Fai-built-website-cleanup%2F&amp;source_type=service_detail&amp;source_title=AI-Built+Website+Checker+and+Cleanup&amp;source_cta=Send+the+AI-Built+Site#request-form">Start with the URL</a></aside>
+            <aside><strong>No diagnosis required</strong><p>{section.handoffNote}</p><a class="button button-primary" href="/contact/?source_path=%2Fservices%2Fai-built-website-cleanup%2F&amp;source_type=service_detail&amp;source_title=AI-Built+Website+Checker+and+Cleanup&amp;source_cta=Send+the+AI-Built+Site#request-form" title="Send your website URL for an AI code cleanup quote">Start with the URL</a></aside>
           </div>
           <ol>{#each section.handoff as [number, heading, copy]}<li><span>{number}</span><div><h3>{heading}</h3><p>{copy}</p></div></li>{/each}</ol>
         </div>
@@ -1196,14 +1201,6 @@
   .handoff-board li p {
     margin-top: 5px;
     color: #b9c8d2;
-  }
-
-  @media (max-width: 640px) {
-    :global(.service-ai-built-website-cleanup) {
-      --font-body: "Oxanium", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      --font-display: "Orbitron", "Oxanium", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      font-family: var(--font-body);
-    }
   }
 
   @media (max-width: 900px) {

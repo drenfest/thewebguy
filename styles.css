@@ -22,3 +22,11 @@
 @import "./src/lib/styles/interface/20-services.css";
 @import "./src/lib/styles/interface/30-editorial.css";
 @import "./src/lib/styles/interface/40-responsive.css";
+@import "./src/lib/styles/interface/50-hero.css";
+@import "./src/lib/styles/interface/60-interior.css";
+@import "./src/lib/styles/interface/61-paths.css";
+@import "./src/lib/styles/interface/62-service-design.css";
+@import "./src/lib/styles/interface/63-reading.css";
+@import "./src/lib/styles/interface/64-conversion.css";
+@import "./src/lib/styles/interface/65-inventory.css";
+@import "./src/lib/styles/interface/66-review.css";

@@ -1,9 +1,9 @@
 <script>
   import { aiDevelopmentPages, aiDevelopmentUrl } from "$lib/data/ai-development.js";
-  import { page } from "$app/state";
-  import { contactHrefWithContext } from "$lib/contact-context.js";
+  import CtaBand from "./CtaBand.svelte";
+  import LogoMark from "./LogoMark.svelte";
+  import BrandWordmark from "./BrandWordmark.svelte";
   let { showCta = true } = $props();
-  const quoteHref = $derived(contactHrefWithContext("/contact/#request-form", { sourcePath: page.url.pathname, sourceCta: "Get a Free Quote" }));
   const year = new Date().getFullYear();
   const mainPages = [
     ["Home", "/"],
@@ -151,10 +151,10 @@
 
 <footer class="site-footer">
   <div class="footer-system-label"><span>THE WEB GUY / CONTACT & DIRECTORY</span></div>
-  {#if showCta}<div class="footer-cta"><div class="footer-cta-copy"><strong>Need web work handled?</strong><p>Start with the URL, the problem, and the outcome you want.</p></div><div class="footer-cta-action"><a class="button button-primary" href={quoteHref} title="Open the contact request form">Get a Free Quote <span aria-hidden="true">↗</span></a></div></div>{/if}
+  {#if showCta}<CtaBand heading="Need web work" highlight="handled?" sourceTitle="Need web work handled?" copy="Start with the URL, the problem, and the outcome you want." secondaryLabel="View Services" secondaryHref="/services/" inset />{/if}
   <div class="footer-inner">
     <section class="footer-brand-row" aria-label="The Web Guy footer summary">
-      <div class="footer-brand-copy"><div class="footer-brand-heading"><a href="/" title="View The Web Guy homepage"><img class="footer-wordmark" src="/brand/thewebguy-modern-color-wordmark.png" width="1476" height="253" alt="The Web Guy.app" loading="lazy" decoding="async" /></a><h2 class="sr-only">The Web Guy</h2></div>
+      <div class="footer-brand-copy"><div class="footer-brand-heading"><a class="footer-brand-link" href="/" title="The Web Guy freelance website development homepage" aria-label="The Web Guy homepage"><LogoMark size={42} title="" /><BrandWordmark /></a><h2 class="sr-only">The Web Guy</h2></div>
       <p>Contract web development, WordPress support, Shopify/Liquid help, technical SEO implementation, tracking cleanup, automation, performance, and platform support.</p>
       <div class="footer-mini-grid footer-brand-pills" aria-label="Core support areas">{#each supportPills as link}<a href={link.href} title={linkTitle(link.label, link.href)}>{link.label}</a>{/each}</div></div>
       <div class="footer-brand-support"><p>Practical developer help for existing sites, messy platforms, agency overflow, and web work that needs to move.</p></div>
@@ -169,3 +169,10 @@
   </div>
   <div class="footer-bottom-bar"><div class="footer-bottom"><p class="copyright">&copy; {year} The Web Guy. All rights reserved.</p><nav class="footer-legal-links" aria-label="Footer utility links"><a href="/sitemap.xml" title="View the XML sitemap">Sitemap</a><a href="/privacy/" title="Read The Web Guy Privacy Policy">Privacy</a><a href="/terms/" title="Read The Web Guy Terms of Service">Terms</a></nav></div></div>
 </footer>
+
+<style>
+  .footer-brand-link { display: inline-flex; align-items: center; gap: 12px; color: #91cfff; font-family: var(--font-body); font-size: clamp(26px, 2.5vw, 32px); font-weight: 700; line-height: 1.15; letter-spacing: -.055em; text-decoration: none; }
+  .footer-brand-link:hover { color: #b6e1ff; text-decoration: none; }
+  .footer-brand-link :global(.logo-mark) { flex: 0 0 42px; width: 42px; height: 42px; filter: none; }
+  .footer-brand-link:focus-visible { outline: 2px solid #b6f0c8; outline-offset: 6px; }
+</style>

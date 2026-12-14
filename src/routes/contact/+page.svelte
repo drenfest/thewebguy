@@ -4,6 +4,7 @@
   import Hero from "$lib/components/Hero.svelte";
   import Breadcrumbs from "$lib/components/Breadcrumbs.svelte";
   import SectionHeading from "$lib/components/SectionHeading.svelte";
+  import RequestSignal from "$lib/components/RequestSignal.svelte";
   import TopicalLinks from "$lib/components/TopicalLinks.svelte";
   import { afterNavigate, beforeNavigate } from "$app/navigation";
   import { page } from "$app/state";
@@ -358,6 +359,7 @@
           h2="Start with the URL and the result you need."
           body="The page URL and expected result are useful. Screenshots or a short description of recent changes help when something is broken. Do not send passwords, API keys, or private customer information."
         />
+        <RequestSignal />
         <div class="contact-next-steps">
           <h3>What happens next</h3>
           <ol>
@@ -379,11 +381,13 @@
         {/if}
 
         <fieldset><legend>01 / Your details</legend>
+        <div class="form-row">
         <label>Name<input bind:value={contactState.draft.name} name="name" type="text" autocomplete="name" placeholder="Your name" required /></label>
         <label>Email<input bind:value={contactState.draft.email} name="email" type="email" autocomplete="email" placeholder="you@example.com" required /></label>
+        </div>
         </fieldset>
         <fieldset><legend>02 / Project brief</legend>
-        <label>Website URL (optional)<input bind:value={contactState.draft.url} name="url" type="url" placeholder="https://example.com/page-with-the-issue" /></label>
+        <label>Website URL (optional)<input bind:value={contactState.draft.url} name="url" type="url" placeholder="https://example.com/page" /></label>
         <label>What is happening or needed?<textarea bind:value={contactState.draft.details} name="details" rows="6" placeholder="Example: The contact form shows a success message, but no email arrives. It started after an update. The form is on the page linked above." required></textarea></label>
         <label>Timeline<input bind:value={contactState.draft.timeline} name="timeline" type="text" placeholder="ASAP, this week, this month, flexible" /></label>
 
@@ -429,9 +433,9 @@
         </details>
         <label class="bot-field" aria-hidden="true" tabindex="-1">Leave this field blank<input bind:value={botTrap} name="websiteCompany" type="text" autocomplete="off" tabindex="-1" /></label>
         <input type="hidden" name="formLoadedAt" value={formLoadedAt} />
-        <p class="form-note">Your quote is free. Engineering review, diagnostics, and implementation are paid work, with scope and cost agreed before they begin. A repository URL is not required. Do not send passwords, API keys, or private customer information. <a href="/privacy/">How your request is handled</a>.</p>
+        <p class="form-note">Your quote is free. Engineering review, diagnostics, and implementation are paid work, with scope and cost agreed before they begin. A repository URL is not required. Do not send passwords, API keys, or private customer information. <a href="/privacy/" title="Read how The Web Guy handles your website quote request and personal information">How your request is handled</a>.</p>
         <div role="status" aria-live="polite" aria-atomic="true">{#if status.message}<p class={`form-status ${status.type}`}>{status.message}</p>{/if}</div>
-        <button class="button button-primary cta-animated cta-animated--primary" type="submit" disabled={formLocked} aria-disabled={formLocked}>{submitLabel}</button>
+        <button class="button button-primary cta-animated cta-animated--primary" type="submit" disabled={formLocked} aria-disabled={formLocked}>{submitLabel}<span aria-hidden="true">{status.type === "success" ? "✓" : "↗"}</span></button>
       </form>
     </div>
   </section>

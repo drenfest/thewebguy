@@ -141,7 +141,6 @@ export const aiDevelopmentPages = [
 ];
 
 export const aiDevelopmentMap = Object.fromEntries(aiDevelopmentPages.map(page => [page.slug, page]));
-export const aiDevelopmentCards = aiDevelopmentPages.map(page => [page.eyebrow, page.summary, aiDevelopmentUrl(page.slug), `Explore ${page.eyebrow}`]);
 
 export const aiWorkflow = [
   ["AI builds", "You, your developer, or your agent creates the change using the tools you already use."],

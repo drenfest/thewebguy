@@ -2,7 +2,7 @@
   import { onMount } from "svelte";
   import { trackEvent } from "$lib/analytics.js";
 
-  let { context = "faq_list" } = $props();
+  let { context = "faq_list", dark = false } = $props();
 
   let question = $state("");
   let websiteUrl = $state("");
@@ -91,10 +91,9 @@
   }
 </script>
 
-<form class="faq-question-form" onsubmit={submitQuestion}>
+<form class="faq-question-form" class:living-question={dark} onsubmit={submitQuestion}>
   <div>
-    <p class="eyebrow">Ask the FAQ</p>
-    <h2>Still have a question?</h2>
+    {#if dark}<h3>Still have a question?</h3><p class="question-intro">Ask in your own words. You don’t need to know the technical terms.</p>{:else}<p class="eyebrow">Ask the FAQ</p><h2>Still have a question?</h2>{/if}
   </div>
   <label>
     <span>Your question</span>
@@ -111,8 +110,22 @@
     </label>
   </div>
   <input type="hidden" name="formLoadedAt" value={formLoadedAt} />
-  {#if status.message}<p class={`form-status ${status.type}`}>{status.message}</p>{/if}
+  {#if status.message}<p class={`form-status ${status.type}`} role="status">{status.message}</p>{/if}
   <button class="button button-primary button-small" type="submit" disabled={locked} aria-disabled={locked}>
     {status.type === "loading" ? "Sending..." : status.type === "success" ? "Question Sent" : "Send Question"}
   </button>
 </form>
+
+<style>
+  :global(body.twg-ui) .faq-question-form.living-question { margin-top:18px; padding:22px; border:1px solid #b6d9e325; border-radius:12px; background:#101c25b8; box-shadow:none; clip-path:none; gap:14px; color:#eef4f8; }
+  :global(body.twg-ui) .living-question h3 { margin:0 0 6px; font-size:23px; line-height:1.2; letter-spacing:-.04em; color:#eef4f8; }
+  :global(body.twg-ui) .living-question .question-intro { font-size:13px; color:#aebfca; line-height:1.55; margin:0; }
+  :global(body.twg-ui) .living-question label { color:#c8dbe3; font-size:12px; font-weight:500; }
+  :global(body.twg-ui) .living-question :is(textarea,input):not([type=hidden]) { background:#0a141d; border:1px solid #8ab8c43b; border-radius:6px; color:#eff6f8; box-shadow:none; padding:12px; font-family:inherit; font-size:14px; line-height:1.5; }
+  :global(body.twg-ui) .living-question textarea { min-height:92px; resize:vertical; }
+  :global(body.twg-ui) .living-question :is(textarea,input)::placeholder { color:#90a9b8; }
+  :global(body.twg-ui) .living-question button { justify-self:start; background:#a5e2d2; color:#10232b; border:1px solid #a5e2d2; border-radius:5px; padding:11px 15px; font-size:13px; font-weight:750; box-shadow:none; }
+  :global(body.twg-ui) .living-question :focus-visible { outline:2px solid #a5e2d2; outline-offset:4px; }
+  :global(body.twg-ui) .living-question .form-status { color:#b4f2df; margin:0; font-size:13px; }
+  :global(body.twg-ui) .living-question .form-status.error { color:#ffc6b7; }
+</style>

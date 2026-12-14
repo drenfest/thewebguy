@@ -53,7 +53,7 @@
 {#if searchable}
   <div class="fix-note-search">
     <label for="work-note-search">Search work notes</label>
-    <input id="work-note-search" type="search" bind:value={query} oninput={() => currentPage = 0} placeholder="Try forms, WordPress, tracking, or a tool name" />
+    <input id="work-note-search" type="search" bind:value={query} oninput={() => currentPage = 0} placeholder="Try forms or WordPress" />
     <p>Search titles, summaries, platforms, and tools. Category pages group related work.</p>
   </div>
 {/if}

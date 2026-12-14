@@ -4,6 +4,7 @@
   import Hero from "$lib/components/Hero.svelte";
   import Breadcrumbs from "$lib/components/Breadcrumbs.svelte";
   import SectionHeading from "$lib/components/SectionHeading.svelte";
+  import SkillScope from "$lib/components/SkillScope.svelte";
   import CardGrid from "$lib/components/CardGrid.svelte";
   import CtaBand from "$lib/components/CtaBand.svelte";
   import FaqList from "$lib/components/FaqList.svelte";
@@ -243,24 +244,13 @@
 
   <Breadcrumbs items={breadcrumbs} />
 
-  <section class="section split-section section-effect section-effect--hex section-effect--medium">
-    <div>
-      <SectionHeading eyebrow={`${skill.eyebrow} problem fit`} h2={`${skill.eyebrow} problems this helps solve`} />
-      <ul class="check-list">
-        {#each skill.problems as problem}<li>{problem}</li>{/each}
-      </ul>
-    </div>
-    <div>
-      <SectionHeading eyebrow={`${skill.eyebrow} tasks`} h2={`${skill.eyebrow} implementation tasks`} />
-      <ul class="check-list">
-        {#each skill.tasks as task}<li>{task}</li>{/each}
-      </ul>
-    </div>
-  </section>
+  {#key skill.slug}
+    <SkillScope {skill} />
+  {/key}
 
   <ProofPanel proof={skillProof} />
   {#if skill.slug === "programmatic-seo"}
-    <section class="section"><p>See the <a class="text-link" href="/blog/topological-relevance-vector-seo/">TopoRank page and query study</a> for a dated example of comparing page meaning, internal links, and disclosed queries.</p></section>
+    <section class="section"><p>See the <a class="text-link" href="/blog/topological-relevance-vector-seo/" title="Read the TopoRank page relevance and search query study">TopoRank page and query study</a> for a dated example of comparing page meaning, internal links, and disclosed queries.</p></section>
   {/if}
 
   <section class="section section-effect section-effect--traces section-effect--low">

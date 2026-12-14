@@ -1,6 +1,7 @@
 <script>
   import Seo from "$lib/components/Seo.svelte";
   import Hero from "$lib/components/Hero.svelte";
+  import ArchiveIllustration from "$lib/components/ArchiveIllustration.svelte";
   import Breadcrumbs from "$lib/components/Breadcrumbs.svelte";
   import SectionHeading from "$lib/components/SectionHeading.svelte";
   import SummaryLinkGrid from "$lib/components/SummaryLinkGrid.svelte";
@@ -202,12 +203,24 @@
 
   <Breadcrumbs items={breadcrumbs} />
 
-  <section class="section soft-section">
+  <section class="section soft-section reading-paths">
     <SectionHeading eyebrow="Reading paths" h2="Choose a starting point" />
-    <ul class="check-list">
-      <li>Something broke: <a href="/blog/something-broke-on-your-website/">diagnose the symptom</a>, then follow the <a href="/blog/fix-my-broken-website/">safe repair order</a>.</li>
-      <li><a href="/blog/category/forms-tracking-data/">Forms or measurement</a>: separate a failed submission from a missing event or delivery problem.</li>
-      <li><a href="/blog/category/seo-pages-ai/">A launch or SEO task</a>: define what the page must do and verify the implementation.</li>
+    <ul class="reading-path-list">
+      <li class="archive-topic">
+        <ArchiveIllustration topic="website-fixes" />
+        <h3><a href="/blog/something-broke-on-your-website/" title="Diagnose the symptoms of a broken website">Something broke</a></h3>
+        <p>Diagnose the symptom, then follow the <a href="/blog/fix-my-broken-website/" title="Follow a safe repair order for a broken website">safe repair order</a>.</p>
+      </li>
+      <li class="archive-topic">
+        <ArchiveIllustration topic="forms-tracking-data" />
+        <h3><a href="/blog/category/forms-tracking-data/" title="Browse guides to form, tracking and measurement issues">Forms or measurement</a></h3>
+        <p>Separate a failed submission from a missing event or delivery problem.</p>
+      </li>
+      <li class="archive-topic">
+        <ArchiveIllustration topic="seo-pages-ai" />
+        <h3><a href="/blog/category/seo-pages-ai/" title="Read website launch and technical SEO guides">A launch or SEO task</a></h3>
+        <p>Define what the page must do and verify the implementation.</p>
+      </li>
     </ul>
   </section>
   <section id="topics" class="section section-effect section-effect--grid section-effect--low">
@@ -218,7 +231,8 @@
     />
     <div class="blog-taxonomy-grid">
       {#each categorySections as category}
-        <article id={`category-${category.slug}`} class="blog-taxonomy-card">
+        <article id={`category-${category.slug}`} class="blog-taxonomy-card archive-topic">
+          <ArchiveIllustration topic={category.slug} />
           <div>
             <span class="blog-taxonomy-count">{category.posts.length} {category.posts.length === 1 ? "article" : "articles"}</span>
             <h3>{category.label}</h3>
@@ -229,7 +243,7 @@
               <a href={blogTagUrl(tag.slug)} title={`View ${tag.label} tagged posts`}>{tag.label}</a>
             {/each}
           </div>
-          <a class="text-link" href={blogCategoryUrl(category.slug)}>Browse {category.label}</a>
+          <a class="text-link" href={blogCategoryUrl(category.slug)} title={`Browse ${category.label} website troubleshooting guides`}>Browse {category.label} <span aria-hidden="true">↗</span></a>
         </article>
       {/each}
     </div>
@@ -251,7 +265,7 @@
             <h3>{tag.label}</h3>
             <p>{tag.description}</p>
           </div>
-          <a class="text-link" href={blogTagUrl(tag.slug)}>Browse {tag.label}</a>
+          <a class="text-link" href={blogTagUrl(tag.slug)} title={`Browse articles about ${tag.label}`}>Browse {tag.label} <span aria-hidden="true">↗</span></a>
         </article>
       {/each}
     </div>
@@ -277,11 +291,11 @@
     </div>
     <p class="blog-result-count" role="status">{matchingPosts.length} {matchingPosts.length === 1 ? "article" : "articles"}{articleCategory || articleQuery.trim() ? " matching your filters" : " · newest updates first"}</p>
     <div id="article-results" class="latest-article-list">
-      {#each matchingPosts as post}
+      {#each matchingPosts as post (post.slug)}
         <article class="latest-article-card">
           <div>
-            <span>{formatArticleDate(post)} · {categoryLabel(post.category)}</span>
-            <h3>{post.title.replace(" | The Web Guy", "")}</h3>
+            <span class="reading-byline">{formatArticleDate(post)} · {categoryLabel(post.category)}</span>
+            <h3><a href={blogUrl(post.slug)} title={`Read ${post.title.replace(" | The Web Guy", "")}`}>{post.title.replace(" | The Web Guy", "")}</a></h3>
             <p>{post.summary}</p>
             <div class="blog-card-tags" aria-label={`${post.title.replace(" | The Web Guy", "")} tags`}>
               {#each tagLinksForPost(post, 4) as tag}
@@ -289,8 +303,8 @@
               {/each}
             </div>
           </div>
-          <a href={blogUrl(post.slug)} title={`Read ${post.title.replace(" | The Web Guy", "")}`}>
-            Read article
+          <a class="reading-action" href={blogUrl(post.slug)} title={`Read ${post.title.replace(" | The Web Guy", "")}`}>
+            Read article <span aria-hidden="true">↗</span>
           </a>
         </article>
       {:else}

@@ -1,4 +1,5 @@
 <script>
+  import Hero from "$lib/components/Hero.svelte";
   import Seo from "$lib/components/Seo.svelte";
   import Breadcrumbs from "$lib/components/Breadcrumbs.svelte";
   import CtaBand from "$lib/components/CtaBand.svelte";
@@ -63,8 +64,9 @@
   schema={seoSchema}
 />
 
-<main>
-  <section class="section fix-note-hero section-effect section-effect--signals section-effect--low">
+<main class="work-note">
+  <Hero compact>
+    <div class="fix-note-hero">
     <div class="fix-note-hero__inner">
       <a class="fix-note-pill" href={fixNoteCategoryUrl(categorySlug)} title={`View ${note.category} Web Fixes`}>
         {note.category}
@@ -72,14 +74,15 @@
       <h1>{note.title}</h1>
       <p>{note.excerpt}</p>
       <div class="fix-note-hero__dates">
-        <span>Work note by <a href="/about/">Gary Hunt</a></span>
+        <span>Work note by <a href="/about/" title="About Gary Hunt, freelance web developer">Gary Hunt</a></span>
         <time datetime={note.date}>{fixNoteDisplayDate(note)}</time>
         {#if lastUpdatedDate}
           <span>Updated <time datetime={note.lastUpdated}>{lastUpdatedDate}</time></span>
         {/if}
       </div>
     </div>
-  </section>
+  </div>
+  </Hero>
 
   <Breadcrumbs items={breadcrumbs} />
 
@@ -93,9 +96,14 @@
       {/if}
 
       <section class="fix-note-section fix-note-charge" aria-labelledby="fix-note-charge-heading">
-        <h2 id="fix-note-charge-heading">What I charged</h2>
+        <div class="fix-note-cost">
+          <h2 id="fix-note-charge-heading">What I charged</h2>
+          {#if note.billing}
+            <p class="fix-note-charge__amount">{formatFixNoteCharge(note.billing)} <span>USD billed</span></p>
+          {/if}
+        </div>
+        <div class="fix-note-scope">
         {#if note.billing}
-          <p class="fix-note-charge__amount">{formatFixNoteCharge(note.billing)} <span>USD billed</span></p>
           <p>{note.billing.scope}</p>
           <p class="fix-note-charge__context">
             {#if note.billing.basis === "bundle"}
@@ -108,6 +116,7 @@
         {:else}
           <p>No verified itemized amount is available for this note. I have not estimated a price or assigned another job’s charge to it.</p>
         {/if}
+        </div>
       </section>
 
       {#if !note.compact}
@@ -134,7 +143,7 @@
         </ul>
       </section>
 
-      <section class="fix-note-section">
+      <section class="fix-note-section fix-note-result">
         <h2>Result</h2>
         <p>{note.resultSummary}</p>
       </section>
@@ -246,152 +255,5 @@
     color: #c7d2df;
     font-size: 0.94rem;
     font-weight: 700;
-  }
-
-  .fix-note-article {
-    width: min(900px, 100%);
-    margin: 0 auto;
-    padding: clamp(28px, 4vw, 54px);
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    background:
-      linear-gradient(180deg, rgba(255, 253, 250, 0.94), rgba(255, 253, 250, 0.84)),
-      var(--panel);
-    box-shadow: var(--shadow-soft);
-  }
-
-  .fix-note-article::before {
-    content: "";
-    display: block;
-    height: 3px;
-    margin: clamp(-54px, -4vw, -28px) clamp(-54px, -4vw, -28px) clamp(22px, 3vw, 30px);
-    border-radius: 8px 8px 0 0;
-    background: linear-gradient(90deg, var(--accent), rgba(79, 124, 255, 0.55), var(--gold));
-  }
-
-  .fix-note-intro {
-    margin-bottom: clamp(34px, 5vw, 50px);
-    padding-bottom: clamp(28px, 4vw, 40px);
-    border-bottom: 1px solid rgba(17, 24, 39, 0.10);
-  }
-
-  .fix-note-intro p {
-    margin: 0;
-    color: #293344;
-    font-size: clamp(1.12rem, 1.5vw, 1.24rem);
-    line-height: 1.74;
-  }
-
-  .fix-note-intro h2 {
-    margin: 0 0 12px;
-    color: var(--ink);
-    font-size: clamp(1.45rem, 2.2vw, 2rem);
-    line-height: 1.2;
-  }
-
-  .fix-note-section + .fix-note-section {
-    margin-top: clamp(34px, 4vw, 48px);
-    padding-top: clamp(26px, 3vw, 36px);
-    border-top: 1px solid rgba(17, 24, 39, 0.10);
-  }
-
-  .fix-note-section h2 {
-    margin: 0;
-    color: var(--ink);
-    font-size: clamp(1.45rem, 2.2vw, 2rem);
-    line-height: 1.2;
-  }
-
-  .fix-note-section p {
-    max-width: 780px;
-    margin: 14px 0 0;
-    color: var(--muted);
-    font-size: 1.05rem;
-    line-height: 1.72;
-  }
-
-  .fix-note-charge {
-    margin-bottom: clamp(34px, 4vw, 48px);
-    padding: clamp(18px, 3vw, 26px);
-    border: 1px solid rgba(8, 112, 82, 0.22);
-    border-radius: 8px;
-    background: #f1fbf7;
-  }
-
-  .fix-note-charge .fix-note-charge__amount {
-    color: var(--accent-dark);
-    font-size: clamp(1.7rem, 4vw, 2.3rem);
-    font-weight: 800;
-    line-height: 1.3;
-    font-variant-numeric: tabular-nums;
-  }
-
-  .fix-note-charge__amount span {
-    display: inline-block;
-    font-size: 0.9rem;
-    font-weight: 600;
-  }
-
-  .fix-note-charge .fix-note-charge__context {
-    font-size: 0.92rem;
-  }
-
-  .fix-note-section ul {
-    display: grid;
-    gap: 10px;
-    max-width: 780px;
-    margin: 18px 0 0;
-    padding: 0;
-    color: #293344;
-    list-style: none;
-  }
-
-  .fix-note-section li {
-    position: relative;
-    padding-left: 26px;
-    line-height: 1.55;
-  }
-
-  .fix-note-section li::before {
-    content: "";
-    position: absolute;
-    top: 0.72em;
-    left: 0;
-    width: 9px;
-    height: 9px;
-    border-radius: 3px;
-    background: var(--accent);
-    box-shadow: 0 0 0 4px rgba(48, 199, 149, 0.10);
-  }
-
-  .fix-note-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-top: 18px;
-  }
-
-  .fix-note-tags span {
-    display: inline-flex;
-    align-items: center;
-    min-height: 30px;
-    padding: 6px 10px;
-    border: 1px solid rgba(8, 112, 82, 0.18);
-    border-radius: 999px;
-    background: #f1fbf7;
-    color: var(--accent-dark);
-    font-size: 0.82rem;
-    font-weight: 800;
-    line-height: 1.1;
-  }
-
-  @media (max-width: 680px) {
-    .fix-note-article {
-      padding: 24px 18px;
-    }
-
-    .fix-note-article::before {
-      margin: -24px -18px 22px;
-    }
   }
 </style>

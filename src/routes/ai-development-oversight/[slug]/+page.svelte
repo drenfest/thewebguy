@@ -1,5 +1,6 @@
 <script>
   import Seo from "$lib/components/Seo.svelte";
+  import ReviewFlow from "../ReviewFlow.svelte";
   import Hero from "$lib/components/Hero.svelte";
   import Breadcrumbs from "$lib/components/Breadcrumbs.svelte";
   import FaqList from "$lib/components/FaqList.svelte";
@@ -42,7 +43,7 @@
   </Hero>
   <Breadcrumbs items={breadcrumbs} />
   <nav class="ai-page-nav" aria-label={`${service.eyebrow} page contents`}>
-    <span>On this page</span>{#each service.contents as [id, label]}<a href={`#${id}`}>{label}</a>{/each}<a class="ai-nav-quote" href="#get-quote">Get a quote ↓</a>
+    <span>On this page</span>{#each service.contents as [id, label]}<a href={`#${id}`} title={`Explore ${label} for ${service.eyebrow}`}>{label}</a>{/each}<a class="ai-nav-quote" href="#get-quote" title={`Get a quote for ${service.eyebrow}`}>Get a quote ↓</a>
     </nav>
 
   {#if service.slug === "ai-code-review"}
@@ -90,7 +91,7 @@
     <p>The new route renders, but an existing visitor or search result may still use the old address.</p>
     <p>
     <strong>Next step:</strong> follow the redirect, update references, and add a route check.</p>
-    <a href="#deliverables">See how this becomes a handoff ↓</a>
+    <a href="#deliverables" title="See a sample code review handoff">See how this becomes a handoff ↓</a>
     </aside>
     </div>
     </section>
@@ -145,6 +146,7 @@
     <p class="eyebrow">A repeatable release rhythm</p>
     <h2>A decision point before launch. A check after it.</h2>
     <p>{service.sections[0].body}</p>
+    <ReviewFlow />
     </div>
     <ol class="ai-release-timeline">{#each releaseSteps as [phase, title, copy], i}<li>
     <span class="ai-phase-number">0{i + 1}</span>
@@ -252,7 +254,7 @@
     <p class="eyebrow">Explore the coverage</p>
     <h2>Focus the review on the paths that matter to your launch.</h2>
     <p>Open an area to see examples of what can be checked. A quote defines the journeys, devices, browsers, and depth.</p>
-    <a class="ai-text-link" href="#deliverables">See the issue handoff ↓</a>
+    <a class="ai-text-link" href="#deliverables" title="See how website QA issues are documented">See the issue handoff ↓</a>
     </div>
     <div class="ai-disclosures">{#each coverage as [title, copy], i}<details open={i === 1}>
     <summary>{title}</summary>
@@ -394,5 +396,5 @@
     <FaqList items={service.faqs} askQuestion={false} />
     </section>
   <nav class="ai-related-links ai-contained" aria-label="Other AI development services">
-    <a href={aiDevelopmentUrl()}>← All AI services</a>{#each aiDevelopmentPages.filter(item => item.slug !== service.slug) as item}<a href={aiDevelopmentUrl(item.slug)}>{item.eyebrow} ↗</a>{/each}</nav>
+    <a href={aiDevelopmentUrl()} title="Explore AI code review and cleanup services">← All AI services</a>{#each aiDevelopmentPages.filter(item => item.slug !== service.slug) as item}<a href={aiDevelopmentUrl(item.slug)} title={`Learn about ${item.eyebrow} services`}>{item.eyebrow} ↗</a>{/each}</nav>
 </main>

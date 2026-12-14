@@ -11,6 +11,7 @@
   import ContextualSupport from "$lib/components/ContextualSupport.svelte";
   import InternalLinkCopy from "$lib/components/InternalLinkCopy.svelte";
   import SortableTable from "$lib/components/SortableTable.svelte";
+  import ServiceBrief from "./ServiceBrief.svelte";
   import { blogUrl, servicePages, serviceUrl, somethingBrokePosts } from "$lib/data/content.js";
   import { staticHeroImages } from "$lib/data/hero-images.js";
   import { breadcrumbSchema, schemaList, serviceCatalogFromPages, serviceListSchema } from "$lib/data/schema.js";
@@ -225,7 +226,7 @@
   schema={seoSchema}
 />
 
-<main>
+<main class="service-index">
   <Hero
     compact={true}
     showCapabilityLinks={false}
@@ -240,14 +241,7 @@
   <Breadcrumbs items={breadcrumbs} />
 
   <section class="section soft-section service-directory section-effect section-effect--signals section-effect--low">
-    <SectionHeading eyebrow="Start with the task" h2="Choose your starting point" />
-    <ul class="check-list">
-      <li>Something broke: <a class="text-link" href="/services/website-fixes/">website fixes</a>.</li>
-      <li>An audit needs implementation: <a class="text-link" href="/services/technical-seo-implementation/">technical SEO</a>.</li>
-      <li>A page needs building: <a class="text-link" href="/services/landing-pages/">landing pages</a>.</li>
-      <li>Data is missing or wrong: <a class="text-link" href="/services/analytics-tracking/">tracking</a> or <a class="text-link" href="/services/website-integration-help/">integration help</a>.</li>
-    </ul>
-    <p>Still unsure? <a class="text-link" href="/contact/">Send the URL and explain the result you need.</a></p>
+    <ServiceBrief />
   </section>
 
 

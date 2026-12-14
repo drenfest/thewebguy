@@ -27,7 +27,7 @@
       <div class="fix-notes-panel__header">
         <SectionHeading eyebrow="Web Fixes" h2={title} body={description} />
         {#if showViewAllLink}
-          <a href={viewAllHref} title="View more Web Fixes">View more Web Fixes -&gt;</a>
+          <a href={viewAllHref} title="View more website repair and implementation notes">View more Web Fixes <span aria-hidden="true">↗</span></a>
         {/if}
       </div>
 

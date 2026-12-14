@@ -1,5 +1,6 @@
 <script>
   import { onMount } from "svelte";
+  import RequestSignal from "./RequestSignal.svelte";
   import { journeySnapshot, trackContactEvent, trackEvent } from "$lib/analytics.js";
 
   let {
@@ -116,6 +117,7 @@
     <p class="eyebrow">{eyebrow}</p>
     <h2>{heading}</h2>
     <p>{intro}</p>
+    <RequestSignal />
     <div class="inline-lead-context">
       <span>Request context</span>
       <strong>{sourceTitle}</strong>
@@ -137,11 +139,11 @@
     </fieldset>
     <label class="bot-field" aria-hidden="true" tabindex="-1">Leave this field blank<input bind:value={botTrap} name="websiteCompany" type="text" autocomplete="off" tabindex="-1" /></label>
     <input type="hidden" name="formLoadedAt" value={formLoadedAt} />
-    <p class="form-note">{note} <a href="/privacy/">How your request is handled</a>.</p>
+    <p class="form-note">{note} <a href="/privacy/" title="Read how The Web Guy handles your website inquiry and personal information">How your request is handled</a>.</p>
     <div role="status" aria-live="polite" aria-atomic="true">
       {#if status.message}<p class={`form-status ${status.type}`}>{status.message}</p>{/if}
     </div>
-    <button class="button button-primary cta-animated cta-animated--primary" type="submit" disabled={locked} aria-disabled={locked}>{buttonLabel}</button>
+    <button class="button button-primary cta-animated cta-animated--primary" type="submit" disabled={locked} aria-disabled={locked}>{buttonLabel}<span aria-hidden="true">{status.type === "success" ? "✓" : "↗"}</span></button>
   </form>
 </section>
 

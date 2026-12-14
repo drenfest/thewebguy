@@ -14,7 +14,7 @@
 {#if notes.length}
   <section class="related-fix-notes">
     <div class="related-fix-notes__heading">
-      <p class="eyebrow">Related Web Fixes</p>
+      <p class="eyebrow">More from the work log</p>
       <h2>{title}</h2>
     </div>
     <div class="related-fix-notes__grid">

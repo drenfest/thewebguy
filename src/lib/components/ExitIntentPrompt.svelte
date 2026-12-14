@@ -2,17 +2,14 @@
   import { onMount } from "svelte";
   import { trackEvent } from "$lib/analytics.js";
 
-  let visible = $state(false);
+  let prompt;
   let response = $state("");
   let dismissed = $state(false);
   let pendingHref = $state("");
   const storageKey = "theWebGuyExitPromptDismissed";
 
   function showPrompt(trigger) {
-    if (visible || dismissed || sessionStorage.getItem(storageKey) === "true") return;
-    if (window.location.pathname === "/contact/") return;
-
-    visible = true;
+    prompt.showModal();
     trackEvent("exit_intent_prompt_view", { exit_trigger: trigger });
   }
 
@@ -23,7 +20,7 @@
   }
 
   function closePrompt(action = "dismiss") {
-    visible = false;
+    prompt.close();
     dismissed = true;
     sessionStorage.setItem(storageKey, "true");
     trackEvent("exit_intent_prompt_close", { prompt_action: action });
@@ -43,6 +40,7 @@
     if (sessionStorage.getItem(storageKey) === "true") return;
 
     const handleLeavingLink = (event) => {
+      if (prompt.open || dismissed || window.location.pathname === "/contact/" || sessionStorage.getItem(storageKey) === "true") return;
       if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
 
       const link = event.target.closest?.("a[href]");
@@ -65,8 +63,7 @@
   });
 </script>
 
-{#if visible}
-  <div class="exit-prompt" role="dialog" aria-modal="true" aria-labelledby="exit-prompt-title">
+  <dialog bind:this={prompt} class="exit-prompt" aria-labelledby="exit-prompt-title" oncancel={() => closePrompt()}>
     <div class="exit-prompt-panel">
       <button type="button" class="exit-prompt-close" aria-label="Close prompt" onclick={() => closePrompt()}>×</button>
       <p class="eyebrow">Before you go</p>
@@ -80,8 +77,7 @@
         {#if pendingHref}
           <button type="button" class="button button-small dark-button" onclick={leaveSite}>Continue Leaving</button>
         {/if}
-        <a class="button button-small dark-button" href="/contact/" onclick={() => closePrompt("contact_click")}>Contact</a>
+        <a class="button button-small dark-button" href="/contact/" title="Contact The Web Guy for help with your website" onclick={() => closePrompt("contact_click")}>Contact</a>
       </div>
     </div>
-  </div>
-{/if}
+  </dialog>

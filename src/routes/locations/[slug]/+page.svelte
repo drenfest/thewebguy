@@ -169,7 +169,7 @@
     />
   </section>
 
-  <NearbyLocations slugs={location.nearby} />
+  <NearbyLocations slugs={location.nearby} current={location.slug} />
 
 
 

@@ -59,7 +59,7 @@
     <div class="card-grid uplift-proof-grid">
       {#each content.proof as [heading, copy, href]}
         <article class="card">
-          <h3><a class="text-link" {href}>{heading}</a></h3>
+          <h3><a class="text-link" {href} title={`Read about ${heading} for ${service.eyebrow}`}>{heading} <span aria-hidden="true">↗</span></a></h3>
           <p>{copy}</p>
         </article>
       {/each}

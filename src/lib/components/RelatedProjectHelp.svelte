@@ -1,5 +1,6 @@
 <script>
   import { onMount } from "svelte";
+  import SignalTrace from "./SignalTrace.svelte";
 
   let {
     eyebrow = "Related project help",
@@ -69,9 +70,9 @@
       onfocusin={keepFocusedCardVisible}
       aria-label="Related help for this project"
     >
-      {#each items as item}
+      {#each items as item, index}
         <article class="related-project-help__card">
-          <span>{item.label}</span>
+          <div class="path-visual"><span class="path-label">{item.label}</span><SignalTrace variant={index} /></div>
           <h3>{item.title}</h3>
           <p>{item.copy}</p>
           <a class="text-link" href={item.href} title={`View ${item.title}`}>{item.linkLabel}</a>
@@ -165,15 +166,6 @@
     box-shadow: var(--shadow-soft);
     scroll-snap-align: start;
     scroll-margin-inline: 2px;
-  }
-
-  .related-project-help__card > span {
-    color: var(--accent-dark);
-    font-size: 0.74rem;
-    font-weight: 800;
-    letter-spacing: 0.06em;
-    line-height: 1.1;
-    text-transform: uppercase;
   }
 
   .related-project-help__card h3,

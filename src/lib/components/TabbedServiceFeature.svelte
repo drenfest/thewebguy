@@ -71,6 +71,8 @@
             <p class="cleanup-tabs__eyebrow">AI-built site cleanup focus</p>
             <h3>{activeItem.title}</h3>
             <p class="cleanup-tabs__intro">{activeItem.intro}</p>
+          </div>
+          <div class="cleanup-tabs__review">
             <div class="cleanup-tabs__details">
               <section><h4>Signs this needs attention</h4><ul>{#each activeItem.signs as item}<li>{item}</li>{/each}</ul></section>
               <section><h4>What gets checked</h4><ul>{#each activeItem.review as item}<li>{item}</li>{/each}</ul></section>

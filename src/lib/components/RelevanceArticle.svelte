@@ -1,11 +1,11 @@
 <script>
   import { onMount } from "svelte";
+  import ArticleContents from "./ArticleContents.svelte";
   import content from "$lib/data/relevance-article.html?raw";
   import { mountRelevanceEvidence } from "$lib/components/relevance-evidence.js";
   import "$lib/styles/relevance-article.css";
 
   let root;
-  let tocExpanded = $state(false);
   const sections = [...content.matchAll(/<section class="article-section[^>]* id="([^"]+)"[^>]*>\s*<h2[^>]*>([^<]+)<\/h2>/g)]
     .map(([, id, label]) => ({ id, label }));
   onMount(() => mountRelevanceEvidence(root));
@@ -14,15 +14,7 @@
 <!-- Reviewed, repository-owned article markup; never supplied by a visitor. -->
 <section class="section blog-article relevance-article" bind:this={root}>
   <div class="article-layout">
-    <nav class="article-toc" class:is-expanded={tocExpanded} aria-label="Article table of contents">
-      <strong>In this guide</strong>
-      <button class="article-toc-toggle" aria-expanded={tocExpanded} aria-controls="relevance-article-contents" onclick={() => tocExpanded = !tocExpanded}>In this guide · {sections.length} sections {tocExpanded ? "−" : "+"}</button>
-      <ol id="relevance-article-contents">
-        {#each sections as section}
-          <li><a href={`#${section.id}`} title={`Jump to ${section.label} in this guide`}>{section.label}</a></li>
-        {/each}
-      </ol>
-    </nav>
+    <ArticleContents items={sections} id="relevance-article-contents" />
     <div class="article-shell">
       <p class="eyebrow">Technical SEO systems</p>
       <p class="relevance-snapshot">

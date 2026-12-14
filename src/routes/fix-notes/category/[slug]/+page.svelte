@@ -1,5 +1,6 @@
 <script>
   import { updates } from "$lib/data/editorial-updates.js";
+  import Hero from "$lib/components/Hero.svelte";
   import Seo from "$lib/components/Seo.svelte";
   import Breadcrumbs from "$lib/components/Breadcrumbs.svelte";
   import SectionHeading from "$lib/components/SectionHeading.svelte";
@@ -28,14 +29,16 @@
   schema={seoSchema}
 />
 
-<main>
-  <section class="section fix-note-category-hero section-effect section-effect--grid section-effect--low">
+<main class="work-archive">
+  <Hero compact>
+    <div class="fix-note-category-hero">
     <div class="fix-note-category-hero__inner">
       <p class="eyebrow">Web Fixes</p>
       <h1>{category.h1 || `${category.label} Web Fixes`}</h1>
       <p>{category.description}</p>
     </div>
-  </section>
+  </div>
+  </Hero>
 
   <Breadcrumbs items={breadcrumbs} />
 
@@ -47,7 +50,7 @@
     />
     {#if updates.noteCategories[category.slug]?.links.length}
       <h3>Related Shopify work</h3>
-      <ul>{#each updates.noteCategories[category.slug].links as link}<li><a class="text-link" href={link.href}>{link.text}</a></li>{/each}</ul>
+      <ul>{#each updates.noteCategories[category.slug].links as link}<li><a class="text-link" href={link.href} title={`Explore ${link.text} website support`}>{link.text}</a></li>{/each}</ul>
     {/if}
     <FixNoteList notes={category.notes} currentCategorySlug={category.slug} />
   </section>

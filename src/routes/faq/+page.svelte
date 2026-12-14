@@ -3,8 +3,6 @@
   import Hero from "$lib/components/Hero.svelte";
   import Breadcrumbs from "$lib/components/Breadcrumbs.svelte";
   import FaqList from "$lib/components/FaqList.svelte";
-  import SectionHeading from "$lib/components/SectionHeading.svelte";
-  import FaqQuestionForm from "$lib/components/FaqQuestionForm.svelte";
   import CtaBand from "$lib/components/CtaBand.svelte";
   import TopicalLinks from "$lib/components/TopicalLinks.svelte";
   import ContextualSupport from "$lib/components/ContextualSupport.svelte";
@@ -101,7 +99,7 @@
   schema={seoSchema}
 />
 
-<main>
+<main class="faq-directory">
   <Hero
     compact={true}
     showCapabilityLinks={false}
@@ -115,14 +113,16 @@
     <p>Start with the question that matches your project. Each answer links to the service or quote details when you need more context.</p>
     <nav class="cred-strip" aria-label="FAQ topics">
       {#each faqGroups as group}<a href={`#${group.id}`} title={`Read ${group.heading} website support questions`}>{group.heading}</a>{/each}
+      <a href="#ask-a-question" title="Ask a question about website development or support">Ask a question ↘</a>
     </nav>
   </section>
-  {#each faqGroups as group}
-    <section class="section" id={group.id}>
-      <SectionHeading eyebrow="FAQ" h2={group.heading} />
-      <FaqList items={group.items} showLinks={true} askQuestion={false} />
-    </section>
-  {/each}
-  <section class="section"><FaqQuestionForm context="faq_list" /></section>
+  <section class="section faq-catalog" aria-label="Website support questions and answers">
+    <FaqList items={faqs} groups={faqGroups} showLinks />
+  </section>
   <CtaBand />
 </main>
+
+<style>
+  .faq-directory .section:has(.cred-strip) { padding-bottom: 24px; }
+  .faq-directory .section.faq-catalog { border: 0; padding-top: 0; }
+</style>

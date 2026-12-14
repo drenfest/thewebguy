@@ -1,5 +1,6 @@
 <script>
   import ServiceIcon from "./ServiceIcon.svelte";
+  import SignalTrace from "./SignalTrace.svelte";
 
   let { items = [], className = "card-grid", mediaByTitle = {} } = $props();
   const iconSize = $derived(className.includes("compact-grid") ? "sm" : "default");
@@ -26,17 +27,20 @@
 </script>
 
 <div class={className}>
-  {#each items as item}
-    <article class="card" class:has-icon={!!item[4]} class:has-infographic={!!mediaFor(item)}>
+  {#each items as item, index}
+    <article class="card path-card" class:has-icon={!!item[4]} class:has-infographic={!!mediaFor(item)}>
       {#if mediaFor(item)}
         <div class="card-infographic">
           <img src={mediaFor(item).src} alt={mediaFor(item).alt} width="640" height="360" loading="lazy" decoding="async" />
         </div>
+      {:else}
+        <div class="path-visual" aria-hidden="true">
+          {#if item[4]}<ServiceIcon slug={item[4]} size={iconSize} />
+          {:else}<span class="path-number">{String(index + 1).padStart(2, "0")}</span>{/if}
+          <SignalTrace variant={index} />
+        </div>
       {/if}
       <h3>{item[0]}</h3>
-      {#if item[4]}
-        <ServiceIcon slug={item[4]} size={iconSize} />
-      {/if}
       <p>{copyFor(item)}</p>
       {#if item[2]}
         <a class="text-link" href={item[2]} title={linkTitle(item)}>{item[3] || "Learn more"}</a>

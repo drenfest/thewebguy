@@ -1,6 +1,7 @@
 <script>
   import { cleanTitle } from "$lib/data/editorial-updates.js";
   import RelevanceArticle from "$lib/components/RelevanceArticle.svelte";
+  import ArticleContents from "$lib/components/ArticleContents.svelte";
   import Seo from "$lib/components/Seo.svelte";
   import { contactHrefWithContext } from "$lib/contact-context.js";
   import Hero from "$lib/components/Hero.svelte";
@@ -21,7 +22,6 @@
 
   let { data } = $props();
   const post = $derived(data.post);
-  let tocExpanded = $state(false);
   const readingActions = {
     "embeds-iframes-widgets-breaking-pages": { label: "Send the Broken Embed", secondary: "View Website Fixes", href: "/services/website-fixes/", heading: "Need the embed checked on your page?", copy: "Send the page URL, provider, expected behavior and device where it fails. Include whether the frame is blank, too wide or blocking another action." },
     "cms-plugin-theme-weirdness": { label: "Send the WordPress Problem", secondary: "View WordPress Troubleshooting", href: "/services/wordpress-troubleshooting/", heading: "Need help isolating the WordPress layer?", copy: "Send the affected URL, plugin and theme names, recent changes, and whether the problem appears logged out, in the editor, or both." },
@@ -269,7 +269,7 @@
   }
 
   function tocItems(post) {
-    const items = post.toc || post.sections.map((section) => sectionHeading(section));
+    const items = post.toc || [...prioritySections, ...standardSections].map(section => ({ label: sectionHeading(section), id: sectionId(section) }));
     const mappedItems = items.map((item) => {
       if (typeof item === "string") {
         return { label: item, id: slugify(item) };
@@ -279,7 +279,8 @@
 
     if (post.diagnosticTable) mappedItems.unshift({ label: post.diagnosticTable.heading, id: "choose-the-layer-from-the-evidence" });
 
-    if (post.contextCards) {
+    if (post.references?.length) mappedItems.push({ id: "technical-references", label: "Technical references" });
+    if (post.contextCards && (!post.informational || showInArticleContextCards)) {
       mappedItems.push({
         label: post.contextHeading || "Related implementation paths",
         id: "related-implementation-paths"
@@ -310,15 +311,8 @@
 
 <main class={`blog-post-page blog-post-${post.slug}`}>
   {#if post.informational}
-    <section class="hero hero--compact">
-      <div class="hero-grid">
-        <div>
-          <p class="eyebrow">{post.eyebrow}</p>
-          <h1>{post.h1 || post.title}</h1>
-          <p class="hero-lede">{post.summary}</p>
-        </div>
-      </div>
-    </section>
+    <Hero compact={true} showCapabilityLinks={false} eyebrow={post.eyebrow} h1={post.h1 || post.title} intro={post.summary} cta="" secondary="" note="" />
+
   {:else}
   <Hero
     compact={true}
@@ -340,15 +334,7 @@
   {:else}
   <section class="section blog-article">
     <div class="article-layout">
-      <nav class="article-toc" class:is-expanded={tocExpanded} aria-label="Article table of contents">
-        <strong>In this guide</strong>
-        <button class="article-toc-toggle" aria-expanded={tocExpanded} aria-controls="article-contents" onclick={() => tocExpanded = !tocExpanded}>In this guide · {tocItems(post).length} sections {tocExpanded ? "−" : "+"}</button>
-        <ol id="article-contents">
-          {#each tocItems(post) as item}
-            <li><a href={`#${item.id}`} title={`Jump to ${item.label} in this guide`}>{item.label}</a></li>
-          {/each}
-        </ol>
-      </nav>
+      <ArticleContents items={tocItems(post)} />
 
       <div class="article-shell">
         <p class="eyebrow">{post.problemType}</p>
@@ -534,7 +520,7 @@
         {#if post.references?.length}
           <section class="article-section" id="technical-references">
             <h2>Technical references</h2>
-            <ul>{#each post.references as reference}<li><a class="text-link" href={reference.href}>{reference.text}</a></li>{/each}</ul>
+            <ul>{#each post.references as reference}<li><a class="text-link" href={reference.href} title={`Read the technical reference for ${reference.text}`}>{reference.text}</a></li>{/each}</ul>
           </section>
         {/if}
       </div>

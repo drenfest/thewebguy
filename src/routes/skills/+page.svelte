@@ -44,7 +44,14 @@
       }));
   }
 
-  const effectVariants = ["section-effect--grid", "section-effect--signals", "section-effect--hex", "section-effect--traces"];
+  const directory = groups.map(([label, slugs]) => ({ label, items: summariesFor(slugs) }));
+  let topic = $state("");
+  let search = $state("");
+  const results = $derived(directory.filter(group => !topic || group.label === topic).map(group => ({
+    ...group,
+    items: group.items.filter(item => [item.label, item.title, item.copy, ...item.bullets].join(" ").toLowerCase().includes(search.trim().toLowerCase()))
+  })).filter(group => group.items.length));
+  const matches = $derived(results.reduce((count,group) => count + group.items.length, 0));
 
   const skillHubLinks = [
     {
@@ -125,14 +132,46 @@
 
   <Breadcrumbs items={breadcrumbs} />
 
+  <section class="section skill-directory section-effect--signals">
+    <div class="directory-tools">
+      <SectionHeading eyebrow="Skill directory" h2="Find the skill behind the fix." />
+      <label>
+        <span class="sr-only">Search technical web skills</span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="10" cy="10" r="7" /><path d="m15 15 6 6" /></svg>
+        <input type="search" placeholder="Search skills, platforms or tasks" bind:value={search} />
+      </label>
+    </div>
+    <div class="skill-filter" role="group" aria-label="Filter skills by topic">
+      {#each ["", ...directory.map(group => group.label)] as label}
+        <button type="button" aria-pressed={topic === label} onclick={() => topic = label}>{label || "All skills"}</button>
+      {/each}
+    </div>
+    <p class="skill-count" role="status">{matches ? matches + (matches === 1 ? " skill" : " skills") : "No matching skills. Try a different term or category."}</p>
+    {#if !matches}<button class="button" type="button" onclick={() => { topic = ""; search = ""; }}>Clear filters</button>{/if}
+    {#each results as group (group.label)}
+      <section class="skill-group">
+        <h2>{group.label}</h2>
+        <SummaryLinkGrid className="summary-link-grid summary-link-grid--compact" items={group.items} />
+      </section>
+    {/each}
+  </section>
+
   <ProofPanel proof={skillsHubProof} />
-
-  {#each groups as [label, slugs], index}
-    <section class={`section section-effect ${effectVariants[index % effectVariants.length]} section-effect--medium`}>
-      <SectionHeading eyebrow={`${label} skills`} h2={`${label} implementation skills`} />
-      <SummaryLinkGrid className="summary-link-grid summary-link-grid--compact" items={summariesFor(slugs)} />
-    </section>
-  {/each}
-
-  <section class="section"><p>Know the business task but not the technical cause? <a class="text-link" href="/services/">View Website Services</a> or <a class="text-link" href="/contact/">send the problem for a quote</a>.</p></section>
+  <section class="section"><p>Know the business task but not the technical cause? <a class="text-link" href="/services/" title="Browse website repair and development services">View Website Services</a> or <a class="text-link" href="/contact/" title="Request a free quote for your website problem">send the problem for a quote</a>.</p></section>
 </main>
+
+<style>
+  .directory-tools { display:flex; align-items:center; justify-content:space-between; gap:24px; }
+  .directory-tools :global(.section-heading) { margin-bottom:0; }
+  label { position:relative; width:min(100%,390px); flex-shrink:0; display:block; }
+  label svg { position:absolute; left:14px; top:calc(50% - 10px); color:#9cc9dc; }
+  .directory-tools input { padding-left:46px; font-size:16px; }
+  .skill-filter { display:flex; flex-wrap:wrap; gap:8px; margin-top:26px; }
+  .skill-filter button { border:1px solid #304857; background:#0c1924; color:#c2d7e5; border-radius:6px; font-size:14px; line-height:1.4; padding:11px 16px; min-height:44px; box-shadow:none; white-space:normal; }
+  .skill-filter button:hover { border-color:var(--accent); }
+  .skill-filter button[aria-pressed=true] { background:var(--accent-dark); color:#102431; border-color:var(--accent-dark); }
+  .skill-directory .skill-count { margin:16px 0 0; font:12px/1.6 var(--font-mono); }
+  .skill-group { margin-top:clamp(30px,4vw,58px); }
+  .skill-group h2 { font-size:clamp(25px,2.5vw,36px); letter-spacing:-.04em; margin:0 0 24px; }
+  @media(max-width:930px) { .directory-tools { flex-direction:column; align-items:start; } }
+</style>

@@ -1,11 +1,12 @@
 <script>
   import Seo from "$lib/components/Seo.svelte";
+  import ReviewFlow from "./ReviewFlow.svelte";
   import Hero from "$lib/components/Hero.svelte";
   import Breadcrumbs from "$lib/components/Breadcrumbs.svelte";
 
   import FaqList from "$lib/components/FaqList.svelte";
   import CtaBand from "$lib/components/CtaBand.svelte";
-  import { aiDevelopmentHub as hub, aiDevelopmentCards, aiWorkflow, aiHubFaqs } from "$lib/data/ai-development.js";
+  import { aiDevelopmentHub as hub, aiWorkflow, aiHubFaqs } from "$lib/data/ai-development.js";
   import { breadcrumbSchema, faqSchema, serviceSchema, schemaList } from "$lib/data/schema.js";
 
   const breadcrumbs = [{ label: "Home", href: "/" }, { label: "AI Code Review & Cleanup" }];
@@ -28,7 +29,7 @@
 <Seo title={hub.title} description={hub.meta} schema={schemaList(serviceSchema(hub, "/ai-development-oversight/"), breadcrumbSchema(breadcrumbs, "/ai-development-oversight/"), faqSchema(aiHubFaqs))} />
 
 <main class="ai-development ai-editorial ai-editorial--hub">
-  <Hero eyebrow={hub.eyebrow} h1={hub.h1} intro={hub.intro} cta="Get an AI Review Quote" secondary="Find Your Starting Point" secondaryHref="#choose-service" showCapabilityLinks={false} note="The quote is free. Engineering review starts after scope and cost are agreed.">
+  <Hero eyebrow={hub.eyebrow} h1={hub.h1} intro={hub.intro} cta="Get an AI Review Quote" secondary="How Review Works" secondaryHref="#how-it-works" showCapabilityLinks={false} note="The quote is free. Engineering review starts after scope and cost are agreed.">
     {#snippet panel()}<figure class="ai-hero-media ai-editorial-art">
     <img src="/images/ai-services/engineering-review-960.webp" srcset="/images/ai-services/engineering-review-640.webp 640w, /images/ai-services/engineering-review-960.webp 960w" sizes="(max-width: 800px) 90vw, 45vw" width="960" height="640" alt="An editorial illustration of several software paths coming together at a central review point." fetchpriority="high" />
     <figcaption>
@@ -40,28 +41,11 @@
   <Breadcrumbs items={breadcrumbs} />
   <nav class="ai-page-nav" aria-label="AI code review and cleanup page contents">
     <span>Explore</span>
-    <a href="#choose-service">Find your service</a>
-    <a href="#how-it-works">How it works</a>
-    <a href="#review-context">What gets reviewed</a>
-    <a href="#working-together">Working together</a>
-    <a href="#questions">Questions</a>
-    </nav>
-  <section class="section ai-contained" id="choose-service">
-    <div class="ai-section-intro">
-    <p class="eyebrow">Start with the decision in front of you</p>
-    <h2>What are you trying to ship?</h2>
-    <p>You can start with a single change. Choose the situation that sounds like yours.</p>
-    </div>
-    <div class="ai-service-chooser">{#each aiDevelopmentCards as card, i}<a href={card[2]}>
-    <span class="ai-choice-number">0{i + 1}</span>
-    <div>
-    <p>{["I have code ready to merge.", "We're shipping AI changes regularly.", "The site looks done. Does it work?", "The same mistakes keep coming back."][i]}</p>
-    <h3>{card[0]}</h3>
-    <span>{card[1]}</span>
-    </div>
-    <span class="ai-choice-arrow" aria-hidden="true">↗</span>
-    </a>{/each}</div>
-  </section>
+    <a href="#how-it-works" title="See how the AI code review process works">How it works</a>
+    <a href="#review-context" title="Explore what an engineer checks in an AI code review">What gets reviewed</a>
+    <a href="#working-together" title="Learn how to prepare a website review brief">Working together</a>
+    <a href="#questions" title="Read frequently asked questions about AI code review">Questions</a>
+  </nav>
   <section class="section ai-dark-section" id="how-it-works">
     <div class="ai-contained ai-workflow-layout">
     <div class="ai-section-intro">
@@ -69,6 +53,7 @@
     <h2>Keep the speed.<br />Add review points.</h2>
     <p>Seven stages connect a generated change to a release decision. Responsibilities and checks fit your existing repository.</p>
     <p class="ai-side-note">Builds and tests provide evidence. An engineer connects that evidence to the requirement and the rest of your system.</p>
+    <ReviewFlow />
     </div>
     <ol class="ai-process-rail">{#each aiWorkflow as [title, copy], index}<li class:ai-decision={index === 2 || index === 4}>
     <span>0{index + 1}</span>
@@ -93,7 +78,7 @@
     <figure class="ai-context-visual">
     <img src="/images/ai-services/canonical-data.svg" width="560" height="440" alt="One source of truth feeding three pages, with validation and a human review point." loading="lazy" />
     <figcaption>Illustrative structure: keep data in one place, then check how it is used.<br />
-    <a class="ai-text-link" href="/ai-development-oversight/ai-development-guardrails/">Explore AI Code Quality Checks ↗</a>
+    <a class="ai-text-link" href="/ai-development-oversight/ai-development-guardrails/" title="Explore code quality checks for AI development">Explore AI Code Quality Checks ↗</a>
     </figcaption>
     </figure>
     </div>
@@ -111,7 +96,7 @@
     <span><img src="/icons/ai-tools/github-copilot.svg" width="28" height="28" alt="" loading="lazy" />GitHub Copilot</span>
     </div>
     <p>JavaScript, React, PHP, WordPress, Shopify/Liquid, APIs, search, measurement, and production behavior.</p>
-    <a href="/skills/">Explore technical experience ↗</a>
+    <a href="/skills/" title="Browse technical web development and debugging skills">Explore technical experience ↗</a>
     </div>
     <div class="ai-start-brief">
     <p class="eyebrow">What to send first</p>
@@ -123,7 +108,7 @@
     <li>A public or staging URL, if available</li>
     </ol>
     <p>No repository URL required. Keep private code private; access can be arranged after scope is agreed.</p>
-    <a class="ai-text-link" href="#get-quote">Start with a free quote ↓</a>
+    <a class="ai-text-link" href="#get-quote" title="Request a free AI code review quote">Start with a free quote ↓</a>
     </div>
     </div>
     </section>

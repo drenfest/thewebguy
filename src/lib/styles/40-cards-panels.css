@@ -1311,15 +1311,6 @@ body:has(.ai-editorial) .site-header:not(:has(.mobile-nav-details[open])) { posi
 .ai-page-nav a:hover, .ai-page-nav a:focus-visible { border-color: #087052; }
 .ai-page-nav .ai-nav-quote { margin-left: auto; }
 .ai-editorial a:focus-visible, .ai-editorial summary:focus-visible { outline: 3px solid #1aa779; outline-offset: 5px; }
-.ai-service-chooser { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 38px; }
-.ai-service-chooser > a { display: grid; grid-template-columns: 40px minmax(0,1fr) 26px; gap: 12px; padding: 28px 0; border-top: 1px solid #bccfc6; text-decoration: none; color: var(--ink); }
-.ai-service-chooser > a:hover h3 { color: #087052; text-decoration: underline; text-underline-offset: 5px; }
-.ai-service-chooser > a:hover, .ai-service-chooser > a:focus-visible { background: #e5efe4; border-color: #087052; }
-.ai-choice-number { font: 600 1.1rem var(--font-display); color: #087052; padding-top: 4px; }
-.ai-service-chooser p { font-size: .97rem; color: #58685e; margin: 0 0 8px; }
-.ai-service-chooser h3 { font-size: 1.22rem; margin: 0 0 10px; }
-.ai-service-chooser div > span { color: var(--muted); line-height: 1.6; }
-.ai-choice-arrow { font-size: 1.65rem; color: #087052; }
 .ai-dark-section { background: #11232a; color: #eff5f2; }
 .ai-dark-section h2, .ai-dark-section h3 { color: #f5f5ef; }
 .ai-dark-section .eyebrow { color: #67dfb7; }
@@ -1460,11 +1451,7 @@ body:has(.ai-editorial) .site-header:not(:has(.mobile-nav-details[open])) { posi
   .ai-page-nav > span { display: none; }
   .ai-page-nav a { font-size: .86rem; }
   .ai-page-nav .ai-nav-quote { margin-left: 0; }
-  .ai-service-chooser, .ai-scope-split, .ai-context-grid, .ai-handoff-grid, .ai-qa-handoff, .ai-faq-layout, .ai-system-comparison { grid-template-columns: minmax(0,1fr); gap: 26px; }
-  .ai-service-chooser { gap: 0; }
-  .ai-service-chooser > a { grid-template-columns: 30px minmax(0,1fr) 20px; gap: 9px; padding-block: 24px; }
-  .ai-service-chooser h3 { font-size: 1.1rem; }
-  .ai-service-chooser p { font-size: .88rem; color: #617264; }
+  .ai-scope-split, .ai-context-grid, .ai-handoff-grid, .ai-qa-handoff, .ai-faq-layout, .ai-system-comparison { grid-template-columns: minmax(0,1fr); gap: 26px; }
   .ai-section-intro { margin-bottom: 22px; }
   .ai-section-intro h2 { font-size: 1.6rem; }
   .ai-review-workbench { grid-template-columns: minmax(0,1fr); }

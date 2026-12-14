@@ -4,7 +4,7 @@
   import Hero from "$lib/components/Hero.svelte";
   import Breadcrumbs from "$lib/components/Breadcrumbs.svelte";
   import SectionHeading from "$lib/components/SectionHeading.svelte";
-  import SummaryLinkGrid from "$lib/components/SummaryLinkGrid.svelte";
+  import LocationExplorer from "$lib/components/LocationExplorer.svelte";
   import CtaBand from "$lib/components/CtaBand.svelte";
   import TopicalLinks from "$lib/components/TopicalLinks.svelte";
   import ContextualSupport from "$lib/components/ContextualSupport.svelte";
@@ -26,7 +26,6 @@
   );
 
   const regions = [...new Set(locationPages.map((location) => location.region))];
-  const effectVariants = ["section-effect--grid", "section-effect--signals", "section-effect--hex", "section-effect--traces"];
   const locationHubLinks = [
     {
       label: "Local WordPress help",
@@ -117,14 +116,6 @@
     page: { text: `View ${location.city}`, href: locationUrl(location.slug) }
   }));
 
-  function locationSummaryItem(location) {
-    return {
-      title: `${location.city}, ${location.state}`,
-      href: locationUrl(location.slug),
-      linkLabel: `View ${location.city} website support`
-    };
-  }
-
 </script>
 
 <Seo
@@ -144,6 +135,21 @@
 
   <Breadcrumbs items={breadcrumbs} />
 
+  <LocationExplorer />
+  <section class="section city-directory" id="city-directory">
+    <SectionHeading eyebrow="All service areas" h2="Browse by state" />
+    <div class="city-groups">
+      {#each regions as region}
+        <div>
+          <h3>{region}</h3>
+          {#each locationPages.filter(item => item.region === region).sort((a,b) => a.city.localeCompare(b.city)) as place}
+            <a href={locationUrl(place.slug)} title={`Explore website support and development for ${place.city}, ${place.state}`}>{place.city}, {place.state} <span aria-hidden="true">↗</span></a>
+          {/each}
+        </div>
+      {/each}
+    </div>
+  </section>
+
   <ProofPanel proof={locationsHubProof} />
 
   <TopicalLinks
@@ -155,16 +161,13 @@
 
 
 
-  {#each regions as region, index}
-    <section class={`section section-effect ${effectVariants[(index + 1) % effectVariants.length]} section-effect--low`}>
-      <SectionHeading eyebrow={`${region} website support cities`} h2={`${region} local website support service area`} />
-      <SummaryLinkGrid
-        className="summary-link-grid summary-link-grid--compact"
-        items={locationPages
-          .filter((location) => location.region === region)
-          .map(locationSummaryItem)}
-      />
-    </section>
-  {/each}
   <CtaBand heading="Need local-friendly web support?" copy="Send the URL, city, issue, and timeline. Work is remote-friendly, practical, and focused on the site problem." label="Request Local Web Support" />
 </main>
+
+<style>
+  .city-groups {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr)); gap:clamp(26px,4vw,60px);}
+  .city-groups h3 {font-weight:550; margin:0 0 16px;}
+  .city-groups a { display:flex; align-items:center; justify-content:space-between; padding:14px 4px; color:#c8dbe7; border-top:1px solid var(--line); text-decoration:none; }
+  .city-groups span { color:var(--accent-dark); }
+  .city-groups a:hover { color:var(--accent-dark); background:linear-gradient(90deg,#8be6ca0c,transparent); }
+</style>

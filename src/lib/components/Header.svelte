@@ -2,6 +2,7 @@
   import { onMount, tick } from "svelte";
   import { page } from "$app/state";
   import LogoMark from "./LogoMark.svelte";
+  import BrandWordmark from "./BrandWordmark.svelte";
   import { trackEvent } from "$lib/analytics.js";
   import { contactHrefWithContext } from "$lib/contact-context.js";
   import { headerCta, mainNavItems, megaMenus, mobileNavSections, utilityNavItems } from "$lib/data/navigation.js";
@@ -92,10 +93,12 @@
     }, 180);
   }
 
-  function handleDesktopTriggerKeydown(event, key) {
+  async function handleDesktopTriggerKeydown(event, key) {
     if (event.key === "Enter" || event.key === " " || event.key === "ArrowDown") {
       event.preventDefault();
       openDesktopMenu(key);
+      await tick();
+      document.getElementById('mega-menu-' + key)?.querySelector('a')?.focus();
     }
   }
 
@@ -204,19 +207,27 @@
       handleSearchFocus();
     }
 
-    function handleBlur() {
-      window.setTimeout(() => (searchFocused = false), 140);
+    const search = node.closest(".site-search");
+    let blurTimer;
+    function handleBlur(event) {
+      if (search.contains(event.relatedTarget)) return;
+      // Touch browsers can blur the input before dispatching the result click.
+      window.clearTimeout(blurTimer);
+      blurTimer = window.setTimeout(() => {
+        if (!search.contains(document.activeElement)) searchFocused = false;
+      }, 140);
     }
 
     node.addEventListener("input", handleInput);
     node.addEventListener("focus", handleFocus);
-    node.addEventListener("blur", handleBlur);
+    search.addEventListener("focusout", handleBlur);
 
     return {
       destroy() {
+        window.clearTimeout(blurTimer);
         node.removeEventListener("input", handleInput);
         node.removeEventListener("focus", handleFocus);
-        node.removeEventListener("blur", handleBlur);
+        search.removeEventListener("focusout", handleBlur);
       }
     };
   }
@@ -262,13 +273,28 @@
     }
 
     function handleViewportChange() {
-      updateDesktopMenuPosition();
+      if (window.matchMedia("(max-width: 980px)").matches) {
+        if (openMenu) closeDesktopMenu();
+      } else {
+        if (mobileOpen) closeMobileMenu();
+        updateDesktopMenuPosition();
+      }
     }
 
     function handleKeydown(event) {
       if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") { event.preventDefault(); openSearch(); return; }
+      if (event.key === "Tab" && mobileNavDetails?.open) {
+        const first = mobileNavDetails.querySelector(".mobile-menu-button");
+        const last = mobileNavDetails.querySelector(".mobile-drawer-cta");
+        if (document.activeElement === (event.shiftKey ? first : last)) {
+          event.preventDefault();
+          (event.shiftKey ? last : first).focus();
+        }
+      }
       if (event.key === "Escape") {
         if (searchDialog?.open) { event.preventDefault(); searchDialog.close(); }
+        if (openMenu && navRoot?.contains(document.activeElement)) getDesktopMenuTrigger(openMenu)?.focus();
+        if (mobileOpen) mobileNavDetails?.querySelector("summary")?.focus();
         closeDesktopMenu();
         closeMobileMenu();
       }
@@ -299,10 +325,16 @@
   });
 </script>
 
-<header bind:this={headerRoot} class:scrolled class="site-header">
+{#snippet searchIcon()}
+  <svg class="search-field-icon" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.5" aria-hidden="true">
+    <circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/>
+  </svg>
+{/snippet}
+
+<header bind:this={headerRoot} class:scrolled class="site-header site-header--binary">
   <a class="brand" href="/" aria-label="The Web Guy home" title="View The Web Guy homepage" onclick={closeMobileMenu}>
     <LogoMark title="The Web Guy logo" idPrefix="header-logo" />
-    <span>The Web Guy</span>
+    <BrandWordmark />
   </a>
 
   <div
@@ -373,6 +405,12 @@
               {/each}
             </div>
             <aside class="mega-menu-feature">
+              <svg class="menu-waves" viewBox="0 0 240 68" aria-hidden="true" fill="none">
+                {#each Array(17) as _, i}
+                  <path d={'M-8 ' + (5 + i * 3.6) + ' C82 ' + (98 - i * 6) + ' 127 ' + (-50 + i * 7) + ' 248 ' + (52 - i * 2.4)}
+                    stroke={i < 8 ? "#91caff" : "#91f4d3"} stroke-opacity={.24 + i * .024} stroke-width=".85"/>
+                {/each}
+              </svg>
               <p class="eyebrow">Start here</p>
               <h2>{menu.featured.heading}</h2>
               <p>{menu.featured.text}</p>
@@ -413,13 +451,14 @@
       <div class="mobile-nav-header">
         <a class="brand" href="/" aria-label="The Web Guy home" title="View The Web Guy homepage" onclick={closeMobileMenu}>
           <LogoMark title="The Web Guy logo" idPrefix="mobile-logo" />
-          <span>The Web Guy</span>
+          <BrandWordmark />
         </a>
       </div>
 
       <nav class="mobile-nav-content" aria-label="Mobile navigation">
         <div class="site-search mobile-site-search" role="search">
           <label class="sr-only" for="mobile-site-search-input">Search pages</label>
+          {@render searchIcon()}
           <input
             id="mobile-site-search-input"
             bind:value={searchQuery}
@@ -494,10 +533,18 @@
   </details>
 </header>
 
-<dialog bind:this={searchDialog} class="search-dialog" aria-labelledby="search-dialog-title"><div class="search-dialog-top"><div><p class="eyebrow">SITE SEARCH</p><h2 id="search-dialog-title">Find the right page.</h2></div><button type="button" class="search-close" aria-label="Close search" onclick={() => searchDialog.close()}>×</button></div><p class="search-dialog-hint">Search services, skills, articles and website fixes. Enter at least four characters.</p>  <div class="site-search dialog-site-search" role="search">
+<dialog bind:this={searchDialog} class="search-dialog" aria-labelledby="search-dialog-title">
+  <div class="search-dialog-top">
+    <div><p class="eyebrow">Site search</p><h2 id="search-dialog-title">Find the right page.</h2></div>
+    <button type="button" class="search-close" aria-label="Close search" onclick={() => searchDialog.close()}>×</button>
+  </div>
+  <p class="search-dialog-hint" id="search-hint">Search services, skills, articles and website fixes. Enter at least four characters.</p>
+  <div class="site-search dialog-site-search" role="search">
     <label class="sr-only" for="site-search-input">Search pages</label>
+    {@render searchIcon()}
     <input
       id="site-search-input"
+      aria-describedby="search-hint"
       bind:value={searchQuery}
       type="search"
       autocomplete="off"
@@ -524,4 +571,5 @@
       </div>
     {/if}
   </div>
-<p class="search-dialog-key">Escape to close <span>Ctrl / ⌘ + K to open</span></p></dialog>
+  <p class="search-dialog-key"><span><kbd>Esc</kbd> Close</span><span><kbd>Ctrl / ⌘</kbd> + <kbd>K</kbd> Open search</span></p>
+</dialog>
