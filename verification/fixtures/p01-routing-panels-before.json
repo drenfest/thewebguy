@@ -1,0 +1,78 @@
+{
+  "page": "/services/",
+  "sourceHash": "110c516f6c8924fc4defd408c136d9ff529bf44a12159cb4b9156a17c19372f2",
+  "capturedEvidence": "verification-evidence/p01-hero-catalog-anchor-v2/candidate-001/dom-390.html",
+  "capturedAt": "2026-10-14T13:14:26.539Z",
+  "extractedAt": "2026-10-14T13:23:49.935Z",
+  "purpose": "Actual public rendered preservation reference for queued routing correction; not the forthcoming improvement baseline",
+  "panels": [
+    {
+      "heading": "Primary website service paths from the services hub",
+      "intro": "Start with these service paths when the problem is visible, technical, unfinished, or stuck between strategy and implementation.",
+      "items": [
+        {
+          "title": "Website Fixes",
+          "href": "/services/website-fixes/",
+          "copy": "Use this when the site has visible bugs, CSS or JavaScript problems, broken forms, modals, embeds, scripts, or mobile layout issues."
+        },
+        {
+          "title": "WordPress Support",
+          "href": "/services/wordpress-support/",
+          "copy": "Use this when the work involves themes, child themes, plugins, Elementor, page builders, PHP templates, content updates, or cleanup."
+        },
+        {
+          "title": "Technical SEO Implementation",
+          "href": "/services/technical-seo-implementation/",
+          "copy": "Use this when an audit, crawl export, schema note, redirect issue, heading cleanup, or internal link task needs implementation."
+        },
+        {
+          "title": "Landing Pages",
+          "href": "/services/landing-pages/",
+          "copy": "Use this for service pages, local pages, campaign pages, paid traffic pages, forms, CTAs, and tracking before launch."
+        }
+      ]
+    },
+    {
+      "heading": "Match the request to the page that can actually move it forward",
+      "intro": "These are the strongest service paths for common website problems, from broken front-end behavior to SEO implementation, tracking, and agency overflow.",
+      "items": [
+        {
+          "title": "Website Fixes",
+          "href": "/services/website-fixes/",
+          "copy": "Use Website Fixes when the site has visible bugs, CSS or JavaScript problems, broken forms, modals, embeds, scripts, or mobile layout issues.",
+          "label": "Fix path"
+        },
+        {
+          "title": "WordPress Support",
+          "href": "/services/wordpress-support/",
+          "copy": "Use WordPress Support when the work involves themes, child themes, plugins, Elementor, page builders, PHP templates, content updates, or cleanup.",
+          "label": "WordPress path"
+        },
+        {
+          "title": "Technical SEO Implementation",
+          "href": "/services/technical-seo-implementation/",
+          "copy": "Use Technical SEO Implementation when an audit, crawl export, schema note, redirect issue, heading cleanup, or internal link task needs implementation.",
+          "label": "SEO path"
+        },
+        {
+          "title": "Landing Pages",
+          "href": "/services/landing-pages/",
+          "copy": "Use Landing Pages for service pages, local pages, campaign pages, paid traffic pages, forms, CTAs, and tracking before launch.",
+          "label": "Launch path"
+        },
+        {
+          "title": "Analytics & Tracking",
+          "href": "/services/analytics-tracking/",
+          "copy": "Use Analytics & Tracking when GA4, GTM, pixels, form events, ecommerce measurement, or dashboard data needs to be checked and fixed.",
+          "label": "Data path"
+        },
+        {
+          "title": "Agency Overflow",
+          "href": "/services/agency-overflow/",
+          "copy": "Use Agency Overflow when a marketing, web, or SEO team needs production help across client site updates, QA, and implementation tasks.",
+          "label": "Agency path"
+        }
+      ]
+    }
+  ]
+}

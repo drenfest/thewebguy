@@ -415,7 +415,7 @@ export const additionalFixNotes = [
     "whatIChanged": [
       "Completed the follow-up investigation and support block"
     ],
-    "resultSummary": "The additional support was billed separately from initial staging optimization and later merge work.",
+    "resultSummary": "The follow-up review covered the updated theme, local-page behavior, and remaining performance concerns. This support block was billed separately from initial staging optimization and later merge work.",
     "whatToWatchNext": [
       "Recheck store behavior after subsequent theme changes"
     ],
@@ -3343,7 +3343,7 @@ export const additionalFixNotes = [
     "slug": "built-and-tested-editable-shopify-draft-navigation",
     "date": "2026-10-21",
     "displayDate": "October 21, 2026",
-    "lastUpdated": null,
+    "lastUpdated": "2026-12-10",
     "category": "Ecommerce Support",
     "serviceSlug": "shopify-liquid-support",
     "excerpt": "A storefront needed alternate navigation while keeping the standard live navigation intact.",
@@ -3359,10 +3359,9 @@ export const additionalFixNotes = [
       "Corrected link and interaction problems",
       "Verified responsive behavior in the draft"
     ],
-    "resultSummary": "The navigation was built and tested in a draft theme; this note does not claim live publication.",
+    "resultSummary": "This billed phase built and tested the navigation in a draft theme. A later, separately billed launch published the reviewed theme and checked its public navigation; that launch is documented in its own note.",
     "whatToWatchNext": [
-      "Confirm approval before publishing",
-      "Retest hover, tap and scrolling after theme changes"
+      "Retest hover, tap, focus and scrolling after theme changes"
     ],
     "toolsUsed": [
       "Shopify",
@@ -3387,7 +3386,7 @@ export const additionalFixNotes = [
     "slug": "redesigned-shopify-collection-page-in-draft-theme",
     "date": "2026-10-21",
     "displayDate": "October 21, 2026",
-    "lastUpdated": null,
+    "lastUpdated": "2026-12-10",
     "category": "Ecommerce Support",
     "serviceSlug": "ecommerce-support",
     "excerpt": "A collection page needed clearer editorial sections, shopping categories and FAQ presentation.",
@@ -3403,9 +3402,9 @@ export const additionalFixNotes = [
       "Built the FAQ presentation",
       "Corrected the collection-handle mismatch"
     ],
-    "resultSummary": "The collection redesign was verified in draft preview and remained unpublished pending approval.",
+    "resultSummary": "This billed phase verified the collection redesign in draft preview. A later, separately billed launch published the reviewed theme and checked the public collection layout; that launch is documented in its own note.",
     "whatToWatchNext": [
-      "Verify approval and live collection routing before publication"
+      "Retest live collection routing and FAQ interaction after theme changes"
     ],
     "toolsUsed": [
       "Shopify",
@@ -3637,30 +3636,30 @@ export const additionalFixNotes = [
     "metaDescription": "Related pull requests overlapped in shared site data, sitemaps and page content."
   },
   {
-    "title": "Built a Queued Form-to-CRM Plugin Awaiting Credentials",
+    "title": "Enabled a Queued Form-to-CRM Integration and Verified Lead Creation",
     "slug": "built-queued-form-to-crm-plugin-awaiting-credentials",
     "date": "2026-10-21",
     "displayDate": "October 21, 2026",
-    "lastUpdated": null,
+    "lastUpdated": "2026-12-10",
     "category": "API Integrations",
     "serviceSlug": "api-integrations",
-    "excerpt": "Existing forms needed CRM forwarding without relying on a paid form-webhook feature.",
-    "problemSummary": "Existing forms needed CRM forwarding without relying on a paid form-webhook feature.",
+    "excerpt": "Website forms needed a queued CRM connection with field mapping, private credentials and duplicate-safe retries.",
+    "problemSummary": "Website forms needed a queued CRM connection with field mapping, private credentials and duplicate-safe retries.",
     "whatIChecked": [
-      "API requirements",
-      "Form-field mappings",
-      "Service-category compatibility"
+      "Existing form fields and CRM categories",
+      "Credential setup and connection response",
+      "Live queue processing and CRM creation response"
     ],
     "whatIChanged": [
-      "Built private credential and mapping controls",
-      "Added queued delivery, stable submission identifiers and retries",
-      "Completed the recorded syntax and automated checks",
-      "Left forwarding paused until credentials and connection checks were available"
+      "Built per-form field mapping and secure credential settings",
+      "Implemented queued delivery, duplicate-safe retries and scheduler processing",
+      "Entered credentials, verified the connection and enabled both forms"
     ],
-    "resultSummary": "The plugin was installed, but no live CRM delivery was performed. Unsupported service categories remained held for review.",
+    "resultSummary": "A labeled live submission reached the CRM on its first attempt with a successful creation response. A service choice without a matching CRM category remains held for review. Queue timing depends on site traffic unless a server scheduler is configured.",
     "whatToWatchNext": [
-      "Enter credentials and verify the connection before enabling",
-      "Approve service-category handling"
+      "Monitor queue status and delivery failures",
+      "Provide a supported mapping for held service choices",
+      "Use a server scheduler when predictable low-traffic delivery timing is required"
     ],
     "toolsUsed": [
       "WordPress plugin",
@@ -3677,8 +3676,8 @@ export const additionalFixNotes = [
     ],
     "screenshot": null,
     "screenshotAlt": null,
-    "metaTitle": "Built a Queued Form-to-CRM Plugin Awaiting Credentials | The Web Guy",
-    "metaDescription": "Existing forms needed CRM forwarding without relying on a paid form-webhook feature."
+    "metaTitle": "Enabled a Queued Form-to-CRM Integration and Verified Lead Creation | The Web Guy",
+    "metaDescription": "Website forms needed a queued CRM connection with field mapping, private credentials and duplicate-safe retries."
   },
   {
     "title": "Prepared a Git-Managed Article With Publication Blocked",

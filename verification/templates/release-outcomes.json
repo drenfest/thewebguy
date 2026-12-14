@@ -1,0 +1,37 @@
+{
+  "state": "NOT RELEASED — NO FIELD OUTCOME CLAIM",
+  "release": {
+    "approvedBy": null,
+    "approvalReference": null,
+    "releasedAt": null,
+    "revision": null,
+    "urls": [],
+    "acceptedChangeIds": [],
+    "completedPageIds": []
+  },
+  "hypothesisDefinedBeforeRelease": null,
+  "measurement": {
+    "baselineWindow": null,
+    "observationWindow": null,
+    "timezone": null,
+    "searchConsoleProperty": null,
+    "ga4Property": null,
+    "urlAndQueryFilters": [],
+    "engagementAndLeadEvents": [],
+    "trackingValidityEvidence": [],
+    "consentOrAttributionChanges": [],
+    "comparableDevicesAndTrafficSources": [],
+    "minimumSampleAndWindowRationale": null,
+    "experimentOrControl": null,
+    "knownExternalFactors": []
+  },
+  "observations": [],
+  "missingOrUnavailableData": [],
+  "conclusion": {
+    "status": "NOT MEASURED",
+    "implementationVerification": "Refer to actual accepted change/page records",
+    "fieldOutcome": null,
+    "causalAttributionLimits": null,
+    "followUp": null
+  }
+}

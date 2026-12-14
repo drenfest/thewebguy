@@ -1,3 +1,5 @@
+import { applyEditorialService } from "./editorial-updates.js";
+
 export const coreServicePages = [
   {
     slug: "wordpress-support",
@@ -285,13 +287,13 @@ export const coreServicePages = [
   },
   {
     slug: "ai-built-website-cleanup",
-    title: "AI-Built Website Checker and Cleanup | The Web Guy",
-    meta: "Need an AI-built website checker? Get practical review and cleanup for ChatGPT, Shopify, WordPress, Lovable, Bolt, Cursor, Replit, v0, and other AI-created sites.",
-    h1: "AI-Built Website Checker and Cleanup",
-    eyebrow: "AI-built website cleanup",
+    title: "AI Code Cleanup & Vibe-Coded Website Fixes | The Web Guy",
+    meta: "Get AI code cleanup and fixes for vibe-coded and AI-built websites made with ChatGPT, Lovable, Bolt, Cursor, Replit, v0, WordPress, Shopify, and more.",
+    h1: "AI Code Cleanup for Vibe-Coded Websites",
+    eyebrow: "AI code cleanup & website fixes",
     intro:
-      "AI built your website, or helped you build it, and now you need to know what actually works. The Web Guy checks AI-created websites for broken layouts, forms, tracking, search basics, integrations, performance, deployment risk, and maintainability, then can clean up the agreed problems without automatically rebuilding everything.",
-    cta: "Check My AI-Built Site",
+      "AI built your website, or helped you build it, and now the code needs a human cleanup pass. The Web Guy reviews and fixes broken layouts, forms, tracking, search basics, integrations, performance, deployment problems, and maintainability issues without automatically rebuilding everything.",
+    cta: "Clean Up My AI-Built Site",
     audience:
       "This is for site owners, founders, marketers, agencies, and builders who used AI to move faster but now need a real web developer to review the output, fix the fragile parts, connect missing systems, and make the site safer to launch or keep editing.",
     audienceHeading: "When AI-built website cleanup makes sense",
@@ -896,7 +898,7 @@ export const coreServicePages = [
     ],
     related: ["landing-pages", "website-fixes", "site-speed-performance", "api-integrations"]
   }
-];
+].map(applyEditorialService);
 
 export function serviceUrl(slug) {
   return `/services/${slug}/`;

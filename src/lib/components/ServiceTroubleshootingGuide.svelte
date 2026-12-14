@@ -1,12 +1,16 @@
 <script>
   import SectionHeading from "./SectionHeading.svelte";
+  import InternalLinkCopy from "./InternalLinkCopy.svelte";
+  import { linkedCopy } from "$lib/data/editorial-updates.js";
   import { fixNoteDisplayDate, fixNoteMap, fixNoteUrl, getFixNotesForService, sortedFixNotes } from "$lib/data/content.js";
 
   let {
     service = null,
     showDiagnosis = true,
+    showSymptoms = true,
     showProcess = true,
     showDelivery = true,
+    showSend = true,
     showProof = true,
     diagnosisEyebrow = "",
     diagnosisHeading = "From a visible symptom to a verified fix",
@@ -14,15 +18,17 @@
     symptomsOverride = [],
     investigationCopy = "",
     processHeading = "How the work proceeds",
-    processBody = "Each step narrows uncertainty before more changes are made.",
+    processBody = "Review the URL, symptom, and expected result for the quote. Agree the paid investigation or repair scope and cost. Reproduce the failure within that scope, make the approved change, and retest the affected action. Explain any additional work before expanding the scope.",
     processStepsOverride = [],
     deliveryHeading = "What you receive",
     deliveryCopy = "A diagnosis, the agreed changes, verification results, unresolved dependencies, and a plain completion note that explains what changed and what still needs attention.",
     sendHeading = "What to send first",
     sendCopy = "The affected URL, expected versus actual behavior, when it started, recent changes, a screenshot or screen recording, and whether admin or hosting access still works.",
+    detailItems = [],
     proofSlugsOverride = [],
     proofMatch = "related",
-    proofId = ""
+    proofId = "",
+    standaloneProof = false
   } = $props();
 
   const examples = $derived(proofSlugsOverride.length
@@ -38,10 +44,15 @@
     "A form, checkout, admin screen, layout, integration, or tracked action is failing",
     "The problem appeared after an update, deployment, content change, or cache rebuild"
   ]).slice(0, 5));
-  const processSteps = $derived(processStepsOverride.length ? processStepsOverride : ["Reproduce", "Isolate", "Agree", "Repair", "Retest"]);
+  const processSteps = $derived(processStepsOverride.length ? processStepsOverride : service?.workflow ? [] : ["Review the quote request", "Agree scope and cost", "Investigate within scope", "Make the approved change", "Retest and hand over"]);
 
   function firstItem(items = [], fallback = "") {
     return items[0] || fallback;
+  }
+
+  function exampleResult(note) {
+    if (note.slug === "turned-shopify-speed-audit-verified-theme-release") return "The work note records the theme release, product and cart checks, URL checks, and retained rollback theme. Read the original note for the qualified Lighthouse lab scores and test context.";
+    return note.resultSummary;
   }
 </script>
 
@@ -53,7 +64,8 @@
     body={diagnosisBody}
   />
 
-  <div class="service-guide__top">
+  <div class="service-guide__top" class:service-guide__top--single={!showSymptoms}>
+    {#if showSymptoms}
     <article class="service-guide__panel service-guide__panel--symptoms">
       <span class="service-guide__number" aria-hidden="true">01</span>
       <h3>What’s happening on your site?</h3>
@@ -61,6 +73,7 @@
         {#each symptoms as symptom}<li>{symptom}</li>{/each}
       </ul>
     </article>
+    {/if}
 
     <article class="service-guide__panel service-guide__panel--investigate">
       <span class="service-guide__number" aria-hidden="true">02</span>
@@ -78,45 +91,66 @@
     <div class="service-guide__process-copy">
       <span class="service-guide__number" aria-hidden="true">03</span>
       <div>
-        <h3 id="service-process-heading">{processHeading}</h3>
-        <p>{processBody}</p>
+        <h3 id="service-process-heading">{service?.workflow?.heading || processHeading}</h3>
+        <p>{service?.workflow?.body || processBody}</p>
       </div>
     </div>
-    <ol class="service-guide__steps">
+    {#if processSteps.length}<ol class="service-guide__steps">
       {#each processSteps as step, index}
         <li>
           <span>{index + 1}</span>
           <strong>{step}</strong>
         </li>
       {/each}
-    </ol>
+    </ol>{/if}
   </article>
   {/if}
 
   {#if showDelivery}
-  <div class="service-guide__middle">
+  <div class="service-guide__middle" class:service-guide__middle--detailed={detailItems.length > 0 || !showSend}>
+    {#if !detailItems.length}
     <article class="service-guide__panel">
       <span class="service-guide__number" aria-hidden="true">04</span>
       <h3>{deliveryHeading}</h3>
       <p>{deliveryCopy}</p>
     </article>
+    {/if}
 
-    <article class="service-guide__panel service-guide__panel--send">
+    {#if showSend}<article class="service-guide__panel service-guide__panel--send">
       <span class="service-guide__number" aria-hidden="true">05</span>
       <h3>{sendHeading}</h3>
       <p>{sendCopy}</p>
-    </article>
+    </article>{/if}
   </div>
+  {#if detailItems.length}
+    <div class="service-guide__detail-grid">
+      {#each detailItems as item}
+        <article class="service-guide__panel">
+          <h4>{item.heading}</h4>
+          {#if item.symptoms}
+            <p><strong>Symptoms:</strong> {item.symptoms}</p>
+            <p><strong>Possible issues:</strong> {item.possibleIssues}</p>
+          {:else}
+            <p>{item.copy}</p>
+          {/if}
+        </article>
+      {/each}
+    </div>
+  {/if}
   {/if}
 
   {#if showProof && examples.length}
     <div class="service-guide__examples" id={proofId || undefined}>
       <div class="service-guide__examples-heading">
-        <span class="service-guide__number" aria-hidden="true">06</span>
+        {#if !standaloneProof}<span class="service-guide__number" aria-hidden="true">06</span>{/if}
         <div>
           <p class="eyebrow">Relevant Web Fixes</p>
-          <h3>{examples.length === 1 ? "Actual troubleshooting example" : "Actual troubleshooting examples"}</h3>
-          <p>{examples.length === 1 ? "A related work note that shows the problem, the change made, and what was checked afterward." : "Related work notes that show the problem, the change made, and what was checked afterward."}</p>
+          <svelte:element this={standaloneProof ? 'h2' : 'h3'}>{service?.evidenceHeading || (examples.length === 1 ? "Actual troubleshooting example" : "Actual troubleshooting examples")}</svelte:element>
+          {#if service?.evidenceIntro}
+            <InternalLinkCopy paragraphs={[linkedCopy(service.evidenceIntro, service.evidenceLinks || [])]} />
+          {:else}
+            <p>{examples.length === 1 ? "A related work note that shows the problem, the change made, and what was checked afterward." : "Related work notes that show the problem, the change made, and what was checked afterward."}</p>
+          {/if}
         </div>
       </div>
 
@@ -127,12 +161,12 @@
               <time datetime={note.date}>{fixNoteDisplayDate(note)}</time>
               {#each note.matchedTags.slice(0, 3) as tag}<span>{tag}</span>{/each}
             </div>
-            <h4><a href={fixNoteUrl(note.slug)} title={`Read the Web Fix: ${note.title}`}>{note.title}</a></h4>
+            <svelte:element this={standaloneProof ? 'h3' : 'h4'}><a href={fixNoteUrl(note.slug)} title={`Read the Web Fix: ${note.title}`}>{note.title}</a></svelte:element>
             <dl>
               <div><dt>Symptom</dt><dd>{note.problemSummary}</dd></div>
               <div><dt>Evidence</dt><dd>{firstItem(note.whatIChecked, note.excerpt)}</dd></div>
-              <div><dt>Change</dt><dd>{firstItem(note.whatIChanged, "The agreed repair was implemented and documented.")}</dd></div>
-              <div><dt>Verified result</dt><dd>{note.resultSummary}</dd></div>
+              <div><dt>Change</dt><dd>{note.slug === 'implemented-redirect-map-for-reported-broken-urls' ? note.whatIChanged[2] : firstItem(note.whatIChanged, "The agreed repair was implemented and documented.")}</dd></div>
+              <div><dt>Verified result</dt><dd>{exampleResult(note)}</dd></div>
             </dl>
             <a class="service-guide__example-link" href={fixNoteUrl(note.slug)} title={`Read the Web Fix: ${note.title}`}>Read the full Web Fix -&gt;</a>
           </article>
@@ -143,6 +177,27 @@
 </section>
 
 <style>
+  .service-guide__middle.service-guide__middle--detailed {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .service-guide__detail-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .service-guide__detail-grid h4 {
+    font-size: 1.1rem;
+    line-height: 1.4;
+  }
+
+  @media (max-width: 760px) {
+    .service-guide__detail-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
   .service-guide {
     display: grid;
     gap: clamp(18px, 3vw, 28px);
@@ -159,6 +214,7 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 14px;
   }
+  .service-guide__top.service-guide__top--single { grid-template-columns: minmax(0, 1fr); }
 
   .service-guide__panel,
   .service-guide__process,

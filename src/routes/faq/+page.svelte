@@ -3,6 +3,8 @@
   import Hero from "$lib/components/Hero.svelte";
   import Breadcrumbs from "$lib/components/Breadcrumbs.svelte";
   import FaqList from "$lib/components/FaqList.svelte";
+  import SectionHeading from "$lib/components/SectionHeading.svelte";
+  import FaqQuestionForm from "$lib/components/FaqQuestionForm.svelte";
   import CtaBand from "$lib/components/CtaBand.svelte";
   import TopicalLinks from "$lib/components/TopicalLinks.svelte";
   import ContextualSupport from "$lib/components/ContextualSupport.svelte";
@@ -19,6 +21,13 @@
     breadcrumbSchema(breadcrumbs, "/faq/"),
     faqSchema(faqs)
   );
+  const faqGroups = [
+    {id:"quotes-and-agencies",heading:"Quotes and agency work",items:faqs.slice(0,3)},
+    {id:"platform-support",heading:"WordPress and ecommerce platforms",items:faqs.slice(3,8)},
+    {id:"search-and-pages",heading:"SEO, landing pages, and performance",items:faqs.slice(8,15)},
+    {id:"tracking-and-connections",heading:"Tracking, forms, and integrations",items:faqs.slice(15,19)},
+    {id:"working-together",heading:"Ongoing support and getting started",items:faqs.slice(19)}
+  ];
 
   const faqTopicalLinks = [
     {
@@ -94,27 +103,26 @@
 
 <main>
   <Hero
+    compact={true}
+    showCapabilityLinks={false}
     eyebrow="Contract website help FAQ"
     h1="The Web Guy FAQ"
     intro="Answers about the quote process, WordPress support, agency overflow, SEO implementation, landing pages, tracking, ecommerce, and ongoing support."
     image={staticHeroImages.faq}
   />
   <Breadcrumbs items={breadcrumbs} />
-  <section class="section soft-section section-effect section-effect--signals section-effect--low">
-    <InternalLinkCopy paragraphs={faqInlineParagraphs} />
+  <section class="section section-effect section-effect--grid section-effect--low">
+    <p>Start with the question that matches your project. Each answer links to the service or quote details when you need more context.</p>
+    <nav class="cred-strip" aria-label="FAQ topics">
+      {#each faqGroups as group}<a href={`#${group.id}`} title={`Read ${group.heading} website support questions`}>{group.heading}</a>{/each}
+    </nav>
   </section>
-  <ContextualSupport
-    eyebrow="FAQ service paths"
-    heading="FAQ answers with full service context"
-    intro="Use these deeper pages when a short answer needs a practical service path."
-    items={faqContextualItems}
-  />
-  <TopicalLinks
-    eyebrow="FAQ next steps"
-    heading="If the FAQ points to a specific kind of work, start there"
-    intro="These pages expand the short answers into the service, quote, and request paths people most often need after reading the FAQ."
-    items={faqTopicalLinks}
-  />
+  {#each faqGroups as group}
+    <section class="section" id={group.id}>
+      <SectionHeading eyebrow="FAQ" h2={group.heading} />
+      <FaqList items={group.items} showLinks={true} askQuestion={false} />
+    </section>
+  {/each}
+  <section class="section"><FaqQuestionForm context="faq_list" /></section>
   <CtaBand />
-  <section class="section section-effect section-effect--grid section-effect--low"><FaqList items={faqs} showLinks={true} /></section>
 </main>

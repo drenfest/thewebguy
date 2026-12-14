@@ -1,4 +1,6 @@
 <script>
+  import { updates, linkedCopy } from "$lib/data/editorial-updates.js";
+  import InternalLinkCopy from "$lib/components/InternalLinkCopy.svelte";
   import Seo from "$lib/components/Seo.svelte";
   import Breadcrumbs from "$lib/components/Breadcrumbs.svelte";
   import SectionHeading from "$lib/components/SectionHeading.svelte";
@@ -10,6 +12,7 @@
 
   let { data } = $props();
   const tag = $derived(data.tag);
+  const editorial = $derived(updates.collections[`/blog/tag/${tag.slug}/`]);
   const tagPath = $derived(blogTagUrl(tag.slug));
   const breadcrumbs = $derived([
     { label: "Home", href: "/", title: "View The Web Guy homepage" },
@@ -50,12 +53,13 @@
   schema={seoSchema}
 />
 
-<main>
+<main class="blog-category-discovery blog-tag-discovery">
   <section class="section blog-taxonomy-hero section-effect section-effect--grid section-effect--low">
     <div class="blog-taxonomy-hero__inner">
       <p class="eyebrow">Blog tag</p>
       <h1>{tag.label}</h1>
       <p>{tag.description}</p>
+      <p class="blog-category-actions"><a class="text-link" href="#tag-articles">Browse {sortedPosts.length} {sortedPosts.length === 1 ? "article" : "articles"} ↓</a> <a class="text-link" href="/blog/#topics">All blog topics</a></p>
       {#if relatedCategories.length}
         <div class="blog-taxonomy-chip-row" aria-label={`${tag.label} related categories`}>
           {#each relatedCategories as category}
@@ -68,21 +72,22 @@
 
   <Breadcrumbs items={breadcrumbs} />
 
-  <section class="section section-effect section-effect--signals section-effect--low">
+  <section class="section section-effect section-effect--signals section-effect--low" id="tag-articles">
     <SectionHeading
       eyebrow="Tagged posts"
       h2={`${tag.label} troubleshooting posts`}
-      body="These posts share the same symptom, platform detail, or implementation theme and belong together in Search and site navigation."
     />
+    <InternalLinkCopy paragraphs={[linkedCopy(Object.values(editorial?.copy || {})[0] || "", editorial?.links || [])]} />
     <SummaryLinkGrid items={summaryItems} className="summary-link-grid summary-link-grid--compact" />
   </section>
 
   <CtaBand
-    heading={`Need help with ${tag.label.toLowerCase()} issues?`}
+    heading={editorial?.copy["Final quote-section heading."] || "Need help with this on your website?"}
     copy="Send the URL, what is broken, what should happen instead, and any recent changes."
     label="Get a Free Quote"
     secondaryLabel="View Blog"
     secondaryHref="/blog/"
+    sourceTitle={tag.label}
   />
 </main>
 

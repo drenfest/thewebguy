@@ -1,4 +1,5 @@
 <script>
+  import { tick } from 'svelte';
   import FixNoteCard from "./FixNoteCard.svelte";
   import { fixNoteCategories, fixNoteCategoryUrl } from "$lib/data/content.js";
 
@@ -6,8 +7,26 @@
     notes = [],
     currentCategorySlug = "",
     showCategoryNav = true,
-    emptyMessage = "No Web Fixes are published in this category yet."
+    emptyMessage = "No Web Fixes are published in this category yet.",
+    pageSize = 0,
+    searchable = false
   } = $props();
+
+  let query = $state("");
+  let currentPage = $state(0);
+  let resultHeading = $state();
+  const filteredNotes = $derived(notes.filter((note) =>
+    `${note.title} ${note.excerpt} ${note.category} ${(note.toolsUsed || []).join(' ')} ${(note.tags || []).join(' ')}`
+      .toLowerCase().includes(query.trim().toLowerCase())
+  ));
+  const pageCount = $derived(pageSize ? Math.max(1, Math.ceil(filteredNotes.length / pageSize)) : 1);
+  const visibleNotes = $derived(pageSize ? filteredNotes.slice(currentPage * pageSize, (currentPage + 1) * pageSize) : filteredNotes);
+  async function changePage(nextPage) {
+    currentPage = nextPage;
+    await tick();
+    resultHeading?.focus({ preventScroll: true });
+    resultHeading?.scrollIntoView({ behavior: 'instant', block: 'start' });
+  }
 
   const categoryLinks = $derived(fixNoteCategories.map((category) => ({
     ...category,
@@ -31,20 +50,50 @@
   </nav>
 {/if}
 
-{#if notes.length}
+{#if searchable}
+  <div class="fix-note-search">
+    <label for="work-note-search">Search work notes</label>
+    <input id="work-note-search" type="search" bind:value={query} oninput={() => currentPage = 0} placeholder="Try forms, WordPress, tracking, or a tool name" />
+    <p>Search titles, summaries, platforms, and tools. Category pages group related work.</p>
+  </div>
+{/if}
+
+{#if pageSize || searchable}
+  <p class="fix-note-results" tabindex="-1" bind:this={resultHeading} aria-live="polite">
+    {filteredNotes.length} {filteredNotes.length === 1 ? 'work note' : 'work notes'}{query.trim() ? ` matching “${query.trim()}”` : ''}.
+    {#if filteredNotes.length && pageSize} Showing {currentPage * pageSize + 1}–{Math.min((currentPage + 1) * pageSize, filteredNotes.length)}.{/if}
+  </p>
+{/if}
+
+{#if filteredNotes.length}
   <div class="fix-note-list">
-    {#each notes as note}
+    {#each visibleNotes as note (note.slug)}
       <FixNoteCard {note} showTools={true} />
     {/each}
   </div>
+  {#if pageSize && pageCount > 1}
+    <nav class="fix-note-pagination" aria-label="Work note pages">
+      <button type="button" disabled={currentPage === 0} onclick={() => changePage(currentPage - 1)}>Previous notes</button>
+      <span>Page {currentPage + 1} of {pageCount}</span>
+      <button type="button" disabled={currentPage + 1 === pageCount} onclick={() => changePage(currentPage + 1)}>Next notes</button>
+    </nav>
+  {/if}
 {:else}
   <div class="fix-note-list-empty">
-    <p>{emptyMessage}</p>
+    <p>{query.trim() ? 'No work notes match that search. Try a broader issue or platform.' : emptyMessage}</p>
+    {#if query.trim()}<button type="button" onclick={() => { query = ''; currentPage = 0; }}>Clear search</button>{/if}
     <a href="/fix-notes/" title="View all Web Fixes">View all Web Fixes</a>
   </div>
 {/if}
 
 <style>
+  .fix-note-search { max-width: 760px; margin-bottom: 24px; }
+  .fix-note-search label { display: block; margin-bottom: 8px; font-weight: 600; }
+  .fix-note-search input { width: 100%; min-height: 48px; border: 1px solid var(--line); border-radius: 0; background: var(--panel); padding: 12px; }
+  .fix-note-search p { margin: 10px 0 0; font-size: .9rem; }
+  .fix-note-results { scroll-margin-top: 110px; margin-bottom: 24px; }
+  .fix-note-pagination { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-top: 30px; }
+  .fix-note-pagination button { min-height: 44px; }
   .fix-note-category-nav {
     display: flex;
     flex-wrap: wrap;

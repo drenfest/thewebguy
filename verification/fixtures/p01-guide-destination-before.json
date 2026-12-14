@@ -1,0 +1,18 @@
+{
+  "sourceHash": "33ffa6806925c3299fb3abfadf494a5cfe8fbfee26d01abaa689950559bc6255",
+  "capturedAt": "2026-10-14T15:38:25.434Z",
+  "purpose": "Actual pre-edit public destination data for complete SPA payload preservation; not an improvement baseline",
+  "route": "/blog/fix-my-broken-website/",
+  "canonical": "https://thewebguy.app/blog/fix-my-broken-website/",
+  "title": "Fix My Broken Website: Safe Repair Order | The Web Guy",
+  "h1": "Fix My Broken Website: What to Check Before You Change Anything",
+  "introParagraph": "The mistake is treating every broken-site issue like the same problem. A page with missing CSS, a checkout that cannot submit, a lead form that says success but sends nothing, and a site that redirects in a loop all need different checks. They also carry different business risk.",
+  "sectionHeadings": [
+    "Protect the current state first",
+    "Separate public risk from annoyance",
+    "Use the symptom to pick the first tool",
+    "Check the change timeline",
+    "Fix one layer and verify the user path",
+    "What to send when you want help"
+  ]
+}

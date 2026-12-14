@@ -4,6 +4,7 @@
   import Breadcrumbs from "$lib/components/Breadcrumbs.svelte";
   import SectionHeading from "$lib/components/SectionHeading.svelte";
   import CardGrid from "$lib/components/CardGrid.svelte";
+  import SymptomCards from "$lib/components/SymptomCards.svelte";
   import TabbedServiceFeature from "$lib/components/TabbedServiceFeature.svelte";
   import CtaBand from "$lib/components/CtaBand.svelte";
   import RelatedProjectHelp from "$lib/components/RelatedProjectHelp.svelte";
@@ -12,7 +13,6 @@
   import ProofPanel from "$lib/components/ProofPanel.svelte";
   import ServiceTroubleshootingGuide from "$lib/components/ServiceTroubleshootingGuide.svelte";
   import ProductionServiceContent from "$lib/components/ProductionServiceContent.svelte";
-  import ServiceQuoteCard from "$lib/components/ServiceQuoteCard.svelte";
   import { serviceUrl, skillUrl } from "$lib/data/content.js";
   import { serviceHeroImage } from "$lib/data/hero-images.js";
   import { proofForService } from "$lib/data/proof.js";
@@ -31,6 +31,7 @@
 
   let { data } = $props();
   const service = $derived(data.service);
+  const focusedSupport = $derived(["website-fixes", "wordpress-support", "technical-seo-implementation", "landing-pages", "analytics-tracking", "site-speed-performance", "ecommerce-support", "shopify-liquid-support", "woocommerce-support", "security-hosting-reliability", "ongoing-webmaster-support", "react-static-sites", "automation-internal-tools", "ai-built-website-cleanup", "wordpress-help", "wordpress-website-support", "wordpress-maintenance", "woocommerce-checkout-error-fix", "fix-wordpress-issue", "fix-broken-wordpress-site", "wordpress-white-screen-of-death-fix", "elementor-layout-broken", "wordpress-plugin-conflict-help", "wordpress-developer-for-small-tasks", "hourly-wordpress-developer", "seo-audit-implementation", "technical-seo-developer", "schema-implementation-service", "ga4-gtm-setup-help", "web-services-automation", "conversion-tracking-troubleshooting", "agency-overflow-developer", "white-label-wordpress-support", "website-maintenance-for-agencies", "website-support-for-agencies"].includes(service.slug));
   const conversion = $derived(serviceConversionFor(service));
   const aiCheckerInfographics = {
     "Pages, navigation, and responsive behavior": {
@@ -88,7 +89,7 @@
     .map((section, originalIndex) => ({ section, originalIndex }))
     .filter(({ section }) => !isRelatedServiceSection(section))
     .filter(({ section }) => !(
-      service.keywordCluster &&
+      service.keywordCluster && !service.showTaskSections &&
       (/problems this page targets/i.test(section.h2 || "") ||
         / tasks$/i.test(section.h2 || "") ||
         /^how to hand off /i.test(section.h2 || ""))
@@ -98,12 +99,12 @@
     {
       label: "AI development hub",
       title: aiDevelopmentHub.eyebrow,
-      copy: "Compare the human review, launch QA, release oversight, and guardrail paths for AI-assisted website work.",
+      copy: "Compare vibe code review, hands-on cleanup, launch QA, release review, and code quality checks for AI-assisted website work.",
       href: aiDevelopmentUrl(),
-      linkLabel: "Explore AI Development Oversight"
+      linkLabel: "Explore AI Code Review & Cleanup"
     },
     ...aiDevelopmentPages.map((item) => ({
-      label: "AI development path",
+      label: "AI code help",
       title: item.eyebrow,
       copy: item.summary,
       href: aiDevelopmentUrl(item.slug),
@@ -151,7 +152,7 @@
     "shopify-plus-liquid": "inspect Liquid templates, product data, storefront scripts, app output, and ecommerce events.",
     "programmatic-seo": "review templates, source data, metadata, internal links, and crawl paths before expanding page volume."
   };
-  const serviceInvestigationParagraphs = $derived(relatedSkills[0] ? [[
+  const serviceInvestigationParagraphs = $derived(service.slug === "woocommerce-checkout-error-fix" ? [["I ", {text:"trace the cart and checkout requests",href:"/skills/production-debugging/",title:"View production debugging for checkout requests"}, ", relevant WordPress errors, gateway responses, and resulting order state. Analytics checks come after the purchase path is understood and only where included in scope."]] : relatedSkills[0] ? [[
     "I use ",
     {
       text: relatedSkills[0].eyebrow,
@@ -397,6 +398,10 @@
     ...(serviceFocusParagraphs[service.slug] || serviceInvestigationParagraphs),
     ...serviceSupportingParagraphs
   ]);
+  const troubleshootingGuides = $derived([
+    ...(serviceFocusParagraphs[service.slug] || []), ...serviceSupportingParagraphs
+  ].flat().filter(part => part && typeof part === 'object' && part.href)
+    .filter((part, index, parts) => parts.findIndex(other => other.href === part.href) === index));
   const limitsHeading = $derived(service.limitsHeading || `What ${service.eyebrow} includes, and where the limits are`);
   const serviceHeadingOverrides = {
     "What can be implemented": "Technical SEO tasks that can be implemented",
@@ -440,6 +445,7 @@
     {#each service.uplift.scope.paragraphs as paragraph}<p>{paragraph}</p>{/each}
   {/snippet}
   <Hero
+    compact={focusedSupport || isS01RecoveryHero || ["agency-overflow", "wordpress-emergency-support", "api-integrations", "wordpress-troubleshooting"].includes(service.slug)}
     eyebrow={isS01RecoveryHero ? "WordPress Form Fixes" : service.eyebrow}
     h1={service.h1}
     intro={isS01RecoveryHero
@@ -452,12 +458,13 @@
     note={isS01RecoveryHero
       ? "Free quote. Scope and cost agreed before paid work begins."
       : service.uplift?.heroNote || "Free quote. Scope and cost agreed before paid work begins."}
-    showCapabilityLinks={!service.uplift || isS01RecoveryHero}
+    showCapabilityLinks={!focusedSupport && !isS01RecoveryHero && !["agency-overflow", "wordpress-emergency-support"].includes(service.slug) && !service.uplift}
     panel={service.uplift && !isS01RecoveryHero ? upliftPanel : undefined}
     panelHeading={service.uplift?.scope.heading || conversion.statusAction}
     panelStatus={conversion.status}
     panelEyebrow={conversion.eyebrow}
     panelTitle={conversion.heading}
+    panelTitleSize={isS01RecoveryHero ? "clamp(1.25rem, 2vw, 1.75rem)" : undefined}
     panelCopy={conversion.copy}
     panelCta={conversion.label}
     panelTags={conversion.tags}
@@ -480,9 +487,9 @@
           <li>The lead arrives, but the redirect or conversion event is missing or duplicated.</li>
         </ul>
       </div>
-      <ServiceQuoteCard {conversion} sourceTitle={service.h1} />
+      <div>
+      <h3>When the issue goes beyond the form</h3>
       <InternalLinkCopy
-        className="internal-link-copy--wide"
         paragraphs={[
           [
             "If a submission reaches the form but loses fields on the way to another tool, use ",
@@ -500,10 +507,12 @@
           ]
         ]}
       />
+      </div>
     </section>
     <ServiceTroubleshootingGuide
       {service}
       showProcess={true}
+      showSymptoms={false}
       showDelivery={true}
       showProof={true}
       diagnosisEyebrow="WordPress Form Fixes in practice"
@@ -585,13 +594,18 @@
         </ul>
       {/if}
     </div>
-    <ServiceQuoteCard {conversion} sourceTitle={service.h1} />
-    <InternalLinkCopy paragraphs={allServiceInternalParagraphs} className="internal-link-copy--wide" />
+    {#if !focusedSupport}<InternalLinkCopy paragraphs={allServiceInternalParagraphs} className="internal-link-copy--wide" />{/if}
   </section>
 
-  <ProofPanel proof={serviceProof} />
+  {#if service.leadProof}
+    {#if !service.proofAfterTasks}<ProofPanel proof={service.leadProof} />{/if}
+  {:else if focusedSupport && !service.omitLeadProof}
+    <ServiceTroubleshootingGuide {service} showDiagnosis={false} showProcess={false} showDelivery={false} standaloneProof proofSlugsOverride={service.evidenceSlugs} />
+  {:else if !service.omitLeadProof}
+    <ProofPanel proof={serviceProof} />
+  {/if}
 
-  {#if ["ai-built-website-cleanup", "react-static-sites", "agency-overflow", "wordpress-support", "website-fixes", "automation-internal-tools"].includes(service.slug)}
+  {#if !focusedSupport && ["ai-built-website-cleanup", "react-static-sites", "automation-internal-tools"].includes(service.slug)}
     <section class="section review-gate-section section-effect section-effect--signals section-effect--low">
       <div class="review-gate-intro">
         <SectionHeading eyebrow="Working with AI-generated changes?" h2="Put a Review Gate Before Launch" body="Use a focused checkpoint to catch fragile generated code, missed launch details, and repeat failures before the next release." />
@@ -605,12 +619,12 @@
           <li>Test the critical launch paths</li>
           <li>Turn findings into a scoped fix list</li>
         </ul>
-        <a class="button button-primary" href="/ai-development-oversight/">Explore AI Development Oversight</a>
+        <a class="button button-primary" href="/ai-development-oversight/">Explore AI Code Review & Cleanup</a>
       </div>
     </section>
   {/if}
 
-  {#each primaryServiceSections as { section, originalIndex }}
+  {#each primaryServiceSections as { section, originalIndex }, visibleIndex}
     <section
       class={`${sectionEffect(originalIndex + 1, originalIndex % 2 === 1 ? "low" : "medium", originalIndex % 2 === 1 ? "soft-section" : "")} ${section.presentation ? `section-presentation section-presentation--${section.presentation}` : ""}`}
       id={service.slug === "ai-built-website-cleanup"
@@ -664,7 +678,11 @@
       <SectionHeading eyebrow={serviceSectionEyebrow(section)} h2={serviceSectionHeading(section)} />
       {#if service.slug === "ai-built-website-cleanup" && section.h2 === "What AI-built sites usually need cleaned up"}
         <TabbedServiceFeature items={aiCleanupTabs} sectionLabel={section.h2} />
+      {:else if section.symptoms}
+        {#if section.intro}<p class="wide-copy">{section.intro}</p>{/if}
+        <SymptomCards items={section.symptoms} />
       {:else if section.cards}
+        {#if section.intro}<p class="wide-copy">{section.intro}</p>{/if}
         <CardGrid
           items={section.cards}
           mediaByTitle={service.slug === "ai-built-website-cleanup" && section.h2 === "What an AI-built website checker should actually check" ? aiCheckerInfographics : {}}
@@ -678,11 +696,20 @@
             </ul>
           </div>
         </div>
+      {:else if section.paragraphs}
+        <InternalLinkCopy paragraphs={section.paragraphs} className="internal-link-copy--wide" />
       {:else}
         <p class="wide-copy">{section.body}</p>
       {/if}
+      {#if section.afterHeading}
+        <h3>{section.afterHeading}</h3>
+        <InternalLinkCopy paragraphs={section.afterParagraphs} className="internal-link-copy--wide" />
+      {/if}
       {/if}
     </section>
+    {#if service.leadProof && service.proofAfterTasks && visibleIndex === 0}
+      <ProofPanel proof={service.leadProof} />
+    {/if}
     {#if service.midPageCta && originalIndex === (service.midPageCta.afterSectionIndex ?? 1)}
       <CtaBand
         heading={service.midPageCta.heading}
@@ -695,12 +722,24 @@
     {/if}
   {/each}
 
+  {#if service.slug !== 'agency-overflow'}
   <ServiceTroubleshootingGuide
     {service}
+    proofSlugsOverride={service.evidenceSlugs || []}
+    showDiagnosis={!focusedSupport && !service.workflow && !["fix-broken-wordpress-site", "wordpress-plugin-conflict-help", "wordpress-emergency-support"].includes(service.slug)}
+    showDelivery={!service.deliveryInWorkflow}
+    showProof={!focusedSupport}
+    showSend={Boolean(service.guideDetail)}
+    deliveryCopy={service.workflow ? "You receive the agreed work, a record of the checks performed, review and completion notes, and any unresolved dependency or separately scoped follow-up." : undefined}
+    sendHeading={service.guideDetail?.heading}
+    sendCopy={service.guideDetail?.copy}
+    detailItems={service.guideDetail?.items || []}
     proofMatch={service.slug === "ai-built-website-cleanup" ? "exact" : "related"}
     proofId={service.slug === "ai-built-website-cleanup" ? "ai-fix-notes" : ""}
   />
+  {/if}
 
+  {#if !service.limitsInFaq}
   <section class="section no-overpromise section-effect section-effect--hex section-effect--low">
     <SectionHeading eyebrow={`${service.eyebrow} fit and limits`} h2={limitsHeading} />
     <div class="split-section tight">
@@ -714,16 +753,25 @@
       </ul>
     </div>
   </section>
+  {/if}
 
   <RelatedProjectHelp
     eyebrow={`${service.eyebrow} project paths`}
-    heading={service.slug === "ai-built-website-cleanup" ? "Continue Through the AI Development Cluster" : "Related help for this project"}
-    intro={service.slug === "ai-built-website-cleanup"
+    heading={service.slug === "ai-built-website-cleanup" ? "Choose the next step for your AI-built site" : "Related help for this project"}
+    intro={service.relatedIntro ?? (service.slug === "ai-built-website-cleanup"
       ? "Choose the AI-focused review, QA, oversight, or guardrail path that matches what the generated site needs next."
-      : `Compare the most relevant services, technical skills, and focused support paths when ${service.eyebrow.toLowerCase()} is only one part of the work.`}
+      : `Compare the most relevant services, technical skills, and focused support paths when ${service.eyebrow.toLowerCase()} is only one part of the work.`)}
     items={service.slug === "ai-built-website-cleanup" ? aiClusterProjectItems : relatedProjectItems}
     sectionId={service.slug === "ai-built-website-cleanup" ? "ai-cluster-paths" : undefined}
   />
+  {#if focusedSupport && troubleshootingGuides.length}
+    <section class="section service-reading-links">
+      <details>
+        <summary>{service.readingHeading || "Troubleshooting guides for related symptoms"}</summary>
+        <ul>{#each troubleshootingGuides as guide}<li><a href={guide.href} title={guide.title}>{guide.text}</a></li>{/each}</ul>
+      </details>
+    </section>
+  {/if}
   <CtaBand
     heading={conversion.heading}
     copy={conversion.copy}
@@ -732,7 +780,7 @@
     sectionId={service.slug === "ai-built-website-cleanup" ? "ai-cleanup-quote" : undefined}
   />
   <section class="section section-effect section-effect--traces section-effect--low">
-    <SectionHeading eyebrow="FAQ" h2={`${service.eyebrow} questions`} />
+    <SectionHeading eyebrow="FAQ" h2={service.faqHeading || `${service.eyebrow} questions`} />
     <FaqList items={serviceFaqs} />
   </section>
   {/if}

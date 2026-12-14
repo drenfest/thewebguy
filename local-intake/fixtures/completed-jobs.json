@@ -1,0 +1,7 @@
+[
+  {"id":"synthetic-wp-1","synthetic":true,"approvedForEstimation":true,"status":"completed","platform":"wordpress","task":"layout-repair","complexity":"single-issue","hours":1.5},
+  {"id":"synthetic-wp-2","synthetic":true,"approvedForEstimation":true,"status":"completed","platform":"wordpress","task":"layout-repair","complexity":"single-issue","hours":3},
+  {"id":"synthetic-shop-1","synthetic":true,"approvedForEstimation":true,"status":"completed","platform":"shopify","task":"checkout-diagnostic","complexity":"single-issue","hours":2},
+  {"id":"synthetic-speed-1","synthetic":true,"approvedForEstimation":true,"status":"completed","platform":"wordpress","task":"pagespeed","complexity":"single-issue","hours":4},
+  {"id":"synthetic-excluded","synthetic":true,"approvedForEstimation":false,"status":"completed","platform":"wordpress","task":"layout-repair","complexity":"single-issue","hours":100}
+]

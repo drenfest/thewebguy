@@ -1,3 +1,4 @@
+import { updates } from "./editorial-updates.js";
 export function siteForSaleUrl(slug) {
   return `/sites-for-sale/${slug}/`;
 }
@@ -22,6 +23,22 @@ const hammernestSearchSnapshot = {
 const hammernestImpressions = hammernestSearchSnapshot.impressions.toLocaleString("en-US");
 const hammernestCtr = `${(100 * hammernestSearchSnapshot.clicks / hammernestSearchSnapshot.impressions).toFixed(2)}%`;
 const hammernestAskingPrice = "Early acquisition from $4,800";
+
+// Search Console report read December 10, 2026. Impressions and CTR are
+// the rounded values displayed by the report, not inferred exact totals.
+const roofKingSearchSnapshot = {
+  property: "sc-domain:roofkingco.com",
+  searchType: "Web",
+  capturedDate: "2026-12-10",
+  capturedLabel: "December 10, 2026",
+  startDate: "2026-11-11",
+  endDate: "2026-12-08",
+  periodLabel: "November 11–December 8, 2026 · 28 days",
+  clicks: 98,
+  impressionsDisplay: "64.6K",
+  ctrDisplay: "0.2%",
+  averagePosition: 22.4
+};
 
 export const sitesForSale = [
   {
@@ -151,6 +168,104 @@ export const sitesForSale = [
     ]
   },
   {
+    slug: "roof-king",
+    name: "Roof King & Restoration",
+    shortName: "Roof King",
+    type: "Roofing and exterior-service website",
+    category: "Astro",
+    status: "Sold",
+    statusSlug: "sold",
+    isAvailable: false,
+    askingPrice: "$1,000",
+    metaTitle: "Roof King: Website Sold for $1,000 | The Web Guy",
+    metaDescription: "Roof King website sold for $1,000. Review the Astro build, live screenshots, public page inventory, and dated Lighthouse and Search Console metrics.",
+    liveUrl: "https://www.roofkingco.com/",
+    liveLabel: "Visit Live Site",
+    market: "Columbus and surrounding Ohio service markets",
+    availabilityNote: "Sold for $1,000. This is an archive example of a completed website sale and is no longer available for acquisition.",
+    cardSummary: "A sold Astro website for roofing and exterior services, with service and product pages, local landing pages, project photography, articles, and inspection-booking links.",
+    heroSummary: "Roof King & Restoration brings together a roofing and exterior-service website with a structured service and product catalog, Ohio location pages, project galleries, educational articles, and inspection-booking links. The site sold for $1,000 and remains here as an example of delivered work.",
+    screenshots: [
+      {
+        src: "/images/sites-for-sale/roof-king-homepage.webp",
+        alt: "Roof King & Restoration live homepage with roofing services, project photography and Ohio service areas",
+        label: "Live homepage captured December 10, 2026"
+      }
+    ],
+    badges: ["Sold for $1,000", "Astro + Svelte", "Service and product catalog", "Local SEO structure"],
+    quickStats: [
+      ["Public sitemap URLs", "511"],
+      ["Product-section URLs", "309"],
+      ["Blog-section URLs", "41"],
+      ["Project-section URLs", "16"],
+      ["Framework", "Astro + Svelte"],
+      ["Status", "Sold"]
+    ],
+    lighthouse: {
+      performance: 86,
+      accessibility: 97,
+      bestPractices: 100,
+      seo: 92,
+      source: "Live desktop homepage Lighthouse CLI run on www.roofkingco.com, December 10, 2026. A single lab snapshot, not a sitewide or mobile score."
+    },
+    searchConsole: {
+      label: "Search Console",
+      value: "64.6K impressions · 98 clicks",
+      detail: "Google web search for the roofkingco.com domain over the stated period. Impressions and CTR use the report's rounded display values. This is a current domain snapshot, not traffic or leads attributable solely to the new build or a measurement taken at the time of sale.",
+      snapshot: roofKingSearchSnapshot,
+      metrics: [
+        ["Search clicks", "98"],
+        ["Impressions · rounded", "64.6K"],
+        ["Click-through rate · rounded", "0.2%"],
+        ["Average position", "22.4"]
+      ]
+    },
+    traffic: {
+      label: "Traffic / leads",
+      value: "Search visibility recorded; leads not disclosed",
+      detail: "The Search Console panel records search activity. Verified website sessions, completed inspection bookings, lead totals and customer revenue are not included in this public snapshot."
+    },
+    lastOptimizationLabel: "Metrics captured",
+    lastOptimizationDate: "December 10, 2026",
+    proofBar: [
+      ["Sold for", "$1,000"],
+      ["Current state", "Sold"],
+      ["Public sitemap URLs", "511"],
+      ["Search clicks · 28 days", "98"],
+      ["Lighthouse · desktop", "86 / 97 / 100 / 92"],
+      ["Metrics captured", "December 10, 2026"]
+    ],
+    buyerHook: "The archive pairs the confirmed $1,000 sale price with current measurements from the public website and its domain search report. Dates and measurement scope are shown beside the metrics.",
+    sections: [
+      {
+        title: "What the website includes",
+        items: [
+          "An Astro website with Svelte components for interactive features.",
+          "Roofing, commercial roofing, storm damage, siding, gutters, windows, decks and insulation service content.",
+          "A browsable product catalog and local service-area pages for Ohio markets.",
+          "Project photography, educational articles, FAQs and inspection-booking links."
+        ]
+      },
+      {
+        title: "Measured page inventory",
+        items: [
+          "The public sitemap contained 511 URLs when captured on December 10, 2026.",
+          "That inventory included 309 product-section URLs, 41 blog-section URLs and 16 project-section URLs.",
+          "These are sitemap URL counts, including section hubs where present, rather than counts of unique products, articles or completed jobs.",
+          "The private reporting dashboard is outside the public sitemap inventory."
+        ]
+      },
+      {
+        title: "Sale and archive status",
+        items: [
+          "The website sold for $1,000 and is not available for acquisition.",
+          "The live screenshot and metrics were captured after the sale and may change as the owner continues to update the website.",
+          "A similar website would be a separately scoped project rather than a resale of this asset."
+        ]
+      }
+    ]
+  },
+  {
     slug: "modemind",
     name: "ModeMind",
     shortName: "ModeMind",
@@ -244,4 +359,16 @@ export const sitesForSale = [
   }
 ];
 
+for (const asset of sitesForSale) {
+  const patch = updates.static[`/sites-for-sale/${asset.slug}/`];
+  if (patch?.title) asset.metaTitle = patch.title;
+  if (patch?.meta) asset.metaDescription = patch.meta;
+  if (asset.slug === "hammernest-handyman") {
+    asset.cardSummary = updates.static["/sites-for-sale/"].copy["HammerNest inventory description"];
+    asset.heroSummary = patch.copy["Opening description"];
+    for (const section of asset.sections || []) {
+      if (section.items) section.items = section.items.map((item) => item.includes("starting to compound") ? patch.copy["After-acquisition statement"] : item);
+    }
+  }
+}
 export const siteForSaleMap = Object.fromEntries(sitesForSale.map((site) => [site.slug, site]));

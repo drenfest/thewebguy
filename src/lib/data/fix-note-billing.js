@@ -1,5 +1,7 @@
+import { recentFixNoteBilling } from "./recent-fix-notes.js";
 // Public, anonymized billed amounts only. Private invoice provenance stays outside site data.
 export const fixNoteBilling = {
+  ...recentFixNoteBilling,
   "added-location-specific-proof-content-service-pages": {
     "amountCents": 2500,
     "currency": "USD",
@@ -787,7 +789,7 @@ export const fixNoteBilling = {
     "scope": "Preserved the original configuration; Resolved ambiguous mappings; Imported the agreed permanent redirects; Tested representative URL families and retained exports."
   },
   "published-sourced-article-with-inline-visual-support": {
-    "amountCents": 7000,
+    "amountCents": 14000,
     "currency": "USD",
     "basis": "bundle",
     "scope": "Published the article and metadata; Optimized photographs and created supporting visuals; Added accessible figure handling; Removed a reviewed chart before release."
@@ -811,31 +813,31 @@ export const fixNoteBilling = {
     "scope": "Resolved branch conflicts; Connected dependent content to shared data; Completed build, link, schema and responsive checks; Merged the reviewed requests and synchronized the checkout."
   },
   "built-queued-form-to-crm-plugin-awaiting-credentials": {
-    "amountCents": 19125,
+    "amountCents": 29750,
     "currency": "USD",
     "basis": "bundle",
-    "scope": "Built private credential and mapping controls; Added queued delivery, stable submission identifiers and retries; Completed the recorded syntax and automated checks; Left forwarding paused until credentials and connection checks were available."
+    "scope": "Built private credential and mapping controls; Added queued delivery, stable submission identifiers and retries; Completed the recorded syntax and automated checks; Entered credentials, verified the connection, enabled forwarding and confirmed live CRM lead creation."
   },
   "prepared-git-managed-article-with-publication-blocked": {
-    "amountCents": 7000,
+    "amountCents": 14000,
     "currency": "USD",
     "basis": "bundle",
     "scope": "Adapted content and image references; Added listing and sitemap entries; Completed the recorded build and local checks; Opened the publication pull request."
   },
   "published-pdf-article-through-secure-file-transfer": {
-    "amountCents": 7000,
+    "amountCents": 14000,
     "currency": "USD",
     "basis": "bundle",
     "scope": "Built the article and blog listing; Added optimized accessible visuals and metadata; Backed up affected production files; Recovered from a transfer interruption and verified deployed output."
   },
   "published-image-rich-article-with-keyboard-accessible-faq": {
-    "amountCents": 7000,
+    "amountCents": 14000,
     "currency": "USD",
     "basis": "bundle",
     "scope": "Added optimized accessible images; Built the keyboard-operable FAQ; Connected the article to listings and sitemap; Completed build and responsive checks."
   },
   "rebuilt-service-plan-comparison-with-readable-mobile-table": {
-    "amountCents": 14000,
+    "amountCents": 21000,
     "currency": "USD",
     "basis": "bundle",
     "scope": "Built the approved comparison and supporting sections; Clarified pricing and contract copy; Refined the unified mobile table; Published on the existing URL after backup."
@@ -865,7 +867,7 @@ export const fixNoteBilling = {
     "scope": "Applied the approved offering restriction; Removed incompatible service links; Added a clear notice near the quote form; Verified the logged-out page after cache clearing."
   },
   "replaced-sitewide-forms-and-corrected-https-references": {
-    "amountCents": 10500,
+    "amountCents": 21000,
     "currency": "USD",
     "basis": "bundle",
     "scope": "Created and styled a shared form; Replaced the existing page forms; Configured authenticated mail delivery; Submitted a labeled test; Corrected stored URL references and refreshed generated assets."
@@ -877,7 +879,7 @@ export const fixNoteBilling = {
     "scope": "Located the unapproved references; Removed the specified addresses."
   },
   "built-sticky-inquiry-form-with-private-mail-handler": {
-    "amountCents": 17000,
+    "amountCents": 25500,
     "currency": "USD",
     "basis": "bundle",
     "scope": "Built the collapsible form; Deployed a separate authenticated mail handler; Kept the API key server-side; Added successful-submission measurement; Completed the recorded delivery tests and deployment."

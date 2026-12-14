@@ -1,0 +1,309 @@
+{
+  "source": "D:/Users/drenf/Downloads/TheWebGuy_Recovery_Review_Plan.pdf",
+  "sourceSha256": "0e3b1cb2a67fefd7d062c4309c0ad1c25806b5873871802f5a1b2ea495a84427",
+  "registrySource": "D:/Users/drenf/Downloads/TheWebGuy_Codex_Production_Uplift.md",
+  "registrySha256": "3971f890268408aba4949216d7323b19e553f44975a014c6eff2d2a4f58bd039",
+  "queue": [
+    "S01",
+    "S02",
+    "S03",
+    "S04",
+    "S05",
+    "S06",
+    "S08",
+    "S09",
+    "S10",
+    "S11",
+    "S12",
+    "S14",
+    "S15",
+    "S16",
+    "S17",
+    "S18",
+    "S19",
+    "S20",
+    "S21",
+    "S22",
+    "S23",
+    "S24",
+    "S25",
+    "S26",
+    "S27",
+    "S28",
+    "S29",
+    "S30",
+    "S31",
+    "S32",
+    "S33",
+    "S34",
+    "S35",
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N06",
+    "N07",
+    "N08",
+    "N09",
+    "N10",
+    "N11",
+    "N12",
+    "S37"
+  ],
+  "regressionOnly": [
+    "S07",
+    "S13",
+    "S36"
+  ],
+  "routes": [
+    {
+      "id": "S01",
+      "page": "/services/contact-form-not-working-wordpress/",
+      "state": "NOT EVALUATED BY NEW FRAMEWORK"
+    },
+    {
+      "id": "S02",
+      "page": "/services/website-integration-help/",
+      "state": "NOT EVALUATED BY NEW FRAMEWORK"
+    },
+    {
+      "id": "S03",
+      "page": "/services/api-integrations/",
+      "state": "NOT EVALUATED BY NEW FRAMEWORK"
+    },
+    {
+      "id": "S04",
+      "page": "/services/wordpress-troubleshooting/",
+      "state": "NOT EVALUATED BY NEW FRAMEWORK"
+    },
+    {
+      "id": "S05",
+      "page": "/services/",
+      "state": "NOT EVALUATED BY NEW FRAMEWORK"
+    },
+    {
+      "id": "S06",
+      "page": "/contact/",
+      "state": "NOT EVALUATED BY NEW FRAMEWORK"
+    },
+    {
+      "id": "S07",
+      "page": "/rate/",
+      "state": "NOT EVALUATED BY NEW FRAMEWORK"
+    },
+    {
+      "id": "S08",
+      "page": "/services/wordpress-support/",
+      "state": "NOT EVALUATED BY NEW FRAMEWORK"
+    },
+    {
+      "id": "S09",
+      "page": "/services/website-fixes/",
+      "state": "NOT EVALUATED BY NEW FRAMEWORK"
+    },
+    {
+      "id": "S10",
+      "page": "/services/schema-implementation-service/",
+      "state": "NOT EVALUATED BY NEW FRAMEWORK"
+    },
+    {
+      "id": "S11",
+      "page": "/services/conversion-tracking-troubleshooting/",
+      "state": "NOT EVALUATED BY NEW FRAMEWORK"
+    },
+    {
+      "id": "S12",
+      "page": "/services/security-hosting-reliability/",
+      "state": "NOT EVALUATED BY NEW FRAMEWORK"
+    },
+    {
+      "id": "S13",
+      "page": "/services/technical-seo-implementation/",
+      "state": "NOT EVALUATED BY NEW FRAMEWORK"
+    },
+    {
+      "id": "S14",
+      "page": "/services/react-static-sites/",
+      "state": "NOT EVALUATED BY NEW FRAMEWORK"
+    },
+    {
+      "id": "S15",
+      "page": "/services/wordpress-help/",
+      "state": "NOT EVALUATED BY NEW FRAMEWORK"
+    },
+    {
+      "id": "S16",
+      "page": "/services/wordpress-website-support/",
+      "state": "NOT EVALUATED BY NEW FRAMEWORK"
+    },
+    {
+      "id": "S17",
+      "page": "/services/wordpress-maintenance/",
+      "state": "NOT EVALUATED BY NEW FRAMEWORK"
+    },
+    {
+      "id": "S18",
+      "page": "/services/fix-wordpress-issue/",
+      "state": "NOT EVALUATED BY NEW FRAMEWORK"
+    },
+    {
+      "id": "S19",
+      "page": "/services/fix-broken-wordpress-site/",
+      "state": "NOT EVALUATED BY NEW FRAMEWORK"
+    },
+    {
+      "id": "S20",
+      "page": "/services/wordpress-emergency-support/",
+      "state": "NOT EVALUATED BY NEW FRAMEWORK"
+    },
+    {
+      "id": "S21",
+      "page": "/services/wordpress-white-screen-of-death-fix/",
+      "state": "NOT EVALUATED BY NEW FRAMEWORK"
+    },
+    {
+      "id": "S22",
+      "page": "/services/elementor-layout-broken/",
+      "state": "NOT EVALUATED BY NEW FRAMEWORK"
+    },
+    {
+      "id": "S23",
+      "page": "/services/wordpress-plugin-conflict-help/",
+      "state": "NOT EVALUATED BY NEW FRAMEWORK"
+    },
+    {
+      "id": "S24",
+      "page": "/services/wordpress-developer-for-small-tasks/",
+      "state": "NOT EVALUATED BY NEW FRAMEWORK"
+    },
+    {
+      "id": "S25",
+      "page": "/services/hourly-wordpress-developer/",
+      "state": "NOT EVALUATED BY NEW FRAMEWORK"
+    },
+    {
+      "id": "S26",
+      "page": "/services/agency-overflow-developer/",
+      "state": "NOT EVALUATED BY NEW FRAMEWORK"
+    },
+    {
+      "id": "S27",
+      "page": "/services/white-label-wordpress-support/",
+      "state": "NOT EVALUATED BY NEW FRAMEWORK"
+    },
+    {
+      "id": "S28",
+      "page": "/services/website-maintenance-for-agencies/",
+      "state": "NOT EVALUATED BY NEW FRAMEWORK"
+    },
+    {
+      "id": "S29",
+      "page": "/services/website-support-for-agencies/",
+      "state": "NOT EVALUATED BY NEW FRAMEWORK"
+    },
+    {
+      "id": "S30",
+      "page": "/services/shopify-liquid-support/",
+      "state": "NOT EVALUATED BY NEW FRAMEWORK"
+    },
+    {
+      "id": "S31",
+      "page": "/services/woocommerce-support/",
+      "state": "NOT EVALUATED BY NEW FRAMEWORK"
+    },
+    {
+      "id": "S32",
+      "page": "/services/woocommerce-checkout-error-fix/",
+      "state": "NOT EVALUATED BY NEW FRAMEWORK"
+    },
+    {
+      "id": "S33",
+      "page": "/services/seo-audit-implementation/",
+      "state": "NOT EVALUATED BY NEW FRAMEWORK"
+    },
+    {
+      "id": "S34",
+      "page": "/services/technical-seo-developer/",
+      "state": "NOT EVALUATED BY NEW FRAMEWORK"
+    },
+    {
+      "id": "S35",
+      "page": "/services/ga4-gtm-setup-help/",
+      "state": "NOT EVALUATED BY NEW FRAMEWORK"
+    },
+    {
+      "id": "S36",
+      "page": "/services/analytics-tracking/",
+      "state": "NOT EVALUATED BY NEW FRAMEWORK"
+    },
+    {
+      "id": "S37",
+      "page": "/fix-notes/",
+      "state": "NOT EVALUATED BY NEW FRAMEWORK"
+    },
+    {
+      "id": "N01",
+      "page": "/fix-notes/fixed-contact-form-email-delivery-authenticated-sending/",
+      "state": "NOT EVALUATED BY NEW FRAMEWORK"
+    },
+    {
+      "id": "N02",
+      "page": "/fix-notes/repaired-recaptcha-loading-without-disabling-page-optimization/",
+      "state": "NOT EVALUATED BY NEW FRAMEWORK"
+    },
+    {
+      "id": "N03",
+      "page": "/fix-notes/verified-form-to-crm-api-handoff-dropping-fields/",
+      "state": "NOT EVALUATED BY NEW FRAMEWORK"
+    },
+    {
+      "id": "N04",
+      "page": "/fix-notes/replaced-oversized-booking-embed-validated-lead-form/",
+      "state": "NOT EVALUATED BY NEW FRAMEWORK"
+    },
+    {
+      "id": "N05",
+      "page": "/fix-notes/built-admin-only-wordpress-crm-estimate-intake/",
+      "state": "NOT EVALUATED BY NEW FRAMEWORK"
+    },
+    {
+      "id": "N06",
+      "page": "/fix-notes/allowed-form-embed-wordpress-security-without-broad-bypass/",
+      "state": "NOT EVALUATED BY NEW FRAMEWORK"
+    },
+    {
+      "id": "N07",
+      "page": "/fix-notes/centralized-business-data-faq-schema-pull-request-review/",
+      "state": "NOT EVALUATED BY NEW FRAMEWORK"
+    },
+    {
+      "id": "N08",
+      "page": "/fix-notes/prepared-domain-migration-without-dropping-existing-hostname/",
+      "state": "NOT EVALUATED BY NEW FRAMEWORK"
+    },
+    {
+      "id": "N09",
+      "page": "/fix-notes/refactored-nextjs-site-static-hosting/",
+      "state": "NOT EVALUATED BY NEW FRAMEWORK"
+    },
+    {
+      "id": "N10",
+      "page": "/fix-notes/rebuilt-large-service-site-image-system-mega-menu/",
+      "state": "NOT EVALUATED BY NEW FRAMEWORK"
+    },
+    {
+      "id": "N11",
+      "page": "/fix-notes/repaired-full-screen-section-scrolling-theme-overflow/",
+      "state": "NOT EVALUATED BY NEW FRAMEWORK"
+    },
+    {
+      "id": "N12",
+      "page": "/fix-notes/added-call-tracking-tag-management-site-verification-static-site/",
+      "state": "NOT EVALUATED BY NEW FRAMEWORK"
+    }
+  ],
+  "requestedPages": 58,
+  "knownRoutes": 49,
+  "state": "KNOWN QUEUE RECOVERED; EXPANDED 58-PAGE SCOPE UNRESOLVED"
+}

@@ -9,7 +9,7 @@
   let { data } = $props();
   const service = $derived(data.service);
   const path = $derived(aiDevelopmentUrl(service.slug));
-  const breadcrumbs = $derived([{ label: "Home", href: "/" }, { label: "AI Development", href: aiDevelopmentUrl() }, { label: service.eyebrow }]);
+  const breadcrumbs = $derived([{ label: "Home", href: "/" }, { label: "AI Code Review & Cleanup", href: aiDevelopmentUrl() }, { label: service.eyebrow }]);
   const coverage = [
     ["Visitor journeys", "Find a service, follow its links, complete the intended task, and recover from errors. We agree which journeys matter most."],
     ["Forms & delivery", "Check validation, success and failure states, and delivery to the intended destination where access permits. Test messages are arranged before sending."],
@@ -341,7 +341,7 @@
     <div class="ai-section-intro">
     <p class="eyebrow">Turn a finding into a check</p>
     <h2>Catch something specific. Know who responds.</h2>
-    <p>A useful guardrail connects a recurring failure to a cause, a check, and an owner.</p>
+    <p>A useful quality check connects a recurring failure to a cause, a test, and an owner.</p>
     </div>
     <div class="ai-failure-map">{#each guardrails as [failure, cause, check, owner], i}<details open={i === 0}>
     <summary>
@@ -366,7 +366,7 @@
     </section>
     <section class="section ai-contained ai-scope-split" id="deliverables">
     <div class="ai-section-intro">
-    <p class="eyebrow">Your guardrail handoff</p>
+    <p class="eyebrow">Your code quality handoff</p>
     <h2>{service.outcome}</h2>
     <p>{service.sections[2].body}</p>
     </div>
@@ -383,7 +383,7 @@
     </section>
   {/if}
   <div id="get-quote">
-    <CtaBand heading="Start with your project and a question." copy="Tell me what exists, what you need checked, and your next deadline. I will confirm fit, scope, and cost. No repository URL required." label={service.cta} sourceTitle={service.eyebrow} />
+    <CtaBand heading={service.slug === "ai-code-review" ? "Send the change you want reviewed." : service.slug === "ai-production-oversight" ? "Plan the next release review." : service.slug === "ai-website-qa" ? "Choose the journey to test first." : "Start with the mistake that keeps returning."} copy={service.slug === "ai-code-review" ? "Describe the change, what it should do, and your merge or launch deadline. Private code access can be arranged after scope and cost are agreed." : service.slug === "ai-production-oversight" ? "Share your release cadence, the next change, and who owns approval and deployment. We can start with one review before agreeing recurring support." : service.slug === "ai-website-qa" ? "Send the public or staging URL, the visitor action that matters most, and your launch date. We will agree the devices, browsers, delivery checks, and retesting in scope." : "Describe a recent failure, how your team caught it, and the checks you already run. I will scope a targeted check and document who responds when it fails."} label={service.cta} sourceTitle={service.eyebrow} />
     </div>
   <section class="section ai-contained ai-faq-layout" id="questions">
     <div class="ai-section-intro">

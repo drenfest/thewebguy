@@ -39,3 +39,20 @@ Executed checks include the focused billing/data tests, Svelte diagnostics, a cr
 The first private-provenance regex incorrectly matched the `s:/` portion of `https://` on every page. Inspection confirmed the false positive. The corrected matcher requires the private drive/project path; no application change was needed to resolve that check.
 
 This is local implementation and automated/self-reviewed evidence. The separate independent review workflow has not been recorded as approved, and no deployment is claimed.
+
+## December 10, 2026 refresh
+
+Compared the current eleven invoice files with the preserved reconciliation from the first pass. This found 60 added lines and eight revised earlier lines, including revised charges and confirmation that a previously paused CRM integration had been enabled and tested successfully.
+
+- Added 58 anonymized notes. Two related pairs of invoice lines are represented as explicitly scoped bundles: article preparation plus later publication/content previews, and malware investigation plus later recurrence containment.
+- Updated eight existing notes for the revised amounts and CRM status. Updated two further draft-theme notes to acknowledge the later, separately billed theme launch, while retaining their original URLs and keeping the earlier construction charge separate.
+- The library now contains 221 notes, with 205 verified historical amounts and 16 unmatched notes still unpriced.
+- Reconciled all 227 invoice lines: 226 labor lines assigned once each and one hosting reimbursement excluded. Every public charge matches the sum of its assigned source lines to the cent. Source invoices remain unchanged.
+- Preserved client anonymity, pending-work boundaries, provisional time, unbilled work, and the distinction between browser event dispatch, provider logs, inbox receipt and account-side attribution.
+- Added `src/lib/data/recent-fix-notes.js`, connected it to the existing note and billing exports, and updated archive, affected category and note dates. Unrelated existing notes and dates were compared with the pre-edit snapshot and preserved.
+
+Private source hashes, line assignments, baseline source copies, before/after screenshots and verification scripts are in the ignored `.tmp/fix-note-refresh-2026-12-10/` directory. None of the source invoice records or reconciliation identifiers are imported by the application.
+
+Validation completed: billing/data and search tests (six passed), Svelte diagnostics (zero errors and warnings), a credential-free production build, all 221 rendered note routes, category responses, canonical links, historical prices, sitemap and full-discovery inclusion, archive search and quote navigation. Representative archive and detail pages were captured at 390 and 1440 pixels with no horizontal overflow or browser script errors. Scoped axe checks of four article bodies reported no violations; incomplete findings remain in the raw evidence for human assessment. Svelte's loader also printed an existing configuration message for a nested local report project; the site diagnostic summary was clean.
+
+At completion of the December 10 local preparation, independent acceptance, commits and production publication had not been performed. Subsequent repository integration and publication are tracked separately from this preparation record.

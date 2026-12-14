@@ -102,7 +102,7 @@ export const headerCta = {
 
 export const mainNavItems = [
   { label: "Services", href: "/services/", menuKey: "services" },
-  { label: "AI Development", href: "/ai-development-oversight/", menuKey: "aiDevelopment", overviewLabel: "AI Development Overview" },
+  { label: "AI Code Review", href: "/ai-development-oversight/", menuKey: "aiDevelopment", overviewLabel: "AI Code Review & Cleanup" },
   { label: "Blog", href: "/blog/", menuKey: "blog" },
   { label: "About", href: "/about/", menuKey: "about", overviewLabel: "About The Web Guy" },
   { label: "For Sale", href: "/sites-for-sale/", menuKey: "sitesForSale", overviewLabel: "Sites For Sale Inventory" },
@@ -113,12 +113,12 @@ export const utilityNavItems = mainNavItems.filter((item) => !item.menuKey);
 
 export const megaMenus = {
   aiDevelopment: menu([
-    group("AI Development Oversight", [
+    group("AI Code Review & Cleanup", [
       pageLink("Overview", "/ai-development-oversight/"),
-      serviceLink("AI-Built Website Cleanup", "ai-built-website-cleanup"),
+      serviceLink("AI Code Cleanup & Website Fixes", "ai-built-website-cleanup"),
       ...aiDevelopmentPages.map(item => pageLink(item.eyebrow, aiDevelopmentUrl(item.slug)))
     ])
-  ], { heading: "Build with AI. Ship with an engineer.", text: "Human review for your AI-built website, pull request, or next release. Start with a free quote for the work in scope.", label: "Get a Free Quote", href: "/contact/?source_path=%2Fai-development-oversight%2F#request-form" }),
+  ], { heading: "Human review for AI-built websites.", text: "Get a vibe code review, hands-on cleanup, launch QA, or release checks for AI-generated work. Start with a free quote for the work in scope.", label: "Get a Free Quote", href: "/contact/?source_path=%2Fai-development-oversight%2F#request-form" }),
   services: menu(
     [
       group("Fix & Stabilize", [
@@ -316,7 +316,7 @@ function mobileSectionFromMenu(key, label, overviewLabel, overviewHref) {
 
 export const mobileNavSections = [
   mobileSectionFromMenu("services", "Services", "View All Services", "/services/"),
-  mobileSectionFromMenu("aiDevelopment", "AI Development", "AI Development Overview", "/ai-development-oversight/"),
+  mobileSectionFromMenu("aiDevelopment", "AI Code Review", "AI Code Review & Cleanup", "/ai-development-oversight/"),
   mobileSectionFromMenu("blog", "Blog", "View Blog", "/blog/"),
   mobileSectionFromMenu("about", "About", "About The Web Guy", "/about/"),
   mobileSectionFromMenu("sitesForSale", "For Sale", "View Sites For Sale", "/sites-for-sale/")

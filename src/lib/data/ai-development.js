@@ -1,10 +1,10 @@
 export const aiDevelopmentHub = {
   slug: "",
-  eyebrow: "AI Development Oversight",
-  title: "AI Development Oversight & Human Code Review | The Web Guy",
-  h1: "Build With AI. Ship With an Engineer.",
-  meta: "Human engineering review for AI-built websites, code changes, and pull requests. Get a free quote for code review, launch QA, or ongoing AI development oversight.",
-  intro: "You have an AI-built website, a new feature, or a pull request ready to go. I review the agreed scope, how those changes fit your system, and what deserves attention before you ship. Keep the speed. Add experienced engineering judgment."
+  eyebrow: "AI Code Review & Cleanup",
+  title: "AI Code Review & Cleanup for Vibe-Coded Websites | The Web Guy",
+  h1: "Human Review and Cleanup for AI-Built Websites.",
+  meta: "Human code review and cleanup for AI-built and vibe-coded websites, generated features, and pull requests. Get a free quote for review, fixes, or launch QA.",
+  intro: "AI helped build your website, feature, or pull request. I review what it produced, explain the risks in plain language, and can fix the agreed problems before you merge, launch, or keep building."
 };
 
 export function aiDevelopmentUrl(slug = "") {
@@ -18,11 +18,11 @@ export const aiDevelopmentPages = [
     media: "code-review.svg",
     mediaAlt: "Illustrative route diff connected to redirects, navigation, and sitemap checks.",
     contents: [["example", "Example review"], ["scope", "Review coverage"], ["deliverables", "Your handoff"], ["questions", "Questions"]],
-    eyebrow: "AI Code Review",
-    title: "AI Code Review for Websites & Pull Requests | The Web Guy",
-    h1: "AI Wrote the Code. I'll Review What It Changed.",
-    meta: "Have an experienced developer review AI-generated code, a GitHub pull request, or an AI-built website. Clear findings, priorities, and next steps. Request a free quote.",
-    intro: "Have a branch, pull request, generated feature, or AI-built site ready for another set of eyes? I review the change in context and explain what should be fixed, tested, or clarified before you merge or launch.",
+    eyebrow: "Vibe Code Review",
+    title: "Vibe Code Review & Human AI Code Review | The Web Guy",
+    h1: "Get a Human Review of Your Vibe-Coded Website.",
+    meta: "Get a human AI code review for a vibe-coded website, generated feature, or GitHub pull request. Clear findings, priorities, fixes, and next steps.",
+    intro: "Have a vibe-coded website, branch, pull request, or AI-generated feature ready for another set of eyes? I review the code in context and explain what should be fixed, tested, or clarified before you merge or launch.",
     summary: "A focused review of an existing build or change, with prioritized findings and a practical next step.",
     cta: "Get an AI Code Review Quote",
     purpose: "Review a specific change before merge or launch.",
@@ -75,13 +75,13 @@ export const aiDevelopmentPages = [
     media: "production-oversight.svg",
     mediaAlt: "Illustrative release decision: a ready change passes through engineering review, then the release owner chooses to ship or hold.",
     contents: [["release-cycle", "Release cycle"], ["ownership", "Who does what"], ["deliverables", "Your release record"], ["questions", "Questions"]],
-    eyebrow: "Production Oversight",
-    title: "AI Development Production Oversight | The Web Guy",
+    eyebrow: "AI Release Review",
+    title: "AI Release Review & Production Oversight | The Web Guy",
     h1: "Keep Building. Give Each Release a Review Point.",
     meta: "Ongoing engineering oversight for teams using AI to change production websites. Review gates, deployment planning, and verification. Request a free quote.",
     intro: "When AI-assisted changes become part of your regular workflow, a one-time review is only the beginning. I help your team define what needs review, what must pass, and who approves the next release.",
-    summary: "Recurring engineering review around your team's AI-generated changes and release process.",
-    cta: "Talk About Ongoing Oversight",
+    summary: "Recurring engineering review for AI-generated changes before and after release.",
+    cta: "Talk About Release Review",
     purpose: "Add repeatable review points to ongoing releases.",
     outcome: "Clear review and release responsibilities",
     deliverables: ["An agreed review cadence and scope", "Review requirements for sensitive changes", "Release and rollback checklists for the work in scope", "Post-release verification notes and follow-up priorities"],
@@ -119,24 +119,24 @@ export const aiDevelopmentPages = [
     slug: "ai-development-guardrails",
     legacySlug: "guardrails",
     media: "development-guardrails.svg",
-    mediaAlt: "Illustrative guardrail: trace a duplicate record to multiple data sources, validate uniqueness, and flag the change for its owner.",
-    contents: [["before-after", "Before and after"], ["failure-map", "Failure to check"], ["deliverables", "Your guardrails"], ["questions", "Questions"]],
-    eyebrow: "AI Development Guardrails",
-    title: "AI Development Guardrails & Review Workflows | The Web Guy",
+    mediaAlt: "Illustrative code quality workflow: trace a duplicate record to multiple data sources, validate uniqueness, and flag the change for its owner.",
+    contents: [["before-after", "Before and after"], ["failure-map", "Failure to check"], ["deliverables", "Your quality checks"], ["questions", "Questions"]],
+    eyebrow: "AI Code Quality Checks",
+    title: "AI Code Quality Checks, Tests & Review Workflows | The Web Guy",
     h1: "Catch the Same Mistake Before It Ships Again.",
-    meta: "Practical guardrails for AI-assisted web development: validation, automated tests, CI checks, and human review gates. Request a free setup quote.",
+    meta: "Add practical quality controls to AI-assisted development with validation, automated tests, CI checks, and human review workflows. Request a free setup quote.",
     intro: "If you keep catching duplicate records, broken routes, or changes in the wrong place, another reminder is not enough. I help turn recurring problems into checks your team can run with every change.",
     summary: "Validation, tests, and review rules based on the mistakes your project actually needs to catch.",
-    cta: "Discuss Development Guardrails",
+    cta: "Discuss Code Quality Checks",
     purpose: "Turn recurring mistakes into checks and rules.",
     outcome: "Checks your team can keep using",
     deliverables: ["A review of recurring failure patterns", "Targeted validation and tests for agreed risks", "CI and review workflow changes where appropriate", "Instructions for running, maintaining, and responding to checks"],
     sections: [
       { h2: "Start with an actual failure pattern", body: "For duplicate data, identify the canonical source, consolidate references, and validate unique records or slugs. For route changes, check links, redirects, and required metadata. Choose checks that can explain a failure clearly." },
       { h2: "Automate checks. Keep judgment at the review point.", body: "Build, lint, types, tests, required-field validation, link checks, and accessibility checks can provide useful signals. Sensitive files can have CODEOWNERS and required reviewers where the repository supports them. Branch rules and CI requirements need to be configured and verified together." },
-      { h2: "Keep the workflow practical", body: "A check should catch a meaningful problem without burying the team in noise. I work within your repository conventions and document which failures block release, who responds, and when a human decision is still needed. Production access remains limited to the people and systems that need it." }
+      { h2: "Keep the workflow practical", body: "A check should catch a meaningful problem without burying the team in noise. These project-specific guardrails can include tests, validation, CI requirements, and human review points. I work within your repository conventions and document which failures block release, who responds, and when a human decision is still needed." }
     ],
-    faqs: [["Can you add tests to an existing project?", "Yes. The starting point is the project's existing tools and highest-impact failure patterns. New tooling is considered only when it solves a clear need."], ["Do guardrails guarantee that every bug is caught?", "No. Checks cover specific conditions, and human review still matters. The goal is to make recurring mistakes easier to detect and harder to repeat."]]
+    faqs: [["Can you add tests to an existing project?", "Yes. The starting point is the project's existing tools and highest-impact failure patterns. New tooling is considered only when it solves a clear need."], ["Do AI code quality checks catch every bug?", "No. Checks cover specific conditions, and human review still matters. The goal is to make recurring mistakes easier to detect and harder to repeat."]]
   }
 ];
 
@@ -158,9 +158,9 @@ export const aiHubFaqs = [
   ["Can you review work from Codex, Claude Code, Cursor, or Copilot?", "Yes. The review focuses on the code and resulting behavior, regardless of which tool produced it. The project, change, and scope matter more than the model."],
   ["Do you need production access?", "Not usually to begin. A description, staging site, diff, or repository access may be enough. Access is agreed for the scope and limited to what is needed. Do not send passwords, API keys, or other secrets through the quote form."],
   ["Is this only for people who are not developers?", "No. Developers and agencies use AI too. I can provide another set of eyes on implementation, architecture, pull requests, and production readiness while working with your existing team."],
-  ["Can you help prevent repeat mistakes?", "Yes. Where it makes sense, findings can become tests, validation rules, CI checks, and review requirements. Guardrail setup is scoped around your project and its actual failure patterns."],
+  ["Can you help prevent repeat mistakes?", "Yes. Where it makes sense, findings can become tests, validation rules, CI checks, and review requirements. Quality controls are scoped around your project and its actual failure patterns."],
   ["Is the initial review free?", "The quote is free. Engineering review, diagnostics, testing, fixes, and workflow setup are paid work. We agree the scope and cost before that work begins."],
-  ["Can this be an ongoing service?", "Yes. One-time review, recurring oversight, agency support, and guardrail setup can be scoped separately. Review frequency and responsibilities are agreed before work starts."]
+  ["Can this be an ongoing service?", "Yes. One-time review, recurring release review, agency support, and code quality workflow setup can be scoped separately. Review frequency and responsibilities are agreed before work starts."]
 ];
 
 // Published URLs remain valid while canonical pages use service-specific slugs.

@@ -1,4 +1,5 @@
 <script>
+  import { updates, linkedCopy } from "$lib/data/editorial-updates.js";
   import Seo from "$lib/components/Seo.svelte";
   import Hero from "$lib/components/Hero.svelte";
   import Breadcrumbs from "$lib/components/Breadcrumbs.svelte";
@@ -215,33 +216,29 @@
     ]),
     " so the technical fix is tied to what a visitor, marketer, or site owner actually sees."
   ]] : []);
-  const skillTaskParagraphs = $derived(skill.problems[0] && skill.tasks[0] ? [[
-    `When ${skill.problems[0].charAt(0).toLowerCase()}${skill.problems[0].slice(1)}, the first useful step is to ${skill.tasks[0].charAt(0).toLowerCase()}${skill.tasks[0].slice(1)}. The goal is a tested implementation, not another generic recommendation.`
-  ]] : []);
-  const allSkillInternalParagraphs = $derived([
-    ...(skillFocusParagraphs[skill.slug] || skillTaskParagraphs),
-    ...skillSupportingParagraphs
-  ]);
-  const skillTableColumns = [
-    { key: "need", label: "Need" },
-    { key: "implementation", label: "Implementation focus" },
-    { key: "service", label: "Service route" },
-    { key: "evidence", label: "Useful evidence" }
-  ];
-  const skillRows = $derived(skill.problems.map((problem, index) => {
-    const relatedService = relatedServiceCards[index % Math.max(relatedServiceCards.length, 1)];
-    return {
-      need: problem,
-      implementation: skill.tasks[index % Math.max(skill.tasks.length, 1)] || skill.connection,
-      service: relatedService ? { text: relatedService.eyebrow, href: serviceUrl(relatedService.slug) } : { text: "Website Services", href: "/services/" },
-      evidence: "URL, reproduction steps, access context, current output, and desired result"
-    };
-  }));
+  const quoteBriefs = {
+    "shopify-plus-liquid": "Send the storefront or theme-preview URL, the affected product or collection, and the change you want. Include the theme and relevant app names so I can scope the Liquid work.",
+    "wordpress-plugin-development": "Describe the feature or admin workflow, the plugin it needs to work with, and one example of the expected result. For an integration, name the receiving system; leave out credentials and customer details.",
+    "wordpress-theme-development": "Send the current URL or design, the page types that need work, and how you need to edit them in WordPress. For a layout problem, include the screen size and expected appearance.",
+    "cloudflare-dns-ssl": "Send the affected hostname, the exact browser error or redirect behavior, and when DNS, hosting or Cloudflare settings last changed. Leave out account passwords and private keys.",
+    "programmatic-seo": "Send a few example URLs, a redacted sample of the source data, and the distinct question each page should answer. Include the page family and any existing audit priorities.",
+    "schema-structured-data": "Send the page URL, the schema or validation issue, and the visible facts the markup should describe. Note which theme, plugin or template currently produces it.",
+    "crawl-analysis-internal-linking": "Send the site URL, a dated crawl export if available, and the pages or broken paths you want investigated. Include the intended destination for any redirect or internal-link change.",
+    "google-merchant-center-product-data": "Send an example product URL, item ID, and the exact Merchant Center issue. Include the feed source and which page or feed values disagree; leave out account credentials.",
+    "production-debugging": "Send the affected URL, steps that reproduce the failure, what should happen, and when it last worked. Leave out passwords and customer details.",
+    "performance-engineering": "Send the slow URL, device, the action that feels slow, and any dated Lighthouse or field-data report. We can scope the investigation from that evidence.",
+    "ga4-gtm-measurement-integrity": "Send the URL, the business action you need to measure, the expected event, and where the numbers disagree. Leave out customer details.",
+    "rest-api-webhook-integrations": "Describe the source and receiving systems, the record that should move, and the step that fails. Include a redacted payload or error if available; leave out credentials."
+  };
+  const editorial = $derived(updates.skills[skill.slug]);
+  const allSkillInternalParagraphs = $derived(Object.entries(editorial?.copy || {})
+    .filter(([heading]) => !/Hero paragraph|answer|FAQ|Performance proof|Shopify proof|Theme proof|table/i.test(heading))
+    .map(([, copy]) => linkedCopy(copy, skill.editorialLinks || editorial.links)));
 </script>
 
 <Seo title={skill.title} description={skill.meta} schema={seoSchema} />
 
-<main>
+<main class="skills-page">
   <Hero eyebrow={skill.eyebrow} h1={skill.h1} intro={skill.intro} cta={`Get ${skill.eyebrow} Help`} image={skillHeroImage(skill)} />
 
   <Breadcrumbs items={breadcrumbs} />
@@ -262,14 +259,22 @@
   </section>
 
   <ProofPanel proof={skillProof} />
+  {#if skill.slug === "programmatic-seo"}
+    <section class="section"><p>See the <a class="text-link" href="/blog/topological-relevance-vector-seo/">TopoRank page and query study</a> for a dated example of comparing page meaning, internal links, and disclosed queries.</p></section>
+  {/if}
 
   <section class="section section-effect section-effect--traces section-effect--low">
     <SectionHeading
       eyebrow={`${skill.eyebrow} planning`}
-      h2={`How to turn ${skill.eyebrow} into a website task`}
-      body="Use this table to compare the problem, implementation focus, related service path, and evidence that makes the technical work easier to scope."
+      h2={skill.projectTable.heading}
+
     />
-    <SortableTable caption={`${skill.eyebrow} implementation table`} columns={skillTableColumns} rows={skillRows} />
+    {#if skill.planningIntro}<InternalLinkCopy paragraphs={[linkedCopy(skill.planningIntro, editorial?.links || [])]} />{/if}
+    <SortableTable caption={skill.projectTable.heading} columns={skill.projectTable.columns} rows={skill.projectTable.rows} />
+    {#if skill.projectTable}
+      {#if skill.projectTable.afterHeading}<h3>{skill.projectTable.afterHeading}</h3>{/if}
+      {#if skill.projectTable.afterBody}<p class="wide-copy">{skill.projectTable.afterBody}</p>{/if}
+    {/if}
   </section>
 
   <section class="section soft-section section-effect section-effect--hex section-effect--medium">
@@ -281,38 +286,15 @@
     />
   </section>
 
-  {#if skill.contextCards}
-    <section class="section section-effect section-effect--traces section-effect--low">
-      <SectionHeading
-        eyebrow={`Related ${skill.eyebrow.toLowerCase()} work`}
-        h2={`${skill.eyebrow} support paths and adjacent tasks`}
-        body="These are the service and skill paths most likely to matter when this capability shows up on a real website."
-      />
-      <CardGrid className="card-grid compact-grid" items={skill.contextCards} />
-    </section>
-  {/if}
-
   <RelatedSkills slugs={skill.relatedSkills} />
 
-  <ContextualSupport
-    eyebrow={`${skill.eyebrow} service handoff`}
-    heading={`Where ${skill.eyebrow} becomes billable website work`}
-    intro="These links connect this capability to the service paths where it usually becomes useful work."
-    items={contextualSupportItems}
-  />
 
-  <TopicalLinks
-    eyebrow={`${skill.eyebrow} support routes`}
-    heading={`${skill.eyebrow} inside larger website support work`}
-    intro="Use these links when the skill is only one part of the work and you need the surrounding service, platform, or technical implementation context."
-    items={topicalItems}
-  />
 
   {#if fixNoteCategory}
     <FixNotesPanel category={fixNoteCategory} serviceSlug={skill.slug} />
   {/if}
 
-  <CtaBand heading={`Need ${skill.eyebrow} help?`} copy="Send the URL, technical context, what changed recently, and what should happen next." label={`Get ${skill.eyebrow} Help`} sourceTitle={skill.h1} />
+  <CtaBand heading={`Need ${skill.eyebrow} help?`} copy={quoteBriefs[skill.slug] || "Send the URL, technical context, what changed recently, and what should happen next."} label={`Get ${skill.eyebrow} Help`} sourceTitle={skill.h1} />
 
   <section class="section section-effect section-effect--traces section-effect--low">
     <SectionHeading eyebrow="FAQ" h2={`${skill.eyebrow} questions`} />

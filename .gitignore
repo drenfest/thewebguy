@@ -37,6 +37,9 @@ src/routes/api/local/
 coverage/
 test-results/
 playwright-report/
+verification-evidence/
+output/
+artifacts/
 
 # OS/editor files
 .DS_Store

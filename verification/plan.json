@@ -1,0 +1,621 @@
+{
+  "version": 1,
+  "sourceConversation": "https://chatgpt.com/c/6acf07e3-85cc-83ea-98fb-1143057b1324",
+  "sourceMessage": "bbb21e75-47bb-47cf-b256-d4281fd27d79",
+  "sourceSha256": "71348860db0c407a965170487d484d4f71192ef59275aebe1f48ccc89a2e09c3",
+  "sourceEvidence": "verification-evidence/discovery/latest-58-page-playbook.txt",
+  "sharedRecommendations": "Shared design and boilerplate fixes\n\nThese apply across the pages, with different content and layouts for each service:\n\n- Shorten the heroes. The current oversized right-hand quote panel competes with the main heading and pushes useful content down. Use one heading, a short introduction, one primary action, and a relevant example or compact supporting visual.\n- Remove duplicated quote panels. The landing-page service repeats essentially the same request immediately below its hero. Keep a clear opening action and a closing action; use intermediate CTAs only where the reader reaches a meaningful decision.\n- Simplify typography. Keep the distinctive branding, but use an easier-reading typeface for body copy and functional labels. Reduce oversized headings and awkward wrapping.\n- Reduce visual decoration. Remove floating seasonal particles from service pages. Reduce beveled panels, glowing borders, badges, and overlapping background shapes.\n- Use fewer cards. Present explanations as readable paragraphs, procedures as steps, deliverables as lists, and comparisons as tables. Cards should represent actual choices.\n- Replace the universal repair workflow. Builds, reviews, maintenance, integrations, and emergency recovery need different processes.\n- Rewrite generated introductions. Remove constructions such as “WordPress Website Support help for support…” and “If you searched…”.\n- Replace generic FAQs. Answer the decisions specific to that service. Remove explanations that a page “targets a narrower search.”\n- Turn proof into evidence. Replace broad “worked on” statements with relevant completed work: problem, change, verification, result. Keep illustrative examples clearly labeled.\n- Remove repeated defensive copy. Explain exclusions once, near the relevant scope. Give more space to what the customer receives.\n- Make related links selective. Show a few useful next paths with an explanation of when to choose them.\n- Fix the shared hero implementation. AI pages currently display the generic workspace photo alongside their custom illustration. Give each page one coherent visual.\n- Verify responsive behavior. Check heading wraps, horizontal overflow, diagrams, tables, keyboard operation, sticky navigation, and whether chat obscures actions.\n\nEvidence, prices, availability, and turnaround commitments must come from actual work and operating policies. Missing evidence should remain a content task rather than becoming an invented claim.",
+  "controllingInstruction": "Current user verification requirements take precedence. Preserve branded elements, useful content, links and functional interactions. Do not fabricate evidence or accept aesthetic changes without independent review.",
+  "pages": [
+    {
+      "id": "p01",
+      "order": 1,
+      "label": "Services hub",
+      "page": "/services/",
+      "proposal": "Make this a service-selection page. Organize it around repair, build, implement, review, and ongoing support. Give each service a short explanation of its outcome and who should choose it. Remove repeated capability lists and expose specialist pages within their parent group.",
+      "state": "COMPLETE",
+      "sections": [
+        {
+          "section": "Focused specialist summaries",
+          "changeId": "p01-specialist-card-filler",
+          "state": "ACCEPTED"
+        },
+        {
+          "section": "Hero catalog action",
+          "changeId": "p01-hero-catalog-anchor-v2",
+          "state": "ACCEPTED"
+        },
+        {
+          "section": "Shared troubleshooting-guide instructions",
+          "changeId": "p01-guide-advice-once-v5",
+          "state": "ACCEPTED"
+        },
+        {
+          "section": "Complementary service routing",
+          "changeId": "p01-routing-panel-roles",
+          "state": "ACCEPTED"
+        }
+      ],
+      "note": "A proposed change must establish a current defect and pass targeted improvement/regression tests. No blanket visual simplification is accepted.",
+      "evidence": "verification-evidence\\pages\\p01\\2026-10-14T17-15-42.012Z",
+      "reviewResponse": "verification-evidence/reviews/page-p01/actual-review-response.json",
+      "postCompletionEvidence": "verification-evidence\\pages\\p01\\2026-10-14T18-03-55.984Z"
+    },
+    {
+      "id": "p02",
+      "order": 2,
+      "label": "WordPress Support",
+      "page": "/services/wordpress-support/",
+      "proposal": "Establish this as the broad WordPress engineering service. Distinguish planned changes, troubleshooting, and recurring support. Show a representative completed task and its handoff. Use a compact service map rather than several grids repeating themes, plugins, builders, and fixes.",
+      "state": "QUEUED",
+      "sections": [],
+      "note": "A proposed change must establish a current defect and pass targeted improvement/regression tests. No blanket visual simplification is accepted."
+    },
+    {
+      "id": "p03",
+      "order": 3,
+      "label": "Website Fixes",
+      "page": "/services/website-fixes/",
+      "proposal": "Make this the platform-independent repair entry point. Explain diagnosis, agreed repair, verification, and follow-up. Show a real before/after repair with the affected user journey. Organize symptoms into a short routing list; avoid turning the entire page into a catalog.",
+      "state": "QUEUED",
+      "sections": [],
+      "note": "A proposed change must establish a current defect and pass targeted improvement/regression tests. No blanket visual simplification is accepted."
+    },
+    {
+      "id": "p04",
+      "order": 4,
+      "label": "Technical SEO Implementation",
+      "page": "/services/technical-seo-implementation/",
+      "proposal": "Replace the generic repair sequence with audit intake → issue validation → implementation → verification → handoff. Show an actual canonical, redirect, rendering, or indexing fix. Display a sample implementation record with the issue, changed files, checks, and unresolved dependencies.",
+      "state": "QUEUED",
+      "sections": [],
+      "note": "A proposed change must establish a current defect and pass targeted improvement/regression tests. No blanket visual simplification is accepted."
+    },
+    {
+      "id": "p05",
+      "order": 5,
+      "label": "Landing Pages",
+      "page": "/services/landing-pages/",
+      "proposal": "Separate supplied-design implementation from work that includes design, copy, or campaign planning. Explain deliverables, revisions, form setup, tracking, and launch checks. Replace the oversized quote panel with an actual shipped page or permission-safe annotated example. Remove the repair workflow.",
+      "state": "QUEUED",
+      "sections": [],
+      "note": "A proposed change must establish a current defect and pass targeted improvement/regression tests. No blanket visual simplification is accepted."
+    },
+    {
+      "id": "p06",
+      "order": 6,
+      "label": "Site Speed and Performance",
+      "page": "/services/site-speed-performance/",
+      "proposal": "Explain measurement → bottleneck diagnosis → agreed changes → regression checks → remeasurement. Show a genuine performance comparison with device, test conditions, and affected functionality. Use a readable results table and waterfall excerpt. Distinguish lab measurements from field data.",
+      "state": "QUEUED",
+      "sections": [],
+      "note": "A proposed change must establish a current defect and pass targeted improvement/regression tests. No blanket visual simplification is accepted."
+    },
+    {
+      "id": "p07",
+      "order": 7,
+      "label": "Agency Overflow",
+      "page": "/services/agency-overflow/",
+      "proposal": "Make this the agency engagement model: onboarding, access, task acceptance, communication, approvals, QA, and handoff. Explain one-off projects versus recurring capacity. Use an example task brief and completion record. Route WordPress-specific white-label work to its specialist page.",
+      "state": "QUEUED",
+      "sections": [],
+      "note": "A proposed change must establish a current defect and pass targeted improvement/regression tests. No blanket visual simplification is accepted."
+    },
+    {
+      "id": "p08",
+      "order": 8,
+      "label": "Ecommerce Support",
+      "page": "/services/ecommerce-support/",
+      "proposal": "Use this as the cross-platform commerce hub. Separate storefront changes, operational integrations, checkout repair, and ongoing work. Demonstrate a completed commerce workflow. Replace broad platform lists with a small comparison of the work supported on each platform.",
+      "state": "QUEUED",
+      "sections": [],
+      "note": "A proposed change must establish a current defect and pass targeted improvement/regression tests. No blanket visual simplification is accepted."
+    },
+    {
+      "id": "p09",
+      "order": 9,
+      "label": "Analytics and Tracking",
+      "page": "/services/analytics-tracking/",
+      "proposal": "Explain measurement planning, implementation, verification, and handoff. Separate new setup from investigation of existing discrepancies. Show a real visitor action traced through the event and reporting destination. Present deliverables as a measurement plan and QA record.",
+      "state": "QUEUED",
+      "sections": [],
+      "note": "A proposed change must establish a current defect and pass targeted improvement/regression tests. No blanket visual simplification is accepted."
+    },
+    {
+      "id": "p10",
+      "order": 10,
+      "label": "API Integrations",
+      "page": "/services/api-integrations/",
+      "proposal": "Preserve its clearer service-specific structure. Add a real workflow diagram, sanitized payload example, and delivered documentation. Make build versus repair explicit. Keep authentication, failure behavior, duplicate handling, and acceptance tests visible without overwhelming the opening.",
+      "state": "QUEUED",
+      "sections": [],
+      "note": "A proposed change must establish a current defect and pass targeted improvement/regression tests. No blanket visual simplification is accepted."
+    },
+    {
+      "id": "p11",
+      "order": 11,
+      "label": "Security, Hosting and Reliability",
+      "page": "/services/security-hosting-reliability/",
+      "proposal": "Separate DNS/SSL troubleshooting, hosting problems, recovery, and security cleanup. Explain whether the purchase includes one-time work or continuing monitoring. Use an incident timeline or infrastructure diagram. Keep security boundaries specific; avoid implying a managed security platform.",
+      "state": "QUEUED",
+      "sections": [],
+      "note": "A proposed change must establish a current defect and pass targeted improvement/regression tests. No blanket visual simplification is accepted."
+    },
+    {
+      "id": "p12",
+      "order": 12,
+      "label": "Automation and Internal Tools",
+      "page": "/services/automation-internal-tools/",
+      "proposal": "Lead with a business workflow rather than search terminology. Show input → processing → output, including exceptions and ownership. Use the actual reporting dashboard as evidence where appropriate. Explain scheduling, deployment, maintenance, and what happens when a job fails.",
+      "state": "QUEUED",
+      "sections": [],
+      "note": "A proposed change must establish a current defect and pass targeted improvement/regression tests. No blanket visual simplification is accepted."
+    },
+    {
+      "id": "p13",
+      "order": 13,
+      "label": "Ongoing Webmaster Support",
+      "page": "/services/ongoing-webmaster-support/",
+      "proposal": "Explain how work enters the queue, gets approved, is completed, and is reported. Describe recurring checks separately from new development. Show a sample monthly work record. Replace the repair narrative with a continuing-support cycle and clear responsibility boundaries.",
+      "state": "QUEUED",
+      "sections": [],
+      "note": "A proposed change must establish a current defect and pass targeted improvement/regression tests. No blanket visual simplification is accepted."
+    },
+    {
+      "id": "p14",
+      "order": 14,
+      "label": "React and Static Sites",
+      "page": "/services/react-static-sites/",
+      "proposal": "Separate new components/pages from repairs to an existing front end. Show a working implementation with its hosting context and checks. Explain source delivery, deployment, forms, routing, and maintenance. Use an annotated interface example rather than generic developer imagery.",
+      "state": "QUEUED",
+      "sections": [],
+      "note": "A proposed change must establish a current defect and pass targeted improvement/regression tests. No blanket visual simplification is accepted."
+    },
+    {
+      "id": "p15",
+      "order": 15,
+      "label": "AI-Built Website Cleanup",
+      "page": "/services/ai-built-website-cleanup/",
+      "proposal": "Separate assessment, focused repair, and broader cleanup. Lead with the visitor or business problem; supporting AI tools can appear later. Show a completed rescue with evidence and retesting. Consolidate overlapping tabs and illustrations, and route review-only work into the AI review section.",
+      "state": "QUEUED",
+      "sections": [],
+      "note": "A proposed change must establish a current defect and pass targeted improvement/regression tests. No blanket visual simplification is accepted."
+    },
+    {
+      "id": "p16",
+      "order": 16,
+      "label": "WordPress Help",
+      "page": "/services/wordpress-help/",
+      "proposal": "Serve people who cannot diagnose their problem. Use a short symptom chooser and explain the information needed to start. Remove the generated introduction. Use plain language and a compact layout rather than another full engineering-service catalog.",
+      "state": "QUEUED",
+      "sections": [],
+      "note": "A proposed change must establish a current defect and pass targeted improvement/regression tests. No blanket visual simplification is accepted."
+    },
+    {
+      "id": "p17",
+      "order": 17,
+      "label": "WordPress Website Support",
+      "page": "/services/wordpress-website-support/",
+      "proposal": "Define its role around continuing support for an existing business website. Explain task queues, updates, responsibilities, and reporting. Differentiate it explicitly from one-time troubleshooting and the broader WordPress engineering page.",
+      "state": "QUEUED",
+      "sections": [],
+      "note": "A proposed change must establish a current defect and pass targeted improvement/regression tests. No blanket visual simplification is accepted."
+    },
+    {
+      "id": "p18",
+      "order": 18,
+      "label": "WordPress Maintenance",
+      "page": "/services/wordpress-maintenance/",
+      "proposal": "Describe the actual recurring checks offered: backups, updates, compatibility checks, and verification where included. Show a maintenance record and explain what becomes separate development work. Use a recurring checklist rather than a repair narrative.",
+      "state": "QUEUED",
+      "sections": [],
+      "note": "A proposed change must establish a current defect and pass targeted improvement/regression tests. No blanket visual simplification is accepted."
+    },
+    {
+      "id": "p19",
+      "order": 19,
+      "label": "WordPress Troubleshooting",
+      "page": "/services/wordpress-troubleshooting/",
+      "proposal": "Sell diagnosis when the cause is unknown. Explain reproduction, evidence gathering, isolation, findings, and repair options. Show a genuine diagnostic example. Clarify what the customer receives if repair needs a separate scope.",
+      "state": "QUEUED",
+      "sections": [],
+      "note": "A proposed change must establish a current defect and pass targeted improvement/regression tests. No blanket visual simplification is accepted."
+    },
+    {
+      "id": "p20",
+      "order": 20,
+      "label": "Fix WordPress Issues",
+      "page": "/services/fix-wordpress-issue/",
+      "proposal": "Focus on a bounded one-off problem. Explain the acceptance condition and treatment of additional findings. Show small completed repairs. Use a compact task-and-result format that differs from full-site recovery.",
+      "state": "QUEUED",
+      "sections": [],
+      "note": "A proposed change must establish a current defect and pass targeted improvement/regression tests. No blanket visual simplification is accepted."
+    },
+    {
+      "id": "p21",
+      "order": 21,
+      "label": "Fix a Broken WordPress Site",
+      "page": "/services/fix-broken-wordpress-site/",
+      "proposal": "Focus on broader site failure or multiple broken functions. Explain recovery sequencing, backup/staging dependencies, critical paths, and verification. Use a recovery timeline. Distinguish restoring the site from rebuilding it.",
+      "state": "QUEUED",
+      "sections": [],
+      "note": "A proposed change must establish a current defect and pass targeted improvement/regression tests. No blanket visual simplification is accepted."
+    },
+    {
+      "id": "p22",
+      "order": 22,
+      "label": "WordPress Emergency Support",
+      "page": "/services/wordpress-emergency-support/",
+      "proposal": "Keep the current intake and initial-response policy, presented clearly near the opening. Separate response from active repair coverage. Show an actual outage or checkout-recovery example. Replace loosely relevant schema examples with incident-specific evidence.",
+      "state": "QUEUED",
+      "sections": [],
+      "note": "A proposed change must establish a current defect and pass targeted improvement/regression tests. No blanket visual simplification is accepted."
+    },
+    {
+      "id": "p23",
+      "order": 23,
+      "label": "WordPress White Screen Fix",
+      "page": "/services/wordpress-white-screen-of-death-fix/",
+      "proposal": "Explain blank-page and fatal-error investigation, including public-site versus admin failure. Describe required access, logs, backups, and recovery checks. Use a sanitized error-to-resolution example. Keep instructions concise and avoid encouraging risky production experiments.",
+      "state": "QUEUED",
+      "sections": [],
+      "note": "A proposed change must establish a current defect and pass targeted improvement/regression tests. No blanket visual simplification is accepted."
+    },
+    {
+      "id": "p24",
+      "order": 24,
+      "label": "Contact Form Not Working",
+      "page": "/services/contact-form-not-working-wordpress/",
+      "proposal": "Organize the page around submit → validate → deliver → record → measure. Distinguish a success message from actual inquiry delivery. Show one real failed path and its verification. Keep delivery troubleshooting separate from conversion-event troubleshooting.",
+      "state": "COMPLETE — INDEPENDENT ALL GOOD AND POST-COMPLETION SUITE PASS",
+      "sections": [
+        {
+          "changeId": "s01-hero-supporting-heading-v4",
+          "state": "ACCEPTED",
+          "section": "Hero supporting project-card heading"
+        }
+      ],
+      "note": "A proposed change must establish a current defect and pass targeted improvement/regression tests. No blanket visual simplification is accepted."
+    },
+    {
+      "id": "p25",
+      "order": 25,
+      "label": "Elementor Layout Broken",
+      "page": "/services/elementor-layout-broken/",
+      "proposal": "Focus on responsive layout failures, update regressions, theme conflicts, and generated CSS. Show actual desktop/mobile before-and-after views. Explain which templates and breakpoints are checked. Remove generic platform and service lists.",
+      "state": "QUEUED",
+      "sections": [],
+      "note": "A proposed change must establish a current defect and pass targeted improvement/regression tests. No blanket visual simplification is accepted."
+    },
+    {
+      "id": "p26",
+      "order": 26,
+      "label": "WordPress Plugin Conflict Help",
+      "page": "/services/wordpress-plugin-conflict-help/",
+      "proposal": "Explain safe isolation, staging, interacting plugins, theme/runtime evidence, and regression testing. Show a conflict matrix or actual finding. Keep the page focused on preserving affected functionality while identifying the cause.",
+      "state": "QUEUED",
+      "sections": [],
+      "note": "A proposed change must establish a current defect and pass targeted improvement/regression tests. No blanket visual simplification is accepted."
+    },
+    {
+      "id": "p27",
+      "order": 27,
+      "label": "WordPress Developer for Small Tasks",
+      "page": "/services/wordpress-developer-for-small-tasks/",
+      "proposal": "Show concrete task examples and the delivered result. Explain how a task is bounded and approved. Use compact task cards with meaningful differences. Avoid repeating the full WordPress support offer.",
+      "state": "QUEUED",
+      "sections": [],
+      "note": "A proposed change must establish a current defect and pass targeted improvement/regression tests. No blanket visual simplification is accepted."
+    },
+    {
+      "id": "p28",
+      "order": 28,
+      "label": "Hourly WordPress Developer",
+      "page": "/services/hourly-wordpress-developer/",
+      "proposal": "Explain the working arrangement: estimates, authorization, time records, communication, and treatment of discoveries. Link to the actual pricing policy. Show a sample work log. This page should answer purchasing questions rather than duplicate small-task examples.",
+      "state": "QUEUED",
+      "sections": [],
+      "note": "A proposed change must establish a current defect and pass targeted improvement/regression tests. No blanket visual simplification is accepted."
+    },
+    {
+      "id": "p29",
+      "order": 29,
+      "label": "SEO Audit Implementation",
+      "page": "/services/seo-audit-implementation/",
+      "proposal": "Focus on executing an existing audit. Show an audit row converted into a completed implementation record. Explain dependencies, validation, and items requiring clarification. Distinguish supplied recommendations from a new audit or strategy engagement.",
+      "state": "QUEUED",
+      "sections": [],
+      "note": "A proposed change must establish a current defect and pass targeted improvement/regression tests. No blanket visual simplification is accepted."
+    },
+    {
+      "id": "p30",
+      "order": 30,
+      "label": "Technical SEO Developer",
+      "page": "/services/technical-seo-developer/",
+      "proposal": "Focus on developer-level SEO work: templates, rendering, routing, shared configuration, and platform constraints. Show a code or architecture example. Explain collaboration with the SEO owner. Avoid presenting every ranking problem as a development problem.",
+      "state": "QUEUED",
+      "sections": [],
+      "note": "A proposed change must establish a current defect and pass targeted improvement/regression tests. No blanket visual simplification is accepted."
+    },
+    {
+      "id": "p31",
+      "order": 31,
+      "label": "Schema Implementation",
+      "page": "/services/schema-implementation-service/",
+      "proposal": "Explain content eligibility, data ownership, implementation, validation, and maintenance. Show sanitized markup tied to visible content. Distinguish successful validation from eligibility for a particular search appearance.",
+      "state": "QUEUED",
+      "sections": [],
+      "note": "A proposed change must establish a current defect and pass targeted improvement/regression tests. No blanket visual simplification is accepted."
+    },
+    {
+      "id": "p32",
+      "order": 32,
+      "label": "Website Integration Help",
+      "page": "/services/website-integration-help/",
+      "proposal": "Make this the repair page for an existing connection. Trace trigger → request → response → destination. Show a dropped or duplicated record example. Route new connections to API Integrations.",
+      "state": "QUEUED",
+      "sections": [],
+      "note": "A proposed change must establish a current defect and pass targeted improvement/regression tests. No blanket visual simplification is accepted."
+    },
+    {
+      "id": "p33",
+      "order": 33,
+      "label": "Web Services Automation",
+      "page": "/services/web-services-automation/",
+      "proposal": "Focus on scheduled and event-driven website operations. Show an actual recurring workflow, failure reporting, and delivered output. Differentiate it from building a custom internal interface. Replace generic automation claims with operational specifics.",
+      "state": "QUEUED",
+      "sections": [],
+      "note": "A proposed change must establish a current defect and pass targeted improvement/regression tests. No blanket visual simplification is accepted."
+    },
+    {
+      "id": "p34",
+      "order": 34,
+      "label": "GA4 and GTM Setup",
+      "page": "/services/ga4-gtm-setup-help/",
+      "proposal": "Focus on initial implementation. Explain the event plan, tags, triggers, consent dependencies, testing, and handoff. Show a sample event specification and QA evidence. Route existing mismatches to troubleshooting.",
+      "state": "QUEUED",
+      "sections": [],
+      "note": "A proposed change must establish a current defect and pass targeted improvement/regression tests. No blanket visual simplification is accepted."
+    },
+    {
+      "id": "p35",
+      "order": 35,
+      "label": "Conversion Tracking Troubleshooting",
+      "page": "/services/conversion-tracking-troubleshooting/",
+      "proposal": "Focus on missing, duplicated, or misleading conversions. Compare the real completed action with the reported event. Explain attribution and access limitations. Use an evidence table rather than another list of supported tools.",
+      "state": "QUEUED",
+      "sections": [],
+      "note": "A proposed change must establish a current defect and pass targeted improvement/regression tests. No blanket visual simplification is accepted."
+    },
+    {
+      "id": "p36",
+      "order": 36,
+      "label": "Agency Overflow Developer",
+      "page": "/services/agency-overflow-developer/",
+      "proposal": "Focus on executing development tickets inside an agency’s existing workflow. Show a ticket, acceptance criteria, QA, and handoff. Keep the wider commercial arrangement on the Agency Overflow parent page.",
+      "state": "QUEUED",
+      "sections": [],
+      "note": "A proposed change must establish a current defect and pass targeted improvement/regression tests. No blanket visual simplification is accepted."
+    },
+    {
+      "id": "p37",
+      "order": 37,
+      "label": "White-Label WordPress",
+      "page": "/services/white-label-wordpress-support/",
+      "proposal": "Give development and ongoing support distinct sections. Show an actual build or substantial WordPress implementation alongside agency delivery terms. Explain client contact, branding, confidentiality, QA, and ownership. Replace the generic repair section and search-targeting FAQ.",
+      "state": "QUEUED",
+      "sections": [],
+      "note": "A proposed change must establish a current defect and pass targeted improvement/regression tests. No blanket visual simplification is accepted."
+    },
+    {
+      "id": "p38",
+      "order": 38,
+      "label": "Website Maintenance for Agencies",
+      "page": "/services/website-maintenance-for-agencies/",
+      "proposal": "Focus on recurring work across a client portfolio. Explain site inventory, access, approvals, reporting, and exceptions. Show a sanitized portfolio-maintenance record. Make clear what is maintenance and what becomes a separately scoped project.",
+      "state": "QUEUED",
+      "sections": [],
+      "note": "A proposed change must establish a current defect and pass targeted improvement/regression tests. No blanket visual simplification is accepted."
+    },
+    {
+      "id": "p39",
+      "order": 39,
+      "label": "Website Support for Agencies",
+      "page": "/services/website-support-for-agencies/",
+      "proposal": "Focus on a mixed-platform support backlog. Show how requests are triaged and routed. Explain communication and escalation. Differentiate continuing operational support from development capacity and WordPress-specific white-label delivery.",
+      "state": "QUEUED",
+      "sections": [],
+      "note": "A proposed change must establish a current defect and pass targeted improvement/regression tests. No blanket visual simplification is accepted."
+    },
+    {
+      "id": "p40",
+      "order": 40,
+      "label": "Shopify Liquid Support",
+      "page": "/services/shopify-liquid-support/",
+      "proposal": "Explain theme sections, templates, metafields, app interactions, storefront scripts, and platform limits. Show a real storefront change and its verification. Use storefront evidence rather than WordPress-style troubleshooting imagery.",
+      "state": "QUEUED",
+      "sections": [],
+      "note": "A proposed change must establish a current defect and pass targeted improvement/regression tests. No blanket visual simplification is accepted."
+    },
+    {
+      "id": "p41",
+      "order": 41,
+      "label": "WooCommerce Support",
+      "page": "/services/woocommerce-support/",
+      "proposal": "Separate store development, improvements, repair, and recurring support. Show commerce-specific work with order/payment verification. Keep the general page broad enough to route tasks, while sending an isolated checkout failure to its dedicated page.",
+      "state": "QUEUED",
+      "sections": [],
+      "note": "A proposed change must establish a current defect and pass targeted improvement/regression tests. No blanket visual simplification is accepted."
+    },
+    {
+      "id": "p42",
+      "order": 42,
+      "label": "WooCommerce Checkout Error Fix",
+      "page": "/services/woocommerce-checkout-error-fix/",
+      "proposal": "Organize around cart → checkout → payment → order → notification. Show a failed stage, diagnosis, repair, and safe retest. Explain gateway, shipping, tax, coupon, and tracking boundaries. Make the checkout workflow the main visual.",
+      "state": "QUEUED",
+      "sections": [],
+      "note": "A proposed change must establish a current defect and pass targeted improvement/regression tests. No blanket visual simplification is accepted."
+    },
+    {
+      "id": "p43",
+      "order": 43,
+      "label": "AI Development Oversight hub",
+      "page": "/ai-development-oversight/",
+      "proposal": "Keep its situation-based service chooser. Tighten the explanation of human review for AI-generated code and websites. Replace the generic workspace image with one meaningful overview. Add real evidence beside the illustrative scenarios.",
+      "state": "QUEUED",
+      "sections": [],
+      "note": "A proposed change must establish a current defect and pass targeted improvement/regression tests. No blanket visual simplification is accepted."
+    },
+    {
+      "id": "p44",
+      "order": 44,
+      "label": "AI Code Review",
+      "page": "/ai-development-oversight/ai-code-review/",
+      "proposal": "Show a sanitized real finding with affected code, impact, recommendation, and verification. Explain bounded diff review versus broader repository review. Keep review-only and review-plus-fixes separate. Remove the extra hero photograph and let the review artifact carry the visual story.",
+      "state": "QUEUED",
+      "sections": [],
+      "note": "A proposed change must establish a current defect and pass targeted improvement/regression tests. No blanket visual simplification is accepted."
+    },
+    {
+      "id": "p45",
+      "order": 45,
+      "label": "AI Production Oversight",
+      "page": "/ai-development-oversight/ai-production-oversight/",
+      "proposal": "Explain actual review cadence, availability, responsibilities, and the record delivered per release. Show a completed release-review example where available. Keep the responsibility table, but simplify surrounding panels and repeated approval language.",
+      "state": "QUEUED",
+      "sections": [],
+      "note": "A proposed change must establish a current defect and pass targeted improvement/regression tests. No blanket visual simplification is accepted."
+    },
+    {
+      "id": "p46",
+      "order": 46,
+      "label": "AI Website QA",
+      "page": "/ai-development-oversight/ai-website-qa/",
+      "proposal": "Show a real tested journey with reproduction steps, device/browser, evidence, and retest. Explain coverage choices and exclusions. Make the delivered issue list visible. Use the visitor journey as the central visual instead of decorative artwork.",
+      "state": "QUEUED",
+      "sections": [],
+      "note": "A proposed change must establish a current defect and pass targeted improvement/regression tests. No blanket visual simplification is accepted."
+    },
+    {
+      "id": "p47",
+      "order": 47,
+      "label": "AI Development Guardrails",
+      "page": "/ai-development-oversight/ai-development-guardrails/",
+      "proposal": "Show a real recurring failure converted into a check, with a failing and passing result. Explain what runs locally, in CI, and during review. Distinguish development controls from runtime LLM governance. Keep ownership and response instructions beside each control.",
+      "state": "QUEUED",
+      "sections": [],
+      "note": "A proposed change must establish a current defect and pass targeted improvement/regression tests. No blanket visual simplification is accepted."
+    },
+    {
+      "id": "p48",
+      "order": 48,
+      "label": "Locations hub",
+      "page": "/locations/",
+      "proposal": "Make this a service-area directory. Explain where the business is based, how remote work operates, and any actual in-person availability. Keep city-specific service content on the child pages. Remove repeated service/skills catalogs.",
+      "state": "QUEUED",
+      "sections": [],
+      "note": "A proposed change must establish a current defect and pass targeted improvement/regression tests. No blanket visual simplification is accepted."
+    },
+    {
+      "id": "p49",
+      "order": 49,
+      "label": "Freeport",
+      "page": "/locations/freeport-il/",
+      "proposal": "Make the actual local relationship explicit and support it with permission-approved regional work where available. Explain how a nearby business starts a project. Keep Freeport-focused search content off the general locations hub.",
+      "state": "QUEUED",
+      "sections": [],
+      "note": "A proposed change must establish a current defect and pass targeted improvement/regression tests. No blanket visual simplification is accepted."
+    },
+    {
+      "id": "p50",
+      "order": 50,
+      "label": "Rockford",
+      "page": "/locations/rockford-il/",
+      "proposal": "Explain the practical alternative to hiring a full-service local agency: focused technical implementation and support. Show relevant regional work or clearly identify broader examples. Remove unsupported local positioning.",
+      "state": "QUEUED",
+      "sections": [],
+      "note": "A proposed change must establish a current defect and pass targeted improvement/regression tests. No blanket visual simplification is accepted."
+    },
+    {
+      "id": "p51",
+      "order": 51,
+      "label": "Monroe",
+      "page": "/locations/monroe-wi/",
+      "proposal": "Clarify website-side technical SEO versus broader local marketing. Add a concrete engagement example relevant to businesses buying the service. Consolidate repeated service links into a short set of choices.",
+      "state": "QUEUED",
+      "sections": [],
+      "note": "A proposed change must establish a current defect and pass targeted improvement/regression tests. No blanket visual simplification is accepted."
+    },
+    {
+      "id": "p52",
+      "order": 52,
+      "label": "Beloit",
+      "page": "/locations/beloit-wi/",
+      "proposal": "Explain the service-area relationship and delivery model. Use relevant business problems and real evidence rather than generic city descriptions. Give the page a concise service scope and direct hiring path.",
+      "state": "QUEUED",
+      "sections": [],
+      "note": "A proposed change must establish a current defect and pass targeted improvement/regression tests. No blanket visual simplification is accepted."
+    },
+    {
+      "id": "p53",
+      "order": 53,
+      "label": "Janesville",
+      "page": "/locations/janesville-wi/",
+      "proposal": "Replace the capability-based “proof” section with evidence that actually supports the work offered. Make the technical implementation scope clear without implying a full local SEO retainer. Reduce repeated services, skills, and nearby-city blocks.",
+      "state": "QUEUED",
+      "sections": [],
+      "note": "A proposed change must establish a current defect and pass targeted improvement/regression tests. No blanket visual simplification is accepted."
+    },
+    {
+      "id": "p54",
+      "order": 54,
+      "label": "Dixon",
+      "page": "/locations/dixon-il/",
+      "proposal": "Keep the website-support and technical SEO offer precise. Explain what a Dixon-area customer receives and how delivery works. Add genuinely relevant evidence when available; avoid padding an already focused page.",
+      "state": "QUEUED",
+      "sections": [],
+      "note": "A proposed change must establish a current defect and pass targeted improvement/regression tests. No blanket visual simplification is accepted."
+    },
+    {
+      "id": "p55",
+      "order": 55,
+      "label": "Sterling",
+      "page": "/locations/sterling-il/",
+      "proposal": "Describe the actual service relationship and useful project types. Remove generalized local-market claims that do not help a buyer. Use a compact scope, evidence example, and contact path.",
+      "state": "QUEUED",
+      "sections": [],
+      "note": "A proposed change must establish a current defect and pass targeted improvement/regression tests. No blanket visual simplification is accepted."
+    },
+    {
+      "id": "p56",
+      "order": 56,
+      "label": "Galena",
+      "page": "/locations/galena-il/",
+      "proposal": "Keep the offer grounded in services actually delivered. Add locally relevant examples only when supported by real work. Avoid assuming particular industries or requirements solely because of the city.",
+      "state": "QUEUED",
+      "sections": [],
+      "note": "A proposed change must establish a current defect and pass targeted improvement/regression tests. No blanket visual simplification is accepted."
+    },
+    {
+      "id": "p57",
+      "order": 57,
+      "label": "Dubuque",
+      "page": "/locations/dubuque-ia/",
+      "proposal": "Explain regional/remote delivery plainly. Differentiate the page through genuine context and evidence rather than repeating the Illinois/Wisconsin copy. Keep platform capabilities secondary to the customer’s task.",
+      "state": "QUEUED",
+      "sections": [],
+      "note": "A proposed change must establish a current defect and pass targeted improvement/regression tests. No blanket visual simplification is accepted."
+    },
+    {
+      "id": "p58",
+      "order": 58,
+      "label": "Madison",
+      "page": "/locations/madison-wi/",
+      "proposal": "Present the focused independent-developer offer clearly against broader agency engagements. Support it with relevant implementation work. Avoid expanding into services you do not provide simply to match competing agencies.",
+      "state": "QUEUED",
+      "sections": [],
+      "note": "A proposed change must establish a current defect and pass targeted improvement/regression tests. No blanket visual simplification is accepted."
+    }
+  ]
+}

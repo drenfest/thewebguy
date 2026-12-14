@@ -1,4 +1,5 @@
 <script>
+  import { updates } from "$lib/data/editorial-updates.js";
   import Seo from "$lib/components/Seo.svelte";
   import Hero from "$lib/components/Hero.svelte";
   import Breadcrumbs from "$lib/components/Breadcrumbs.svelte";
@@ -32,7 +33,7 @@
   ];
   const seoSchema = schemaList(breadcrumbSchema(breadcrumbs, "/contact/"));
   const contactTopicalLinks = [
-    { label: "AI-built project", title: "AI Development Oversight", href: "/ai-development-oversight/", copy: "Explore code review, launch QA, production oversight, and guardrails for AI-assisted work." },
+    { label: "AI-built project", title: "AI Code Review & Cleanup", href: "/ai-development-oversight/", copy: "Explore vibe code review, hands-on cleanup, launch QA, release review, and code quality checks." },
     {
       label: "Broken-site request",
       title: "Website Fixes",
@@ -335,7 +336,7 @@
 <main class="contact-page">
   <Hero
     eyebrow="Free website quote"
-    h1="Get a Free Quote From The Web Guy"
+    h1="Get a free website quote."
     intro="Tell me what is happening, what you need to change, or what you want to build. I will use that context to scope the next step and provide a quote. You do not need to know the technical cause before getting in touch."
     cta="Get a Free Quote"
     ctaHref="#request-form"
@@ -347,36 +348,24 @@
 
   <Breadcrumbs items={breadcrumbs} />
 
-  <section class="section soft-section split-section section-effect section-effect--signals section-effect--low">
-    <div>
-      <SectionHeading
-        eyebrow="U.S. contract availability"
-        h2="Available for 1099 contract work"
-        body="I am available for hire as an independent contractor under a 1099 arrangement for one-time projects, recurring support, and agency overflow work."
-      />
-    </div>
-    <div>
-      <ul class="check-list">
-        <li>U.S. citizen eligible to work in the United States</li>
-        <li>No work visa or employer sponsorship required</li>
-        <li>Available for project-based and ongoing contract work</li>
-      </ul>
-    </div>
-  </section>
+
 
   <section class="section contact-section">
     <div class="contact-grid">
       <div>
         <SectionHeading
           eyebrow="Free quote request form"
-          h2="Get a free quote for website support"
+          h2="Start with the URL and the result you need."
           body="The page URL and expected result are useful. Screenshots or a short description of recent changes help when something is broken. Do not send passwords, API keys, or private customer information."
         />
-        <div class="rate-callout light">
-          <span>Start with your project</span>
-          <strong>Free quote</strong>
-          <p>Tell me what you need. I will confirm fit, scope, and cost before you commit. Engineering review, diagnostics, and implementation are paid work.</p>
-          <p class="contact-channel-note">My phone number is not published because of the volume of spam calls. Send me a message through this form or the live chat and I will get back to you. When live chat is available, you will usually be talking directly with me.</p>
+        <div class="contact-next-steps">
+          <h3>What happens next</h3>
+          <ol>
+            <li>I review the request and confirm whether the work is a fit.</li>
+            <li>We agree the next step, scope, and cost.</li>
+            <li>Paid investigation or implementation starts after your approval.</li>
+          </ol>
+          <p class="contact-channel-note">{updates.static["/contact/"].copy["Contact-channel paragraph"]}</p>
         </div>
       </div>
 
@@ -389,12 +378,16 @@
           </div>
         {/if}
 
+        <fieldset><legend>01 / Your details</legend>
         <label>Name<input bind:value={contactState.draft.name} name="name" type="text" autocomplete="name" placeholder="Your name" required /></label>
         <label>Email<input bind:value={contactState.draft.email} name="email" type="email" autocomplete="email" placeholder="you@example.com" required /></label>
+        </fieldset>
+        <fieldset><legend>02 / Project brief</legend>
         <label>Website URL (optional)<input bind:value={contactState.draft.url} name="url" type="url" placeholder="https://example.com/page-with-the-issue" /></label>
         <label>What is happening or needed?<textarea bind:value={contactState.draft.details} name="details" rows="6" placeholder="Example: The contact form shows a success message, but no email arrives. It started after an update. The form is on the page linked above." required></textarea></label>
         <label>Timeline<input bind:value={contactState.draft.timeline} name="timeline" type="text" placeholder="ASAP, this week, this month, flexible" /></label>
 
+        </fieldset>
         <details class="optional-contact-details">
           <summary>Optional: company, service fit, and ongoing details</summary>
           <div class="optional-contact-grid">
@@ -426,7 +419,7 @@
                 <option>One-time fix</option>
                 <option>Small project</option>
                 <option>One-time AI review</option>
-                <option>Ongoing AI oversight</option>
+                <option>Ongoing AI release review</option>
                 <option>Ongoing monthly help</option>
                 <option>Agency overflow</option>
               </select>
@@ -443,10 +436,30 @@
     </div>
   </section>
 
+  <section class="section soft-section split-section section-effect section-effect--signals section-effect--low">
+    <div>
+      <SectionHeading
+        eyebrow="U.S. contract availability"
+        h2="For agencies and contracting teams"
+        body="I am available for hire as an independent contractor under a 1099 arrangement for one-time projects, recurring support, and agency overflow work."
+      />
+    </div>
+    <div>
+      <ul class="check-list">
+        <li>U.S. citizen eligible to work in the United States</li>
+        <li>No work visa or employer sponsorship required</li>
+        <li>Available for project-based and ongoing contract work</li>
+      </ul>
+    </div>
+  </section>
+
+  <details class="contact-service-details">
+    <summary>Need service details or pricing before requesting a quote?</summary>
   <TopicalLinks
     eyebrow="Helpful context"
     heading="Want to learn more before sending a request?"
     intro="These service pages explain the work. You can also send the form above with a rough description and I will help identify the right starting point."
     items={contactTopicalLinks}
   />
+  </details>
 </main>

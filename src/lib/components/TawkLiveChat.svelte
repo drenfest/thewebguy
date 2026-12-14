@@ -1,7 +1,7 @@
 <script>
   import { browser, dev } from "$app/environment";
   import { env } from "$env/dynamic/public";
-  import { onMount } from "svelte";
+  import { onMount, tick } from "svelte";
   import { trackEvent } from "$lib/analytics.js";
 
   const defaultPropertyId = "6a43edcd82c4e81d44ac79af";
@@ -55,6 +55,8 @@
   let status = $state(hasConfig ? "ready" : "setup");
   let networkOnline = $state(true);
   let setupPreviewOpen = $state(false);
+  let chatLauncher = $state(null);
+  let chatNameInput = $state(null);
   let previewContactName = $state("");
   let previewFollowUp = $state(false);
   let previewContactMethod = $state("");
@@ -220,12 +222,15 @@
     updateLiveChatWindowState(api);
   }
 
-  function openSetupPreview() {
+  async function openSetupPreview() {
     setupPreviewOpen = true;
+    await tick();
+    chatNameInput?.focus({ preventScroll: true });
   }
 
   function closeSetupPreview() {
     setupPreviewOpen = false;
+    chatLauncher?.focus({ preventScroll: true });
   }
 
   function submitPreviewContact(event) {
@@ -650,6 +655,8 @@
   });
 </script>
 
+<svelte:window onkeydown={(event) => { if (setupPreviewOpen && event.key === "Escape") { event.preventDefault(); closeSetupPreview(); } }} />
+
 {#if enabled && hasConfig && !networkOnline}
   <div class="live-chat-network-notice" role="status">
     Connection lost. Chat will reconnect automatically when internet returns.
@@ -679,7 +686,7 @@
                 <p>Your name is all that is required to start chatting.</p>
                 <label>
                   Name
-                  <input bind:value={previewContactName} name="preview-chat-name" type="text" autocomplete="name" required placeholder="Your name" />
+                  <input bind:this={chatNameInput} bind:value={previewContactName} name="preview-chat-name" type="text" autocomplete="name" required placeholder="Your name" />
                 </label>
                 <label class="live-chat-followup-toggle">
                   <input bind:checked={previewFollowUp} name="preview-chat-followup" type="checkbox" />
@@ -723,7 +730,7 @@
       </section>
     {/if}
 
-    <button type="button" class="live-chat-preview-button" onclick={openSetupPreview} aria-expanded={setupPreviewOpen} aria-controls="live-chat-preview-panel">
+    <button bind:this={chatLauncher} type="button" class="live-chat-preview-button" onclick={openSetupPreview} aria-expanded={setupPreviewOpen} aria-controls="live-chat-preview-panel">
       <span class="live-chat-preview-dot"></span>
       <span>Live chat</span>
       <small>{statusCopy}</small>

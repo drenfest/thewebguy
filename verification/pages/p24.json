@@ -1,0 +1,42 @@
+{
+  "page": "/services/contact-form-not-working-wordpress/",
+  "sections": [
+    {
+      "section": "Hero supporting project-card heading",
+      "changeId": "s01-hero-supporting-heading-v4"
+    }
+  ],
+  "discovery": "verification/pages/p24-discovery.md",
+  "interactionProfile": {
+    "searchQuery": "contact form",
+    "expectedSearchPath": "/services/contact-form-not-working-wordpress/",
+    "questionContext": "service_contact-form-not-working-wordpress"
+  },
+  "retainedSections": [
+    "Fit and symptom coverage",
+    "Diagnosis and submission-to-destination explanation",
+    "Controlled repair process",
+    "Deliverables and safe intake",
+    "Existing documented work examples",
+    "Scope, access and receipt limitations",
+    "Related project and skill navigation",
+    "Quote band",
+    "FAQ and question flow",
+    "Site navigation and footer"
+  ],
+  "wholePageReviewQuestions": [
+    "Does the fit, investigation, limits and FAQ content clearly distinguish submit, validate, deliver, record and measure without claiming that a success message establishes receipt?",
+    "Do the existing work notes support the specific service without inventing client outcomes?",
+    "Does retained supporting navigation preserve useful paths while keeping the service and primary action clear?",
+    "Does the small hero adjustment preserve the current brand and useful context at all four widths?"
+  ],
+  "policy": "Retained sections are preservation decisions requiring whole-page review, not fake completed improvements. A concrete remaining defect requires a new pre-edit baseline and targeted acceptance contract. No page is complete until the executed page gate and actual independent review both pass.",
+  "supplementalInteractionCheck": {
+    "evidence": "verification-evidence/page-interactions/p24/2026-10-14T08-10-14.532Z",
+    "sourceHash": "d022a6b72bed66d7e3aebf39295772d639e72e9a2c287489e11a0d106e3746b1",
+    "resultHash": "423cc8d6f63d53fc28f4b35e9238af1624aaca7ec171dca1c2318fa4e2661145",
+    "filesHash": "e750c94f19f01f004c380d2abaa668ecda4e6a2d65cfd114e5bf038d62e3cd14",
+    "scope": "Navigation, local search, every FAQ, synthetic question validation/error/retry/success",
+    "executedChecks": 110
+  }
+}

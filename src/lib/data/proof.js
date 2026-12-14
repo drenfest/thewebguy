@@ -1,3 +1,5 @@
+import { updates } from "./editorial-updates.js";
+
 export const servicesHubProof = {
   eyebrow: "Service proof",
   heading: "Evidence behind the website service paths",
@@ -21,7 +23,7 @@ export const servicesHubProof = {
 export const skillsHubProof = {
   eyebrow: "Technical proof",
   heading: "Skills tied to real website implementation work",
-  intro: "These skills are not resume filler. They are the tools and debugging paths behind WordPress fixes, Shopify cleanup, tracking QA, API work, performance improvements, and SEO implementation.",
+  intro: "Explore the implementation work behind the service: WordPress themes and plugins, Shopify templates, measurement, integrations, performance and technical SEO. Each skill page explains the problems it addresses and the checks involved.",
   items: [
     {
       label: "Platform engineering",
@@ -44,8 +46,8 @@ export const locationsHubProof = {
   intro: "The location pages connect regional intent to the work local businesses actually need: working lead forms, clean WordPress updates, local pages, tracking, speed, ecommerce, and ongoing support.",
   items: [
     {
-      label: "Local SEO execution",
-      copy: "Worked on local SEO campaigns targeting stronger Map Pack visibility and built service-area or city-page strategies that avoid pure duplicate boilerplate."
+      label: "Website-side SEO implementation",
+      copy: "Support can cover service pages, titles and headings, internal links, schema, redirects and crawl issues. The work is scoped around changes to the website."
     },
     {
       label: "Lead-flow support",
@@ -155,21 +157,22 @@ export const serviceProofBySlug = {
     ]
   },
   "fix-broken-wordpress-site": {
-    eyebrow: "Broken WordPress proof",
-    heading: "Proof of WordPress triage, recovery, and repair work",
-    intro: "Broken WordPress work starts by reproducing the failure, checking recent changes, and tracing the site layer that owns the symptom.",
+    eyebrow: "",
+    heading: "WordPress repair work I can trace and verify",
+    intro: "A broken WordPress site can fail in the browser, inside a plugin, or at the hosting layer. I start with the affected action and recent changes, then use the evidence from that path to decide what needs repair.",
+    subsections: true,
     items: [
       {
-        label: "Plugin and theme conflicts",
-        copy: "Worked through plugin updates, theme output, page-builder behavior, PHP errors, cache mismatches, and admin-side failures."
+        label: "A form stopped sending usable events",
+        copy: "A Contact Form 7 site was using AJAX submissions, so its existing analytics trigger did not match the completed action. I added a small plugin that sends a data-layer event on successful submission and adjusted the tag trigger. The implementation avoided putting submitted names, phone numbers, or email addresses into the event."
       },
       {
-        label: "Visible site failures",
-        copy: "Fixed broken layouts, failed forms, missing assets, JavaScript errors, white-screen style failures, and front-end behavior that changed suddenly."
+        label: "Full-screen scrolling hid page content",
+        copy: "On a WordPress site using full-screen rows, sections could advance before visitors had read the content. I isolated the scrolling and anchor behavior, tested the change on a duplicate page, and deployed a scoped CSS and JavaScript plugin to control overflow and section transitions."
       },
       {
-        label: "Careful next steps",
-        copy: "Reviewed backup, hosting, cache, access, and recovery context before making changes that could hide the real cause or overwrite good work."
+        label: "Performance work needed safer cache behavior",
+        copy: "A WordPress performance project required control over script loading and static-page regeneration. I built must-use plugin controls for front-end loading and a cache workflow that skips redirected URLs, bypasses admin requests, and rebuilds content in manageable batches."
       }
     ]
   },
@@ -193,21 +196,19 @@ export const serviceProofBySlug = {
     ]
   },
   "agency-overflow": {
-    eyebrow: "Agency proof",
-    heading: "Proof of production support for overloaded web and SEO teams",
-    intro: "Agency overflow is most useful when someone can take a scoped task and turn it into shipped website work.",
+    eyebrow: "Implementation examples",
+    heading: "Deliverables your reviewer can inspect",
+    intro: "These work notes show concrete implementation output and its review status, so you can judge the fit for your next ticket.",
     items: [
       {
-        label: "SEO production",
-        copy: "Implemented audit notes, metadata, headings, schema, redirects, internal links, and crawl cleanup when strategy was already defined."
+        label: "Reusable WordPress blocks",
+        href: "/fix-notes/rebuilt-wordpress-site-from-crawl-into-reusable-blocks/",
+        copy: "Imported content was moved into editable WordPress sections instead of scattered, hardcoded layouts. The work note records the content model and checks."
       },
       {
-        label: "Client-site cleanup",
-        copy: "Handled WordPress edits, landing pages, tracking QA, performance cleanup, ecommerce fixes, and recurring production tasks."
-      },
-      {
-        label: "Low-drama handoff",
-        copy: "Worked from URLs, screenshots, spreadsheets, priority lists, CMS access, and task notes without requiring a large agency process."
+        label: "An article prepared for review",
+        href: "/fix-notes/prepared-supplied-article-with-seo-fields-for-review/",
+        copy: "The supplied article, search title, description, and route were implemented for review. The note keeps that handoff distinct from a verified publication."
       }
     ]
   },
@@ -358,13 +359,27 @@ export const skillProofBySlug = {
     ]
   },
   "wordpress-plugin-development": {
-    eyebrow: "Plugin proof",
-    heading: "Proof of WordPress plugin and custom functionality work",
-    intro: "Plugin work is strongest when it solves a site-specific problem without piling on unnecessary dependencies.",
+    eyebrow: "",
+    heading: "Custom WordPress plugins built for real problems",
+    intro: "Some WordPress features need their own small plugin instead of another theme edit. My work has included form-to-CRM connectors, compatibility layers for existing shortcodes, performance controls, and WordPress admin tools that keep business logic separate from presentation.",
+    subsections: true,
     items: [
-      { label: "Custom functionality", copy: "Built custom WordPress functionality, admin workflows, hooks, and integrations when a plugin-only stack was not enough." },
-      { label: "Debugging", copy: "Worked through plugin conflicts, PHP errors, form behavior, API handoffs, and admin-side failures." },
-      { label: "Integration fit", copy: "Connected plugin work to APIs, webhooks, tracking, automation, and technical SEO implementation." }
+      {
+        label: "Form submissions delivered through a queue",
+        copy: "Built a PHP plugin that receives saved Fluent Forms submissions, maps fields to an external CRM, and queues delivery for WordPress's scheduler. The admin settings support separate form mappings, credentials, and a recorded delivery outcome. A live submission was accepted by the receiving API."
+      },
+      {
+        label: "Gravity Forms connected to an external lead system",
+        copy: "Built a connector with field mapping, customer lookup, duplicate-submission protection, entry-level diagnostics, and API error handling. Testing exposed an existing-customer response that required a safer lookup path; a later form submission created a lead successfully."
+      },
+      {
+        label: "Old shortcodes, new form system",
+        copy: "Built a compatibility plugin that keeps legacy shortcode calls working while rendering a newer embedded form. Existing WordPress pages did not need their saved shortcode content rewritten, and the embedded output received responsive styling."
+      },
+      {
+        label: "Performance controls and static caching",
+        copy: "Built a must-use plugin to control critical CSS, script timing, image loading, and static-cache regeneration. The cache can purge affected URLs after content changes and rebuild pages in batches. One production rebuild completed 278 URLs without failures."
+      }
     ]
   },
   "wordpress-theme-development": {
@@ -471,13 +486,15 @@ export const skillProofBySlug = {
 
 export const locationProofBySlug = {
   "freeport-il": {
-    eyebrow: "Freeport-area proof",
-    heading: "Proof for local WordPress, SEO, tracking, and webmaster support near Freeport",
-    intro: "Freeport-area support is positioned around practical help for existing local sites that need fixes, updates, visibility, and lead-flow cleanup.",
+    eyebrow: "",
+    heading: "Local SEO changes I can make on the website",
+    intro: "For a Freeport business, local search work often starts on the pages you control. I can improve a service page's title and headings, connect related pages with useful internal links, correct redirect or canonical problems, add appropriate structured data, and check whether important pages can be crawled and indexed. If a quote form or call button is the main lead path, I can also verify that its tracking matches the action visitors actually take.",
+    subsections: true,
     items: [
-      { label: "Local site needs", copy: "Worked on local SEO, WordPress cleanup, forms, tracking, service pages, and recurring webmaster-style support." },
-      { label: "Regional content", copy: "Created local/service content across industries like plumbing, dental, mental health, water treatment, cleaning, electrical, and tourism-style businesses." },
-      { label: "Technical depth", copy: "Connected local support to WordPress themes, GA4/GTM, Cloudflare/DNS/SSL, page cleanup, and technical SEO implementation." }
+      {
+        label: "Service pages that connect search visits to inquiries",
+        copy: "A service page needs to make the business, service, and coverage area clear, then give visitors a working route to a call or quote. I can tighten the page structure, connect related services, repair broken links and redirects, and check the form or call-button tracking. The work addresses the website problems between finding the page and contacting the business."
+      }
     ]
   },
   "rockford-il": {
@@ -511,13 +528,15 @@ export const locationProofBySlug = {
     ]
   },
   "janesville-wi": {
-    eyebrow: "Janesville proof",
-    heading: "Proof for Janesville technical SEO, speed cleanup, agency overflow, and ecommerce",
-    intro: "Janesville-area support fits sites that need implementation depth: crawl cleanup, performance review, ecommerce structure, and production support.",
+    eyebrow: "",
+    heading: "Technical SEO and WordPress help for Janesville sites",
+    intro: "When a Janesville site has thin service pages, inconsistent internal links, crawl errors, slow templates, or unreliable form tracking, I can handle the website-side fixes. That can mean clarifying page headings, repairing internal navigation, implementing supplied schema recommendations, reducing script or image weight, or tracing a lead form that no longer records a conversion. The work is scoped to the affected pages and systems.",
+    subsections: true,
     items: [
-      { label: "Technical SEO", copy: "Implemented schema, internal links, crawl cleanup, page-role review, redirects, headings, and metadata." },
-      { label: "Performance", copy: "Diagnosed performance issues tied to scripts, plugins, images, caching, hosting, themes, and front-end code." },
-      { label: "Ecommerce", copy: "Worked on product/category page structure, product schema, tracking, Merchant Center-style issues, and catalog cleanup." }
+      {
+        label: "Fix the page and the path to a lead",
+        copy: "A slow service page, a broken mobile menu, or an untracked quote form can undermine an otherwise useful website. I work through the affected template, scripts, links, and form behavior so the repair addresses how visitors use the site. WordPress, front-end code, and measurement can be handled together when the same problem crosses those systems."
+      }
     ]
   },
   "dixon-il": {
@@ -573,13 +592,35 @@ export const locationProofBySlug = {
 };
 
 export function proofForService(slug) {
-  return serviceProofBySlug[slug];
+  const proof = serviceProofBySlug[slug];
+  if (slug === "site-speed-performance") return {
+    ...proof, heading: "Performance work you can inspect",
+    intro: updates.services[slug].sections["Performance proof"].replace(/^Performance work you can inspect /, ""),
+    items: [{label:"Shopify performance release note",copy:"Read the reported tests and release context.",href:"/fix-notes/turned-shopify-speed-audit-verified-theme-release/"}]
+  };
+  if (slug === "automation-internal-tools") return { ...proof, items: proof.items.map((item) => /80-90/.test(item.copy) ? {...item,copy:"Built reporting and audit workflows that collect repeatable inputs, compare results, and highlight items needing review."} : item) };
+  return proof;
 }
 
 export function proofForSkill(slug) {
-  return skillProofBySlug[slug];
+  const proof = skillProofBySlug[slug];
+  const patch = updates.skills[slug];
+  const evidence = patch?.links.filter((link) => link.href.startsWith("/fix-notes/"));
+  const authoredProof = {
+    "performance-engineering": ["Performance proof cards", "Performance work you can inspect"],
+    "shopify-plus-liquid": ["Shopify proof section", "Shopify work example"],
+    "wordpress-theme-development": ["Theme proof block", "WordPress build example"]
+  }[slug];
+  if (authoredProof) {
+    const [key, heading] = authoredProof;
+    return { ...proof, heading, intro: patch.copy[key].slice(heading.length + 1), items: evidence.map((link) => ({label:link.text,copy:"Read the full implementation and recorded checks.",href:link.href})) };
+  }
+  if (evidence?.length) return {...proof, items:[...(proof?.items || []), ...evidence.map((link) => ({label:link.text,copy:"Read the implementation, completed stage, and checks in the published work note.",href:link.href}))]};
+  return proof;
 }
 
 export function proofForLocation(slug) {
-  return locationProofBySlug[slug];
+  const proof = locationProofBySlug[slug];
+  const heading = updates.locations[slug]?.copy["Capability/proof section heading"];
+  return heading ? { ...proof, eyebrow:"Available support", heading } : proof;
 }

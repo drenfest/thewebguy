@@ -1,0 +1,84 @@
+{
+  "page": "/services/",
+  "sourceHash": "110c516f6c8924fc4defd408c136d9ff529bf44a12159cb4b9156a17c19372f2",
+  "capturedEvidence": "verification-evidence/p01-hero-catalog-anchor-v2/candidate-001/dom-390.html",
+  "capturedAt": "2026-10-14T13:14:26.539Z",
+  "extractedAt": "2026-10-14T13:21:44.497Z",
+  "purpose": "Contemporaneous pre-edit public rendered preservation reference for the queued guide-advice correction; not the forthcoming improvement baseline",
+  "heading": "Pick the broken thing that sounds closest",
+  "intro": "If the issue is visible, urgent, or hard to explain, these posts help name the problem and route it to the right kind of website fix.",
+  "cards": [
+    {
+      "title": "Fix My Broken Website: Safe Repair Order",
+      "copy": "When the site is already broken, the useful move is to protect the current state, reproduce the symptom, identify the affected business path, and fix the smallest verified cause.",
+      "label": "Broken website triage",
+      "href": "/blog/fix-my-broken-website/",
+      "linkText": "Read broken website triage",
+      "bullets": [
+        "Name the symptom before choosing a service",
+        "Collect URL, screenshot, device, and recent change details",
+        "Use the evidence to identify the responsible website layer"
+      ]
+    },
+    {
+      "title": "WordPress Broken Layout Fix: Mobile & Desktop",
+      "copy": "If a WordPress layout is broken on mobile or desktop, check CSS files, cache and minification, plugin or theme updates, page-builder spacing, responsive breakpoints, CDN behavior, mixed content, and recent template changes before editing blindly.",
+      "label": "Broken layouts",
+      "href": "/blog/broken-layouts-mobile-website-fixes/",
+      "linkText": "Read broken layouts",
+      "bullets": [
+        "Name the symptom before choosing a service",
+        "Collect URL, screenshot, device, and recent change details",
+        "Use the evidence to identify the responsible website layer"
+      ]
+    },
+    {
+      "title": "JavaScript Issues on Websites: Console & Broken Actions",
+      "copy": "JavaScript issues on websites leave clues: console errors, failed network requests, recent plugin or theme changes, cache/optimization conflicts, scripts blocked by CORS or CSP, and symptoms like dead buttons, broken menus, forms that hang, or widgets that never load.",
+      "label": "CSS and JavaScript",
+      "href": "/blog/css-javascript-errors-website-bugs/",
+      "linkText": "Read css and javascript",
+      "bullets": [
+        "Name the symptom before choosing a service",
+        "Collect URL, screenshot, device, and recent change details",
+        "Use the evidence to identify the responsible website layer"
+      ]
+    },
+    {
+      "title": "JavaScript Not Working? Website Troubleshooting",
+      "copy": "JavaScript issues usually show up when JavaScript is not working: broken menus, dead buttons, forms that never finish, widgets that fail to load, or features that work on one page and fail on another.",
+      "label": "JavaScript issues",
+      "href": "/blog/javascript-issues-website-troubleshooting/",
+      "linkText": "Read javascript issues",
+      "bullets": [
+        "Name the symptom before choosing a service",
+        "Collect URL, screenshot, device, and recent change details",
+        "Use the evidence to identify the responsible website layer"
+      ]
+    },
+    {
+      "title": "Forms and Modals Not Working: Where Website Leads Disappear",
+      "copy": "The form submits but nobody gets the lead, validation fails, a popup will not open, or the thank-you flow no longer tracks correctly.",
+      "label": "Forms and modals",
+      "href": "/blog/forms-modals-not-working/",
+      "linkText": "Read forms and modals",
+      "bullets": [
+        "Name the symptom before choosing a service",
+        "Collect URL, screenshot, device, and recent change details",
+        "Use the evidence to identify the responsible website layer"
+      ]
+    },
+    {
+      "title": "Embeds, Iframes, and Widgets Breaking Website Pages",
+      "copy": "Maps, videos, calendars, chat tools, CRM widgets, and iframes are useful until they break layout, slow the page, or fail on mobile.",
+      "label": "Embeds and iframes",
+      "href": "/blog/embeds-iframes-widgets-breaking-pages/",
+      "linkText": "Read embeds and iframes",
+      "bullets": [
+        "Name the symptom before choosing a service",
+        "Collect URL, screenshot, device, and recent change details",
+        "Use the evidence to identify the responsible website layer"
+      ]
+    }
+  ]
+}

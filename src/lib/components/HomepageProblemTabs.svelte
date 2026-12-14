@@ -1,13 +1,23 @@
 <script>
   import SectionHeading from "./SectionHeading.svelte";
 
-  let { items = [] } = $props();
+  let { items = [], showImages = true } = $props();
 
   let activeIndex = $state(0);
   const activeRoute = $derived(items[activeIndex] || items[0]);
 
   function selectRoute(index) {
     activeIndex = Number(index);
+  }
+
+  function handleRouteKey(event, index) {
+    const keys = ["ArrowDown", "ArrowRight", "ArrowUp", "ArrowLeft", "Home", "End"];
+    if (!keys.includes(event.key)) return;
+    event.preventDefault();
+    const next = event.key === "Home" ? 0 : event.key === "End" ? items.length - 1
+      : (index + (event.key === "ArrowDown" || event.key === "ArrowRight" ? 1 : -1) + items.length) % items.length;
+    selectRoute(next);
+    document.getElementById(`homepage-problem-tab-${next}`)?.focus();
   }
 </script>
 
@@ -41,6 +51,7 @@
             tabindex={activeIndex === index ? 0 : -1}
             class:active={activeIndex === index}
             onclick={() => selectRoute(index)}
+            onkeydown={(event) => handleRouteKey(event, index)}
           >
             <span>{String(index + 1).padStart(2, "0")}</span>
             <strong>{item.label}</strong>
@@ -76,9 +87,9 @@
             </div>
           </div>
 
-          <figure class="homepage-problem-media">
+          {#if showImages}<figure class="homepage-problem-media">
             <img src={activeRoute.image} alt={activeRoute.imageAlt} width="1200" height="675" loading="lazy" decoding="async" />
-          </figure>
+          </figure>{/if}
         </div>
       {/key}
     </div>

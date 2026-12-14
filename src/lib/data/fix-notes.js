@@ -1,4 +1,7 @@
+import { applyEditorialNote, updates } from "./editorial-updates.js";
+import contentDates from "./content-dates.json" with { type: "json" };
 import { additionalFixNotes } from "./additional-fix-notes.js";
+import { recentFixNotes } from "./recent-fix-notes.js";
 import { fixNoteBilling } from "./fix-note-billing.js";
 
 export const fixNotesDescription = "Anonymized work notes from cleanup, debugging, implementation, and support tasks, with historical billed amounts where verified.";
@@ -552,7 +555,7 @@ export const fixNotes = [
       "Staged the old-domain redirect plan without activating it prematurely",
       "Added supplied social links and verified the staged deployment"
     ],
-    resultSummary: "The migration was ready for the external DNS step, while the current domain and live traffic remained intact until the cutover could be completed safely.",
+    resultSummary: "The new-domain configuration and redirect plan were prepared while the existing hostname remained active. DNS cutover and final redirect checks were still pending.",
     whatToWatchNext: [
       "Whether DNS records are added exactly as documented",
       "Whether TLS certificates finish provisioning before redirect activation",
@@ -2287,7 +2290,7 @@ export const fixNotes = [
   }
 ];
 
-fixNotes.push(...additionalFixNotes);
+fixNotes.push(...additionalFixNotes, ...recentFixNotes);
 const serviceAliases = {
   "website-security-malware-cleanup": "security-hosting-reliability",
   "hosting-dns-support": "security-hosting-reliability"
@@ -2296,7 +2299,11 @@ for (const note of fixNotes) {
   note.billing = fixNoteBilling[note.slug] || null;
   note.serviceSlug = serviceAliases[note.serviceSlug] || note.serviceSlug;
   note.relatedServices = (note.relatedServices || []).map(slug => serviceAliases[slug] || slug);
-  if (note.billing && note.date !== "2026-10-21") note.lastUpdated = "2026-10-21";
+  if (note.billing && note.date < "2026-10-21") note.lastUpdated = "2026-10-21";
+  // The dated content registry owns publication/update events, rather than
+  // inferring a content revision from the historical client-work date.
+  const recorded = contentDates[`/fix-notes/${note.slug}/`];
+  if (recorded?.updated && recorded.updated > note.date) note.lastUpdated = recorded.updated;
 }
 
 function slugify(value = "") {
@@ -2415,6 +2422,17 @@ function fixNoteMatchDetails(note, service = {}) {
     matchedTags,
     score: relationshipScore + troubleshootingIntentScore + (matchedTags.length * 4) + Math.min(contextOverlap, 8)
   };
+}
+
+fixNotes.forEach(applyEditorialNote);
+for (const category of fixNoteCategoryDefinitions) {
+  const headings = {"ai-website-cleanup":"Recent AI website cleanup notes", "api-integrations":"Recent API integration notes", "automation-internal-tools":"Recent automation and internal tools notes", "ecommerce-support":"Recent ecommerce support notes", "landing-pages":"Recent landing page notes", "page-speed":"Recent page speed notes", "production-debugging":"Recent production debugging notes", "security-hosting":"Recent security and hosting notes", "technical-seo":"Recent technical SEO notes", "tracking-analytics":"Recent tracking and analytics notes", "website-fixes":"Recent website repair notes", "wordpress-support":"Recent WordPress support notes"};
+  category.heading = headings[category.slug];
+  const patch = updates.noteCategories[category.slug];
+  if (patch?.copy["Hero introduction"]) category.description = patch.copy["Hero introduction"];
+  if (patch?.title) category.metaTitle = patch.title;
+  if (patch?.meta) category.metaDescription = patch.meta;
+  if (patch?.h1) category.h1 = patch.h1;
 }
 
 export const sortedFixNotes = [...fixNotes].sort(sortByNewest);

@@ -8,7 +8,7 @@
   import { aiDevelopmentHub as hub, aiDevelopmentCards, aiWorkflow, aiHubFaqs } from "$lib/data/ai-development.js";
   import { breadcrumbSchema, faqSchema, serviceSchema, schemaList } from "$lib/data/schema.js";
 
-  const breadcrumbs = [{ label: "Home", href: "/" }, { label: "AI Development Oversight" }];
+  const breadcrumbs = [{ label: "Home", href: "/" }, { label: "AI Code Review & Cleanup" }];
   const problems = [
     ["One fact. Three copies.", "A service record, setting, or business rule gets copied into a new file instead of using the existing source. Later changes reach only one copy."],
     ["Patterns drift between prompts", "A new component repeats an existing one. Similar features use different conventions. The next change becomes harder to make safely."],
@@ -38,7 +38,7 @@
     </figure>{/snippet}
   </Hero>
   <Breadcrumbs items={breadcrumbs} />
-  <nav class="ai-page-nav" aria-label="AI oversight page contents">
+  <nav class="ai-page-nav" aria-label="AI code review and cleanup page contents">
     <span>Explore</span>
     <a href="#choose-service">Find your service</a>
     <a href="#how-it-works">How it works</a>
@@ -93,7 +93,7 @@
     <figure class="ai-context-visual">
     <img src="/images/ai-services/canonical-data.svg" width="560" height="440" alt="One source of truth feeding three pages, with validation and a human review point." loading="lazy" />
     <figcaption>Illustrative structure: keep data in one place, then check how it is used.<br />
-    <a class="ai-text-link" href="/ai-development-oversight/ai-development-guardrails/">Explore Development Guardrails ↗</a>
+    <a class="ai-text-link" href="/ai-development-oversight/ai-development-guardrails/">Explore AI Code Quality Checks ↗</a>
     </figcaption>
     </figure>
     </div>
@@ -140,12 +140,12 @@
     </details>{/each}</div>
     </section>
   <div id="get-quote">
-    <CtaBand heading="A second set of eyes. A clearer next step." copy="Share the goal and current state. I will confirm fit and propose a scope. The quote is free; hands-on engineering starts after approval." label="Get an AI Review Quote" secondaryLabel="See AI Code Review" secondaryHref="/ai-development-oversight/ai-code-review/" />
+    <CtaBand heading="A second set of eyes. A clearer next step." copy="Share the goal and current state. I will confirm fit and propose a scope. The quote is free; hands-on engineering starts after approval." label="Get an AI Review Quote" sourceTitle={hub.h1} secondaryLabel="See AI Code Review" secondaryHref="/ai-development-oversight/ai-code-review/" />
     </div>
   <section class="section ai-contained ai-faq-layout" id="questions">
     <div class="ai-section-intro">
     <p class="eyebrow">Before you start</p>
-    <h2>Questions about AI oversight</h2>
+    <h2>Questions about AI code review and cleanup</h2>
     <p>Find the right starting point without committing to an ongoing engagement.</p>
     </div>
     <FaqList items={aiHubFaqs} askQuestion={false} />

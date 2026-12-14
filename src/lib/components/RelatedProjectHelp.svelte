@@ -49,7 +49,7 @@
       <div class="section-heading">
         <p class="eyebrow">{eyebrow}</p>
         <h2>{heading}</h2>
-        <p>{intro}</p>
+        {#if intro}<p>{intro}</p>{/if}
       </div>
 
       <div class="related-project-help__controls" aria-label="Related help carousel controls">

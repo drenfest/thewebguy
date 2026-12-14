@@ -1,0 +1,61 @@
+{
+  "page": "/services/",
+  "sections": [
+    {
+      "section": "Focused specialist summaries",
+      "changeId": "p01-specialist-card-filler"
+    },
+    {
+      "section": "Hero catalog action",
+      "changeId": "p01-hero-catalog-anchor-v2"
+    },
+    {
+      "section": "Shared troubleshooting-guide instructions",
+      "changeId": "p01-guide-advice-once-v5"
+    },
+    {
+      "section": "Complementary service routing",
+      "changeId": "p01-routing-panel-roles"
+    }
+  ],
+  "discovery": "verification/pages/p01-discovery.md",
+  "interactionProfile": {
+    "searchQuery": "Website Services",
+    "expectedSearchPath": "/services/",
+    "questionContext": "services_hub_no_question_form"
+  },
+  "retainedSections": [
+    "Branded hero and quote path",
+    "AI development review route",
+    "Core service summaries and keyboard-sortable comparison table",
+    "Existing work evidence",
+    "Grouped specialist services",
+    "Symptom guides and implementation handoffs",
+    "Contextual and topical service navigation",
+    "Agency and business-owner guidance",
+    "Quote band and ecommerce platform coverage",
+    "Site navigation, local search and footer"
+  ],
+  "wholePageReviewQuestions": [
+    "Can a visitor choose repair, build, implementation, review or ongoing support using the specific current service summaries and routes, without inventing artificial distinctions or requiring those exact group labels?",
+    "Do the preserved primary chooser, complementary tracking/agency panel, shared troubleshooting advice and symptom routes have clear useful jobs within the entire service-selection page?",
+    "Are the grouped specialist services sufficiently exposed while their distinct descriptions, useful topic labels and all original destinations survive?",
+    "Do core summaries, the keyboard-sortable comparison table, existing proof, audience guidance, platform coverage and working quote paths support clear selection without generic repetition or unsupported commitments?",
+    "Do all four accepted changes work together at 360,390,768 and1440 while retaining TheWebGuy brand, readable content, meaningful keyboard interaction and appropriate navigation hierarchy?",
+    "Are the recorded implementation tests and explicit verified completed-data transport event correctly scoped, with no unsupported claim of transport completion, full WCAG, real inbox delivery, field speed, ranking or conversion lift?"
+  ],
+  "policy": "Retention is provisional until whole-page review. It is not a claim that every historical recommendation was implemented. A concrete remaining defect requires a fresh pre-edit baseline and targeted acceptance contract. Completion requires executed page checks, actual independent ALL GOOD and the post-completion suite. No release or field outcome is claimed.",
+  "supplementalInteractionCheck": {
+    "evidence": "verification-evidence/page-interactions/p01/2026-10-14T16-43-33.504Z",
+    "sourceHash": "725418422dc3bbc1862f95ac288d014fdb664e4bb2cbd3c29cd2496bafccf290",
+    "resultHash": "8211c6d91ddfb507b297c0e32af21c500898a5366373e5d406dcae8e16bbe576",
+    "filesHash": "f46fbd8ca06b4c74a6187e981ccef6b16d4543b6d2e3ebd6efe5bf1d041149a2",
+    "scope": "Current desktop/mobile navigation, expanded-state overflow, local search and runtime safety; absent question form NOT APPLICABLE",
+    "executedChecks": 30
+  },
+  "continuationReview": {
+    "source": "verification-evidence/reviews/p01-continuation/reviewer-response.md",
+    "messageId": "2c47c902-6aa3-43f0-81f0-a1ab4899031b",
+    "decision": "Three concrete remaining corrections; no whole-page approval"
+  }
+}

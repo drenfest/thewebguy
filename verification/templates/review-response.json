@@ -1,0 +1,17 @@
+{
+  "decision": "REVIEW REQUIRED",
+  "packetHash": "COPY_EXACT_PACKET_HASH_FROM_RESULT_JSON",
+  "reviewer": "Independent ChatGPT review conversation or human reviewer",
+  "reviewedAt": "",
+  "evidenceSource": "Conversation URL/message reference or recorded human approval",
+  "rawResponse": "Preserve the actual independent response verbatim; do not generate an approval yourself.",
+  "dimensions": {
+    "hierarchy": "REVIEW REQUIRED",
+    "readability": "REVIEW REQUIRED",
+    "brand": "REVIEW REQUIRED",
+    "content": "REVIEW REQUIRED",
+    "evidenceAccuracy": "REVIEW REQUIRED",
+    "keyboardAndFocus": "REVIEW REQUIRED",
+    "pageContext": "REVIEW REQUIRED"
+  }
+}

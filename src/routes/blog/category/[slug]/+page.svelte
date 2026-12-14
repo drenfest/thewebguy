@@ -1,4 +1,6 @@
 <script>
+  import { updates, linkedCopy } from "$lib/data/editorial-updates.js";
+  import InternalLinkCopy from "$lib/components/InternalLinkCopy.svelte";
   import Seo from "$lib/components/Seo.svelte";
   import Breadcrumbs from "$lib/components/Breadcrumbs.svelte";
   import SectionHeading from "$lib/components/SectionHeading.svelte";
@@ -10,6 +12,7 @@
 
   let { data } = $props();
   const category = $derived(data.category);
+  const editorial = $derived(updates.collections[`/blog/category/${category.slug}/`]);
   const categoryPath = $derived(blogCategoryUrl(category.slug));
   const breadcrumbs = $derived([
     { label: "Home", href: "/", title: "View The Web Guy homepage" },
@@ -36,7 +39,9 @@
   const summaryItems = $derived(sortedPosts.map((post) => ({
     label: post.problemType || "Blog",
     title: post.title.replace(" | The Web Guy", ""),
-    copy: post.summary,
+    copy: category.slug === "seo-pages-ai" && post.slug === "ai-built-website-not-ready-to-launch"
+      ? "Check routing, forms, tracking, accessibility and the other production details before sending visitors to an AI-built site."
+      : post.summary,
     href: blogUrl(post.slug),
     linkLabel: "Read article"
   })));
@@ -48,12 +53,13 @@
   schema={seoSchema}
 />
 
-<main>
+<main class="blog-category-discovery">
   <section class="section blog-taxonomy-hero section-effect section-effect--grid section-effect--low">
     <div class="blog-taxonomy-hero__inner">
       <p class="eyebrow">Blog category</p>
       <h1>{category.label}</h1>
       <p>{category.description}</p>
+      <p class="blog-category-actions"><a class="text-link" href="#category-articles">Browse {sortedPosts.length} {sortedPosts.length === 1 ? "article" : "articles"} ↓</a> <a class="text-link" href="/blog/#topics">All blog topics</a></p>
       {#if featuredTags.length}
         <div class="blog-taxonomy-chip-row" aria-label={`${category.label} featured tags`}>
           {#each featuredTags as tag}
@@ -66,18 +72,19 @@
 
   <Breadcrumbs items={breadcrumbs} />
 
-  <section class="section section-effect section-effect--signals section-effect--low">
+  <section id="category-articles" class="section section-effect section-effect--signals section-effect--low">
     <SectionHeading
       eyebrow="Articles"
       h2={`${category.label} troubleshooting posts`}
-      body="These posts are grouped here because they solve closely related website problems and implementation questions."
     />
+    <InternalLinkCopy paragraphs={[linkedCopy(Object.values(editorial?.copy || {})[0] || "", editorial?.links || [])]} />
     <SummaryLinkGrid items={summaryItems} className="summary-link-grid summary-link-grid--compact" />
   </section>
 
   <CtaBand
-    heading={`Need help with ${category.label.toLowerCase()} work?`}
-    copy="Send the URL, the symptom, what should happen instead, and any recent changes."
+    heading={editorial?.copy["Final quote-section heading."] || (category.slug === "seo-pages-ai" ? "Have an audit or page ready to implement?" : "Need help with this on your website?")}
+    copy={category.slug === "seo-pages-ai" ? "Send the affected URL, the audit finding or page goal, and what needs to be ready for launch." : "Send the URL, the symptom, what should happen instead, and any recent changes."}
+    sourceTitle={category.label}
     label="Get a Free Quote"
     secondaryLabel="View Blog"
     secondaryHref="/blog/"

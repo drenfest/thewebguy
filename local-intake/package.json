@@ -1,0 +1,8 @@
+{
+  "name": "thewebguy-intake",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.13" },
+  "scripts": { "start": "node src/server.mjs", "mcp": "node src/stdio.mjs", "test": "node --test test/*.test.mjs" }
+}

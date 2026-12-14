@@ -4,7 +4,9 @@ import { fileURLToPath } from "node:url";
 
 const projectRoot = fileURLToPath(new URL(".", import.meta.url));
 
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
+  // Verification builds never read .env.local or production integration credentials.
+  ...(mode === "verification" ? { envDir: "tests/verification/environment" } : {}),
   plugins: [sveltekit()],
   server: {
     fs: {
@@ -26,4 +28,4 @@ export default defineConfig({
     legalComments: "none",
     treeShaking: true
   }
-});
+}));

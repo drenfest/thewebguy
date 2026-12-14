@@ -13,19 +13,39 @@
     "ping:indexnow": "node tools/ping-indexnow.mjs",
     "build": "npm run optimize:images && npm run generate:sitemap-lastmod && svelte-kit sync && vite build",
     "preview": "vite preview --host 127.0.0.1",
-    "check": "npm run generate:sitemap-lastmod && svelte-kit sync && svelte-check --tsconfig ./jsconfig.json"
+    "check": "npm run generate:sitemap-lastmod && svelte-kit sync && svelte-check --tsconfig ./jsconfig.json",
+    "verify:build": "node verification/versioned/runner.mjs build",
+    "verify:baseline": "node verification/versioned/runner.mjs baseline",
+    "verify:change": "node verification/versioned/runner.mjs verify",
+    "verify:review": "node verification/versioned/runner.mjs review",
+    "verify:page": "node verification/versioned/runner.mjs page",
+    "verify:page-review": "node verification/versioned/runner.mjs page-review",
+    "verify:audit": "node verification/versioned/runner.mjs audit",
+    "verify:withdraw": "node verification/versioned/runner.mjs withdraw",
+    "verify:status": "node verification/versioned/runner.mjs status",
+    "test:verification": "node --test tests/verification/*.test.mjs",
+    "test:verification:fixtures": "node --test verification/versioned-runner.test.mjs"
   },
   "dependencies": {
     "@sveltejs/adapter-node": "^5.5.4",
     "@sveltejs/kit": "^2.65.0",
     "@sveltejs/vite-plugin-svelte": "^5.1.0",
+    "better-auth": "^1.7.7",
     "pdf-lib": "^1.17.1",
+    "pg": "^8.23.1",
     "sharp": "^0.35.1",
     "svelte": "^5.33.14",
     "vite": "^6.3.5"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.13.0",
+    "@playwright/test": "^1.64.0",
     "@types/node": "^25.9.2",
+    "@types/pg": "^8.23.1",
+    "chrome-launcher": "^1.2.2",
+    "lighthouse": "^13.5.0",
+    "pixelmatch": "^8.0.0",
+    "pngjs": "^7.0.0",
     "svelte-check": "^4.2.1"
   },
   "overrides": {

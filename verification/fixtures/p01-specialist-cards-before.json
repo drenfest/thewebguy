@@ -1,0 +1,217 @@
+{
+  "purpose": "Contemporaneous pre-edit rendered-card preservation reference, not an improvement baseline",
+  "evidence": "verification-evidence/audits/-services-/2026-10-14T09-07-42.631Z/dom-390.html",
+  "sourceHash": "d022a6b72bed66d7e3aebf39295772d639e72e9a2c287489e11a0d106e3746b1",
+  "scope": "main > section:has(.summary-link-grid--compact):has(.section-heading + .section-heading)",
+  "cards": [
+    {
+      "title": "WordPress Help",
+      "copy": "Get practical developer help for an existing WordPress site, from one unclear problem to a defined change.",
+      "label": "WordPress problems and updates",
+      "href": "/services/wordpress-help/",
+      "linkText": "View WordPress Help",
+      "topic": "WordPress support"
+    },
+    {
+      "title": "WordPress Website Support",
+      "copy": "Keep website changes moving with scoped help for pages, plugins, forms, and the surrounding setup.",
+      "label": "WordPress problems and updates",
+      "href": "/services/wordpress-website-support/",
+      "linkText": "View WordPress Website Support",
+      "topic": "WordPress support"
+    },
+    {
+      "title": "WordPress Maintenance Help",
+      "copy": "Scope routine updates, checks, and follow-up work around the parts of your site that matter.",
+      "label": "WordPress problems and updates",
+      "href": "/services/wordpress-maintenance/",
+      "linkText": "View WordPress Maintenance",
+      "topic": "WordPress support"
+    },
+    {
+      "title": "WordPress Troubleshooting for Problems You Can’t Pin Down",
+      "copy": "Investigate uncertain WordPress errors and repair the confirmed behavior with relevant retesting.",
+      "label": "WordPress problems and updates",
+      "href": "/services/wordpress-troubleshooting/",
+      "linkText": "View Diagnose the problem before changing more things",
+      "topic": "WordPress support"
+    },
+    {
+      "title": "Fix WordPress Issues",
+      "copy": "Address one specific WordPress problem with a clear expected result and an agreed repair scope.",
+      "label": "WordPress problems and updates",
+      "href": "/services/fix-wordpress-issue/",
+      "linkText": "View Fix WordPress Issue",
+      "topic": "WordPress support"
+    },
+    {
+      "title": "Fix a Broken WordPress Site",
+      "copy": "Investigate a site that is failing to load or function, with recovery and rollback considered before changes.",
+      "label": "WordPress problems and updates",
+      "href": "/services/fix-broken-wordpress-site/",
+      "linkText": "View Broken WordPress Site",
+      "topic": "WordPress support"
+    },
+    {
+      "title": "WordPress Emergency Support",
+      "copy": "Request help with a live-site failure and explain the impact, timing, and access available.",
+      "label": "WordPress problems and updates",
+      "href": "/services/wordpress-emergency-support/",
+      "linkText": "View WordPress Emergency Support",
+      "topic": "WordPress support"
+    },
+    {
+      "title": "WordPress White Screen of Death Fix Help",
+      "copy": "Investigate blank pages, critical errors, and failures that can prevent access to WordPress.",
+      "label": "WordPress problems and updates",
+      "href": "/services/wordpress-white-screen-of-death-fix/",
+      "linkText": "View White Screen Fix",
+      "topic": "WordPress support"
+    },
+    {
+      "title": "Contact Form Not Working in WordPress?",
+      "copy": "Troubleshoot missing form emails, stuck submissions, CAPTCHA failures, and incomplete lead handoffs.",
+      "label": "WordPress problems and updates",
+      "href": "/services/contact-form-not-working-wordpress/",
+      "linkText": "View WordPress form troubleshooting",
+      "topic": "WordPress support"
+    },
+    {
+      "title": "Elementor Layout Broken? WordPress Help",
+      "copy": "Fix affected Elementor layouts, responsive behavior, spacing, or content that disappears on the public page.",
+      "label": "WordPress problems and updates",
+      "href": "/services/elementor-layout-broken/",
+      "linkText": "View Elementor Layout Help",
+      "topic": "WordPress support"
+    },
+    {
+      "title": "Fix WordPress Plugin Conflicts Without Breaking Your Site",
+      "copy": "Isolate an interaction between plugins, themes, scripts, or caching before choosing the repair.",
+      "label": "WordPress problems and updates",
+      "href": "/services/wordpress-plugin-conflict-help/",
+      "linkText": "View Plugin Conflict Help",
+      "topic": "WordPress support"
+    },
+    {
+      "title": "WordPress Developer for Small Tasks",
+      "copy": "Get a defined WordPress change handled without turning it into a full redesign.",
+      "label": "WordPress problems and updates",
+      "href": "/services/wordpress-developer-for-small-tasks/",
+      "linkText": "View Small WordPress Tasks",
+      "topic": "WordPress support"
+    },
+    {
+      "title": "Hourly WordPress Developer",
+      "copy": "Scope developer time for a task list, investigation, or changes that need hands-on implementation.",
+      "label": "WordPress problems and updates",
+      "href": "/services/hourly-wordpress-developer/",
+      "linkText": "View Hourly WordPress Developer",
+      "topic": "WordPress support"
+    },
+    {
+      "title": "WooCommerce Checkout Error Fix Help",
+      "copy": "Trace checkout errors and test the agreed repair against the affected purchase path.",
+      "label": "Agency and ecommerce support",
+      "href": "/services/woocommerce-checkout-error-fix/",
+      "linkText": "View WooCommerce Checkout Fix",
+      "topic": "Ecommerce support"
+    },
+    {
+      "title": "Agency Overflow Developer",
+      "copy": "Add implementation capacity for an agency backlog with clear ownership, handoff, and review expectations.",
+      "label": "Agency and ecommerce support",
+      "href": "/services/agency-overflow-developer/",
+      "linkText": "View Agency Overflow Developer",
+      "topic": "Agency support"
+    },
+    {
+      "title": "White Label WordPress Development and Support",
+      "copy": "Arrange behind-the-scenes WordPress implementation within your agency’s agreed communication and delivery process.",
+      "label": "Agency and ecommerce support",
+      "href": "/services/white-label-wordpress-support/",
+      "linkText": "View White Label WordPress Development",
+      "topic": "Agency support"
+    },
+    {
+      "title": "Website Maintenance for Agencies",
+      "copy": "Organize recurring website checks and maintenance across an agreed client-site scope.",
+      "label": "Agency and ecommerce support",
+      "href": "/services/website-maintenance-for-agencies/",
+      "linkText": "View Agency Website Maintenance",
+      "topic": "Agency support"
+    },
+    {
+      "title": "Website Support for Agencies",
+      "copy": "Turn client requests into scoped technical work with useful status updates and a reviewable handoff.",
+      "label": "Agency and ecommerce support",
+      "href": "/services/website-support-for-agencies/",
+      "linkText": "View Website Support for Agencies",
+      "topic": "Agency support"
+    },
+    {
+      "title": "Shopify Liquid Support",
+      "copy": "Implement targeted Shopify theme and Liquid changes without treating the storefront as a complete rebuild.",
+      "label": "Agency and ecommerce support",
+      "href": "/services/shopify-liquid-support/",
+      "linkText": "View Shopify Liquid Support",
+      "topic": "Ecommerce support"
+    },
+    {
+      "title": "WooCommerce Support",
+      "copy": "Get scoped help with WooCommerce store behavior, extensions, product presentation, and operational changes.",
+      "label": "Agency and ecommerce support",
+      "href": "/services/woocommerce-support/",
+      "linkText": "View WooCommerce Support",
+      "topic": "Ecommerce support"
+    },
+    {
+      "title": "SEO Audit Implementation",
+      "copy": "Turn audit recommendations into verified website changes with clear priorities and implementation notes.",
+      "label": "SEO, tracking, and connected systems",
+      "href": "/services/seo-audit-implementation/",
+      "linkText": "View SEO Audit Implementation",
+      "topic": "Technical SEO"
+    },
+    {
+      "title": "SEO Developer for Technical SEO and Ranking Support",
+      "copy": "Implement the code, template, and crawl-related changes behind a technical SEO plan.",
+      "label": "SEO, tracking, and connected systems",
+      "href": "/services/technical-seo-developer/",
+      "linkText": "View Technical SEO Developer",
+      "topic": "Technical SEO"
+    },
+    {
+      "title": "Schema Implementation Service",
+      "copy": "Schema Implementation help for structured data recommendations that need to be added, cleaned up, or validated. Start with the URL, the symptom, what should happen instead, and any recent changes that may have triggered it.",
+      "label": "SEO, tracking, and connected systems",
+      "href": "/services/schema-implementation-service/",
+      "linkText": "View Schema Implementation",
+      "topic": "Technical SEO"
+    },
+    {
+      "title": "Website Integrations Not Working as Expected?",
+      "copy": "Trace failed website connections, missing fields, rejected webhooks, and duplicate records.",
+      "label": "SEO, tracking, and connected systems",
+      "href": "/services/website-integration-help/",
+      "linkText": "View Repair existing website connections",
+      "topic": "API and integration support"
+    },
+    {
+      "title": "GA4 and GTM Setup Help",
+      "copy": "Set up agreed measurement events and check that the implementation reflects the intended website actions.",
+      "label": "SEO, tracking, and connected systems",
+      "href": "/services/ga4-gtm-setup-help/",
+      "linkText": "View GA4 / GTM Setup Help",
+      "topic": "Analytics and tracking"
+    },
+    {
+      "title": "Conversion Tracking Troubleshooting",
+      "copy": "Troubleshooting for conversion tracking that does not match reality: missing GA4 events, duplicate GTM tags, broken Google Ads conversions, unreliable pixels, ecommerce mismatches, forms that submit without events, and reports nobody trusts.",
+      "label": "SEO, tracking, and connected systems",
+      "href": "/services/conversion-tracking-troubleshooting/",
+      "linkText": "View Conversion Tracking Troubleshooting",
+      "topic": "Analytics and tracking"
+    }
+  ],
+  "genericLines": 52
+}
