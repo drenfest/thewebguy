@@ -8,6 +8,7 @@ Disallow: /api/
 # AI and LLM discovery:
 # ${absoluteUrl("/llms.txt")}
 # ${absoluteUrl("/llms-full.txt")}
+# ${absoluteUrl("/server.json")}
 
 Sitemap: ${absoluteUrl("/sitemap.xml")}
 `, {

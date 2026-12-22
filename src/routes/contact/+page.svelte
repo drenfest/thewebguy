@@ -17,6 +17,7 @@
   import { contactState } from "$lib/state/contact-state.svelte.js";
   import { aiDevelopmentHub, aiDevelopmentPages, aiDevelopmentUrl, aiDevelopmentRedirects } from "$lib/data/ai-development.js";
   import { inquiryTool, registerWebMcpTools, waitForContactFormAge } from "$lib/webmcp.js";
+  import { quoteWorkTypes as workTypes } from "$lib/data/quote-options.js";
 
   let status = $state({ type: "idle", message: "" });
   let botTrap = $state("");
@@ -27,7 +28,6 @@
   let abandonTracked = false;
   let formElement = $state();
   let agentSubmitting = false;
-  const workTypes = ["One-time fix", "Small project", "One-time AI review", "Ongoing AI release review", "Ongoing monthly help", "Agency overflow"];
   const formLocked = $derived(status.type === "loading" || status.type === "success");
   const submitLabel = $derived(status.type === "loading" ? "Sending…" : status.type === "success" ? "Request Sent" : "Request My Free Quote");
   const hasSourceContext = $derived(Boolean(contactState.draft.sourcePagePath || contactState.draft.sourcePageTitle));

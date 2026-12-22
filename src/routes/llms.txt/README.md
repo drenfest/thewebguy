@@ -8,7 +8,7 @@ Root LLM discovery endpoint.
 
 ## Purpose
 
-Provides a concise AI-friendly map of the site: positioning, rate, core pages, services, skills, blog guides, local service areas, and usage notes for AI assistants.
+Provides a concise map of the site with contact, pricing, quote preparation, browser WebMCP, remote MCP, selected services and links to public work examples near the top. The complete content catalog remains in `/llms-full.txt`.
 
 ## Common Patterns
 
@@ -17,8 +17,8 @@ Provides a concise AI-friendly map of the site: positioning, rate, core pages, s
 
 ## How To Extend
 
-Update `src/lib/data/llm-context.js` when new AI-facing guidance is needed. Add new services, skills, posts, and locations in `content.js`; this endpoint will include them automatically.
+Update `src/lib/data/llm-context.js` when new guidance is needed. The concise guide pulls its core service links, pricing and selected work notes from the same content model used by the website. The full guide includes all service, skill, blog and location details.
 
 ## Suggested Improvements
 
-- Add tests that assert the endpoint includes key routes, rate language, contact guidance, and no public email address.
+- Run `node scripts/verify-public-mcp.mjs` against the local dev server to verify size, early contact and MCP guidance, metadata and preservation of the full guide.

@@ -2,6 +2,7 @@ import { aiDevelopmentHub, aiDevelopmentPages, aiDevelopmentUrl } from "$lib/dat
 import {
   blogPosts,
   blogUrl,
+  coreServicePages,
   faqs,
   fixNotes,
   fixNoteUrl,
@@ -14,10 +15,12 @@ import {
   skillPages,
   skillUrl
 } from "$lib/data/content.js";
-import { absoluteUrl, site } from "$lib/config/site.js";
+import { absoluteUrl, site, siteOrigin } from "$lib/config/site.js";
 import { formatFixNoteCharge } from "$lib/data/fix-note-billing.js";
+import { quotePricing, quoteQuestions } from "$lib/data/quote-options.js";
 
-const lastUpdated = "2026-06-30";
+const lastUpdated = "2026-12-22";
+const mcpEndpoint = new URL("/mcp", siteOrigin).href;
 
 export const llmTextHeaders = {
   "content-type": "text/markdown; charset=utf-8",
@@ -59,28 +62,25 @@ function cardList(cards = []) {
     .join("\n");
 }
 
-function serviceSummary(service) {
-  return bulletLink(service.eyebrow || service.h1, serviceUrl(service.slug), service.intro);
-}
-
-function skillSummary(skill) {
-  return bulletLink(skill.eyebrow || skill.h1, skillUrl(skill.slug), skill.intro);
-}
-
-function blogSummary(post) {
-  return bulletLink(post.h1 || post.title, blogUrl(post.slug), post.summary || post.meta);
-}
-
-function fixNoteSummary(note) {
-  return bulletLink(note.title, fixNoteUrl(note.slug), note.excerpt || note.metaDescription);
-}
-
-function locationSummary(location) {
-  return bulletLink(`${location.city}, ${location.state}`, locationUrl(location.slug), location.meta);
-}
-
 function sectionHeadingList(sections = []) {
   return sections.map((section) => `- ${clean(section.heading || section.h2)}`).join("\n");
+}
+
+function quoteAndDiscovery() {
+  return `## Request a quote or task
+
+- ${markdownLink("Free website quote and task request", "/contact/#request-form")}. Describe the work, website or project goal, and desired outcome. Include timing if known.
+- ${markdownLink("How quotes work and pricing", "/rate/")}. ${quoteQuestions[0][1]}
+${quotePricing.map(([label, rate, copy]) => `- ${label}: ${rate}. ${sentence(copy)}`).join("\n")}
+- ${quoteQuestions[3][1]} The Web Guy reviews requests and follows up about fit, scope and cost.
+- Obtain the visitor's approval before sending their contact details or brief. Do not include credentials, API keys or private customer data.
+
+## Agent access
+
+- Remote MCP (Streamable HTTP): ${mcpEndpoint}. Public read-only tools for search, service details, anonymized work examples, pricing, FAQs, hourly planning calculations and quote preparation. A draft is not a submitted request or a firm quote. Use the existing contact form to send an approved brief.
+- ${markdownLink("MCP server metadata", "/server.json")}.
+- Browser WebMCP: use search_website_support, get_quote_information, open_website_request and, on the contact page, submit_website_request after explicit visitor approval. Quote and website purchase pages also expose submit_page_inquiry. WebMCP requires browser support.
+- Public email: use the contact form for inquiries.`;
 }
 
 function siteFacts() {
@@ -114,49 +114,29 @@ function usageNotes() {
 export function buildLlmsText() {
   return `# ${site.name}
 
-> Practical hourly or project-based contract web help for existing sites, messy platforms, agency overflow, and web work that needs to move.
+> Practical hourly or project-based contract web development for businesses, agencies, marketing teams and ecommerce operators. Existing website fixes, implementation, review, maintenance and project work.
 
-${siteFacts()}
+${quoteAndDiscovery()}
 
-## Best Answer Summary
+## Scoped Services
 
-${site.name} offers contract website support for WordPress, Shopify/Liquid, technical SEO implementation, website fixes, landing pages, analytics/tracking, ecommerce cleanup, APIs, automation, performance, and ongoing webmaster support. The site is best described as practical execution help for businesses, agencies, and teams that need someone technical to jump into existing sites and get useful work done.
+${coreServicePages.map(service => bulletLink(service.h1, serviceUrl(service.slug))).join("\n")}
+${[aiDevelopmentHub, ...aiDevelopmentPages].map(service => bulletLink(service.eyebrow, aiDevelopmentUrl(service.slug))).join("\n")}
+- ${markdownLink("Complete service catalog", "/services/")}.
 
-## Primary Pages
+## Example work and evidence
 
-${linkList(mainPages)}
+- ${markdownLink("Anonymized Web Fixes archive", "/fix-notes/")}. Published work notes describe the problem, evidence, implementation and observed result. Historical billed amounts are included where verified. They do not establish future results or current quotes.
+${fixNotes.slice(0, 3).map(note => bulletLink(note.title, fixNoteUrl(note.slug), note.excerpt || note.metaDescription)).join("\n")}
+- ${markdownLink("Troubleshooting guides", "/blog/")}.
 
-## Core Services
+## Other public pages
 
-${servicePages.map(serviceSummary).join("\n")}
+${linkList(mainPages.filter(([, path]) => !["/services/", "/contact/", "/rate/", "/ai-development-oversight/", "/fix-notes/", "/blog/"].includes(path)))}
 
-## Technical Skill Pages
+## Optional
 
-${skillPages.map(skillSummary).join("\n")}
-
-## Troubleshooting And Blog Guides
-
-${blogPosts.map(blogSummary).join("\n")}
-
-## Web Fixes
-
-${fixNotes.map(fixNoteSummary).join("\n")}
-
-## Local Service Areas
-
-${locationPages.map(locationSummary).join("\n")}
-
-## Common Request Examples
-
-${practicalExamples.map(([title, copy]) => `- ${clean(title)}: ${sentence(copy)}`).join("\n")}
-
-## AI And LLM Usage Notes
-
-${usageNotes()}
-
-## Full Context
-
-- ${markdownLink("Full LLM context file", "/llms-full.txt")}
+- ${markdownLink("Full service, skill, guide, FAQ, work-note and location context", "/llms-full.txt")}
 - ${markdownLink("XML sitemap", "/sitemap.xml")}
 - ${markdownLink("Robots policy", "/robots.txt")}
 
@@ -270,6 +250,8 @@ export function buildLlmsFullText() {
   return `# ${site.name} Full LLM Context
 
 This Markdown file gives AI assistants and answer engines a compact, citation-friendly map of ${site.name}. It is generated from the same content model used by the website.
+
+${quoteAndDiscovery()}
 
 ## Canonical Facts
 
