@@ -5,6 +5,7 @@
   import Footer from "$lib/components/Footer.svelte";
   import GoogleAnalytics from "$lib/components/GoogleAnalytics.svelte";
   import SeasonalLightning from "$lib/components/SeasonalLightning.svelte";
+  import { getModelContext } from "$lib/webmcp.js";
   import "../app.css";
 
   let ExitIntentPromptComponent = $state(null);
@@ -13,6 +14,25 @@
   let TopologyBridgeComponent = $state(null);
   let { children } = $props();
   const isInformationalArticle = $derived(page.url.pathname.replace(/\/$/, "") === "/blog/topological-relevance-vector-seo");
+  const isPublicRoute = $derived(page.route.id === "/" || /^\/(?:services|ai-development-oversight|skills|locations|blog|fix-notes|sites-for-sale|about|rate|faq|contact|privacy|terms)(?:\/|$)/.test(page.route.id || ""));
+
+  $effect(() => {
+    if (!isPublicRoute) return;
+    const context = getModelContext();
+    if (typeof context?.registerTool !== "function") return;
+
+    let cancelled = false;
+    let unregister;
+    const registration = import("$lib/webmcp-site.js").then(({ registerSiteWebMcp }) => {
+      if (!cancelled) unregister = registerSiteWebMcp();
+    }).catch(error => console.warn("WebMCP site tools could not load", error));
+    context.waitForToolsUntil?.(registration);
+
+    return () => {
+      cancelled = true;
+      unregister?.();
+    };
+  });
 
   onMount(() => {
     let cancelled = false;

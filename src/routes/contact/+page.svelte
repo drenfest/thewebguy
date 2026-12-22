@@ -16,6 +16,7 @@
   import { breadcrumbSchema, schemaList } from "$lib/data/schema.js";
   import { contactState } from "$lib/state/contact-state.svelte.js";
   import { aiDevelopmentHub, aiDevelopmentPages, aiDevelopmentUrl, aiDevelopmentRedirects } from "$lib/data/ai-development.js";
+  import { inquiryTool, registerWebMcpTools, waitForContactFormAge } from "$lib/webmcp.js";
 
   let status = $state({ type: "idle", message: "" });
   let botTrap = $state("");
@@ -24,6 +25,9 @@
   let formStartedAt = 0;
   let submissionAttempted = false;
   let abandonTracked = false;
+  let formElement = $state();
+  let agentSubmitting = false;
+  const workTypes = ["One-time fix", "Small project", "One-time AI review", "Ongoing AI release review", "Ongoing monthly help", "Agency overflow"];
   const formLocked = $derived(status.type === "loading" || status.type === "success");
   const submitLabel = $derived(status.type === "loading" ? "Sending…" : status.type === "success" ? "Request Sent" : "Request My Free Quote");
   const hasSourceContext = $derived(Boolean(contactState.draft.sourcePagePath || contactState.draft.sourcePageTitle));
@@ -264,15 +268,51 @@
     window.addEventListener("pagehide", handlePageHide);
     window.addEventListener("hashchange", handleHashChange);
 
+    const unregisterTools = registerWebMcpTools([inquiryTool({
+      name: "submit_website_request",
+      description: "Send The Web Guy a free quote request, one-time website task, project brief or recurring support inquiry. The visitor must approve the details before sending. A submitted inquiry starts the quote discussion.",
+      additionalFields: {
+        company: { type: "string", description: "Company or agency name" },
+        service: { type: "string", description: "Closest service fit", enum: [...[aiDevelopmentHub, ...aiDevelopmentPages].map(service => service.eyebrow), ...servicePages.map(service => service.h1), "Not sure yet"] },
+        skill: { type: "string", description: "Relevant technical skill", enum: skillPages.map(skill => skill.eyebrow) },
+        location: { type: "string", description: "Relevant service location", enum: [...locationPages.map(location => `${location.city}, ${location.state}`), "Remote / not location-specific"] },
+        workType: { type: "string", description: "Type of engagement", enum: workTypes },
+        hours: { type: "string", description: "Approximate monthly hours for ongoing support" }
+      },
+      async execute(values, signal) {
+        if (formLocked || agentSubmitting) return { ok: false, message: "A request is already sending or has been submitted on this form." };
+        agentSubmitting = true;
+        try {
+          await waitForContactFormAge(formLoadedAt);
+          if (signal?.aborted) return { ok: false, message: "The request was cancelled." };
+          if (!formElement?.isConnected || formLocked) return { ok: false, message: "The request form is no longer available." };
+          const inferredService = inferServiceFromSource(contactState.draft.sourcePagePath);
+          const inferredSkill = inferSkillFromSource(contactState.draft.sourcePagePath);
+          const inferredLocation = inferLocationFromSource(contactState.draft.sourcePagePath);
+          values.service ||= inferredService?.contactLabel || inferredService?.h1 || "";
+          values.skill ||= inferredSkill?.eyebrow || "";
+          values.location ||= inferredLocation ? `${inferredLocation.city}, ${inferredLocation.state}` : "";
+          Object.assign(contactState.draft, values, { sourceCta: "webmcp_quote_request" });
+          await tick();
+          if (signal?.aborted) return { ok: false, message: "The request was cancelled." };
+          if (!formElement.reportValidity()) return { ok: false, message: "Please correct the highlighted contact form fields." };
+          return await submitRequest();
+        } finally {
+          agentSubmitting = false;
+        }
+      }
+    })]);
+
     return () => {
+      unregisterTools();
       window.removeEventListener("pagehide", handlePageHide);
       window.removeEventListener("hashchange", handleHashChange);
     };
   });
 
   async function submitRequest(event) {
-    event.preventDefault();
-    if (formLocked) return;
+    event?.preventDefault();
+    if (formLocked) return { ok: false, message: "A request is already sending or has been submitted on this form." };
 
     trackContactFormStart("submit");
     submissionAttempted = true;
@@ -297,7 +337,7 @@
       if (result.mode === "filtered") {
         // Preserve the honeypot response without recording a delivered inquiry.
         status = { type: "success", message: "Request received." };
-        return;
+        return { ok: false, message: "Delivery could not be confirmed." };
       }
       if (!result.ok || !["gmail-api-email", "smtp-email"].includes(result.mode)) {
         throw new Error("Delivery could not be confirmed. Please try again.");
@@ -310,6 +350,7 @@
       trackContactEvent("contact_form_success", { ...trackingPayload, response_status: responseStatus, ...journeySnapshot() });
       trackEvent("generate_lead", { ...trackingPayload, response_status: responseStatus, ...journeySnapshot() });
       status = { type: "success", message: "Your request was submitted. Thank you for sharing the details. I will review the request and follow up about the next step." };
+      return { ok: true, message: status.message };
     } catch (error) {
       trackEvent("contact_form_error", {
         ...trackingPayload,
@@ -324,6 +365,7 @@
         ...journeySnapshot()
       });
       status = { type: "error", message: error.message || "Your request could not be submitted. Your details are still here. Please try again." };
+      return { ok: false, message: status.message };
     }
   }
 </script>
@@ -371,7 +413,7 @@
         </div>
       </div>
 
-      <form id="request-form" class="contact-form contact-form--tight" onsubmit={submitRequest} onfocusin={handleContactFormFocus} oninput={handleContactFormInput}>
+      <form id="request-form" class="contact-form contact-form--tight" bind:this={formElement} onsubmit={submitRequest} onfocusin={handleContactFormFocus} oninput={handleContactFormInput}>
         {#if hasSourceContext}
           <div class="source-context-note">
             <span>Starting point</span>
@@ -420,12 +462,7 @@
             <label>One-time or ongoing?
               <select bind:value={contactState.draft.workType} name="workType" onchange={() => trackContactSelect("work_type", contactState.draft.workType)}>
                 <option value="">Choose one</option>
-                <option>One-time fix</option>
-                <option>Small project</option>
-                <option>One-time AI review</option>
-                <option>Ongoing AI release review</option>
-                <option>Ongoing monthly help</option>
-                <option>Agency overflow</option>
+                {#each workTypes as workType}<option>{workType}</option>{/each}
               </select>
             </label>
             <label class="optional-wide">Approximate monthly hours<input bind:value={contactState.draft.hours} name="hours" type="text" placeholder="Not sure, 5-10, 10-20, as needed" /></label>

@@ -2,8 +2,8 @@ import net from "node:net";
 import tls from "node:tls";
 import { json } from "@sveltejs/kit";
 import { env } from "$env/dynamic/private";
+import { MIN_CONTACT_FORM_AGE_MS } from "$lib/contact-context.js";
 
-const MIN_FORM_AGE_MS = 2500;
 const MAX_FORM_AGE_MS = 12 * 60 * 60 * 1000;
 const RATE_WINDOW_MS = 60 * 60 * 1000;
 const MAX_REQUESTS_PER_WINDOW = 5;
@@ -92,7 +92,7 @@ function botCheck(payload) {
 
   const loadedAt = Number(payload.formLoadedAt);
   const age = Date.now() - loadedAt;
-  if (!Number.isFinite(loadedAt) || age < MIN_FORM_AGE_MS) {
+  if (!Number.isFinite(loadedAt) || age < MIN_CONTACT_FORM_AGE_MS) {
     return { blocked: true, status: 400, message: "Please wait a moment, then submit the request again.", reason: "too_fast" };
   }
 

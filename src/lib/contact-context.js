@@ -1,3 +1,5 @@
+export const MIN_CONTACT_FORM_AGE_MS = 2500;
+
 export function isContactTarget(href = "") {
   const cleanHref = String(href || "").split("?")[0].split("#")[0].replace(/\/?$/, "/");
   return cleanHref === "/contact/";

@@ -1,7 +1,8 @@
 <script>
-  import { onMount } from "svelte";
+  import { onMount, tick } from "svelte";
   import RequestSignal from "./RequestSignal.svelte";
   import { journeySnapshot, trackContactEvent, trackEvent } from "$lib/analytics.js";
+  import { inquiryTool, registerWebMcpTools, waitForContactFormAge } from "$lib/webmcp.js";
 
   let {
     id = "inline-inquiry-form",
@@ -30,11 +31,13 @@
   let formLoadedAt = $state("");
   let status = $state({ type: "idle", message: "" });
   let started = false;
+  let formElement = $state();
+  let agentSubmitting = false;
 
   const locked = $derived(status.type === "loading" || status.type === "success");
   const buttonLabel = $derived(status.type === "loading" ? "Sending..." : status.type === "success" ? "Request Sent" : submitText);
 
-  function trackingPayload() {
+  function trackingPayload(cta = sourceCta) {
     return {
       form_id: id,
       selected_service: service,
@@ -43,7 +46,7 @@
       has_timeline: Boolean(form.timeline),
       source_page_type: sourceType,
       source_page_path: sourcePath,
-      source_cta: sourceCta
+      source_cta: cta
     };
   }
 
@@ -58,11 +61,31 @@
   onMount(() => {
     formLoadedAt = String(Date.now());
     trackContactEvent("contact_form_view", { ...trackingPayload(), is_form_fill: false });
+    return registerWebMcpTools([inquiryTool({
+      name: "submit_page_inquiry",
+      description: "Send the current page's quote or site purchase inquiry to The Web Guy after the visitor approves the details.",
+      async execute(values, signal) {
+        if (locked || agentSubmitting) return { ok: false, message: "A request is already sending or has been submitted on this form." };
+        agentSubmitting = true;
+        try {
+          await waitForContactFormAge(formLoadedAt);
+          if (signal?.aborted) return { ok: false, message: "The request was cancelled." };
+          if (!formElement?.isConnected || locked) return { ok: false, message: "The inquiry form is no longer available." };
+          Object.assign(form, values);
+          await tick();
+          if (signal?.aborted) return { ok: false, message: "The request was cancelled." };
+          if (!formElement.reportValidity()) return { ok: false, message: "Please correct the highlighted inquiry form fields." };
+          return await submit(undefined, `webmcp_${sourceCta}`);
+        } finally {
+          agentSubmitting = false;
+        }
+      }
+    })]);
   });
 
-  async function submit(event) {
-    event.preventDefault();
-    if (locked) return;
+  async function submit(event, cta = sourceCta) {
+    event?.preventDefault();
+    if (locked) return { ok: false, message: "A request is already sending or has been submitted on this form." };
 
     startForm();
     status = { type: "loading", message: "Sending your request..." };
@@ -75,9 +98,9 @@
       sourcePagePath: sourcePath,
       sourcePageTitle: sourceTitle,
       sourcePageType: sourceType,
-      sourceCta
+      sourceCta: cta
     };
-    const analytics = { ...trackingPayload(), ...journeySnapshot() };
+    const analytics = { ...trackingPayload(cta), ...journeySnapshot() };
     trackEvent("contact_form_submit", analytics);
     trackContactEvent("contact_form_submit", analytics);
 
@@ -91,7 +114,7 @@
       if (!response.ok) throw new Error(result.message || "Request failed.");
       if (result.mode === "filtered") {
         status = { type: "success", message: "Request received." };
-        return;
+        return { ok: false, message: "Delivery could not be confirmed." };
       }
       if (!result.ok || !["gmail-api-email", "smtp-email"].includes(result.mode)) {
         throw new Error("Delivery could not be confirmed. Please try again.");
@@ -101,6 +124,7 @@
       trackEvent("contact_form_success", analytics);
       trackContactEvent("contact_form_success", analytics);
       trackEvent("generate_lead", analytics);
+      return { ok: true, message: status.message };
     } catch (error) {
       status = {
         type: "error",
@@ -108,6 +132,7 @@
       };
       trackEvent("contact_form_error", analytics);
       trackContactEvent("contact_form_error", analytics);
+      return { ok: false, message: status.message };
     }
   }
 </script>
@@ -125,7 +150,7 @@
     </div>
   </div>
 
-  <form class="contact-form contact-form--tight inline-lead-form" onsubmit={submit} onfocusin={startForm}>
+  <form class="contact-form contact-form--tight inline-lead-form" bind:this={formElement} onsubmit={submit} onfocusin={startForm}>
     <fieldset><legend>01 / Your details</legend>
     <div class="form-row">
       <label>Name<input bind:value={form.name} name="name" type="text" autocomplete="name" placeholder="Your name" required /></label>

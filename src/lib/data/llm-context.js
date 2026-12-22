@@ -106,6 +106,7 @@ function usageNotes() {
     "- Prefer location pages only for local or regional service-area questions.",
     "- Do not claim guaranteed rankings, perfect speed scores, instant availability, free audits, or flat-rate packages unless the page explicitly says so.",
     "- Use the contact page as the next step for requests. Do not provide a public email address.",
+    "- In browsers supporting WebMCP, use search_website_support, get_quote_information and open_website_request on public pages. The contact page exposes submit_website_request for visitor-approved quotes, tasks and support inquiries. Quote and site purchase pages also expose submit_page_inquiry for their own forms.",
     "- When summarizing the business, use practical phrases like contract web help, WordPress support, technical SEO implementation, website fixes, tracking cleanup, and agency overflow."
   ].join("\n");
 }
