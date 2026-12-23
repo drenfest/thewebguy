@@ -2166,7 +2166,7 @@
     },
     "/about/": {
       "copy": {
-        "Hero introduction": "I’m Gary Hunt, an independent web developer based in Freeport, Illinois. I work remotely with businesses and agencies on WordPress, website repairs, technical SEO, tracking and integrations. You work directly with me from the first scoped task through the handoff.",
+        "Hero introduction": "I’m an independent web developer based in Freeport, Illinois. I work remotely with businesses and agencies on WordPress, website repairs, technical SEO, tracking and integrations. You work directly with me from the first scoped task through the handoff.",
         "Final fit section": "The best fit is a business or agency with a defined website task, a technical backlog or a problem that needs investigation. For urgent work, send the affected URL and business impact so I can confirm availability and scope. Larger engagements need clear priorities, responsibilities and approval points."
       },
       "links": []
