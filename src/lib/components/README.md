@@ -8,7 +8,7 @@ Reusable Svelte components for the site UI.
 - `Breadcrumbs.svelte`: reusable breadcrumb navigation rendered after page heroes, with descriptive link titles and a non-clickable current page.
 - `ContextualSupport.svelte`: body-level contextual link section used to reinforce page-to-page topical relationships from audit reports without relying only on navigation/card links.
 - `CtaBand.svelte`: shared quote CTA using the animated `LivingCta` layout, with contact-source context and optional secondary destinations.
-- `LivingCta.svelte`: reusable review/quote CTA with GPU-rendered paths that follow the primary or focused secondary link, reduced-motion and pause controls, and a Canvas fallback.
+- `LivingCta.svelte`: reusable review/quote CTA with GPU-rendered paths that follow the primary or focused secondary link, reduced-motion support, and a Canvas fallback.
 - `FaqList.svelte` displays topic filters and illustrated answers. The FAQ directory passes groups for direct links into one list with one animation and one form.
 - `SkillCutaway.svelte` renders the selected engineering diagram in both the homepage and individual skill pages. `SkillScope.svelte` pairs it with the problem and implementation lists.
 - `SignalTrace.svelte` draws small SVG traces that respond to card hover and keyboard focus.
@@ -16,8 +16,8 @@ Reusable Svelte components for the site UI.
 - `ArchiveIllustration.svelte` supplies line art for guides and Web Fixes. `ArticleContents.svelte` follows the current section as readers scroll.
 - `Footer.svelte`: global footer with CTA strip, brand block, and grouped internal links.
 - `GoogleAnalytics.svelte`: global GA4 loader and interaction tracker for pageviews, links, CTAs, FAQ opens, form field focus, buttons, and scroll depth.
-- `Header.svelte`: desktop mega menu and mobile navigation.
-- `Hero.svelte`: shared WebGL binary hero for every public page template, with contextual actions, optional content/panels, pause controls, reduced-motion support, Canvas fallback, and cleanup on navigation.
+- `Header.svelte` contains the desktop mega menu, mobile navigation and the site-wide Reduce motion switch. The saved choice and device preference both feed `$lib/motion/preference.js`. Use `followMotion` for decorative canvas renderers and return its cleanup function from `onMount`.
+- `Hero.svelte`: shared WebGL binary hero for every public page template, with contextual actions, optional content/panels, reduced-motion support, Canvas fallback, and cleanup on navigation.
 - `HomepageProblemTabs.svelte`: numbered problem guide with keyboard tabs, a mobile select, service links, contextual quote links, and an animated illustration for each starting point.
 - `WorkLogRepair.svelte`: featured work-log repair with before/after copy and a form signal illustration.
 - `RecentFixesCarousel.svelte`: ten recent work notes with dated summaries, article links, keyboard pagination, and animated point-cloud scenes keyed to each note's slug. Motion can be paused and follows reduced-motion preferences.

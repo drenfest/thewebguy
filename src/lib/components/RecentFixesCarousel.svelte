@@ -1,5 +1,6 @@
 <script>
   import { onMount } from "svelte";
+  import { followMotion } from "$lib/motion/preference.js";
   import { fixNoteDisplayDate, fixNoteUrl, getFixNotes } from "$lib/data/content.js";
   import { recentFixScenes, defaultFixScene } from "$lib/data/recent-fix-scenes.js";
   import { createRecentFixes } from "$lib/motion/recent-fixes.js";
@@ -7,7 +8,6 @@
   const notes = getFixNotes({ limit: 10, fallback: true });
   const sceneIds = notes.map(note => (recentFixScenes[note.slug] || defaultFixScene).shape);
   let activeIndex = $state(0);
-  let paused = $state(false);
   let canvas = $state();
   let animation;
   const activeNote = $derived(notes[activeIndex]);
@@ -30,16 +30,11 @@
     const next = event.key === "Home" ? 0 : event.key === "End" ? notes.length - 1 : index + (event.key === "ArrowRight" ? 1 : -1);
     selectNote(next, true);
   }
-  function toggleMotion() { paused = !paused; animation?.setPaused(paused); }
 
   onMount(() => {
     if (!canvas || !notes.length) return;
-    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
-    paused = preference.matches;
-    animation = createRecentFixes(canvas, sceneIds, paused);
-    const updatePreference = () => { paused = preference.matches; animation.setPaused(paused); };
-    preference.addEventListener("change", updatePreference);
-    return () => { preference.removeEventListener("change", updatePreference); animation.destroy(); };
+    animation = createRecentFixes(canvas, sceneIds, true);
+    return followMotion(animation);
   });
 </script>
 
@@ -73,7 +68,6 @@
           <canvas bind:this={canvas} aria-hidden="true"></canvas>
           <div class="rf-overlay">
             <span>Illustrative system / {String(activeIndex + 1).padStart(2, "0")}</span>
-            <button class="rf-motion" type="button" aria-pressed={paused} onclick={toggleMotion}><span aria-hidden="true">{paused ? "▷" : "Ⅱ"}</span> {paused ? "Resume" : "Pause"}</button>
           </div>
           <div class="rf-art-caption"><small>{activeScene.from} <span aria-hidden="true">→</span> {activeScene.to}</small><p>{activeScene.caption}</p></div>
         </div>
@@ -124,9 +118,8 @@
 #recent-fixes .rf-art canvas{position:absolute; inset:0; width:100%; height:100%; display:block}
 #recent-fixes .rf-art::after{content:''; position:absolute; inset:0; pointer-events:none; background:linear-gradient(0deg,#080f19ee,transparent 23%,transparent 83%,#080f1980)}
 #recent-fixes .rf-overlay{position:absolute; z-index:2; top:25px; left:25px; right:25px; display:flex; align-items:center; justify-content:space-between; gap:12px; font:10px ui-monospace,monospace; color:#9db7c8; letter-spacing:.12em}
-#recent-fixes .rf-motion,#recent-fixes button{font:inherit; cursor:pointer; color:inherit; background:none; border:1px solid #8db5c840; border-radius:7px}
-#recent-fixes .rf-motion{padding:8px 10px; letter-spacing:0}
-#recent-fixes .rf-motion:hover,#recent-fixes button:hover{border-color:#b2f0d9}
+#recent-fixes button{font:inherit; cursor:pointer; color:inherit; background:none; border:1px solid #8db5c840; border-radius:7px}
+#recent-fixes button:hover{border-color:#b2f0d9}
 #recent-fixes .rf-art-caption{position:absolute; z-index:2; bottom:23px; left:25px; right:25px}
 #recent-fixes .rf-art-caption small{font:10px ui-monospace,monospace; color:#85d7ce; letter-spacing:.12em}
 #recent-fixes .rf-art-caption p{font-size:14px; margin:8px 0 0; color:#d6e3ea; line-height:1.5}
@@ -149,7 +142,6 @@
 #recent-fixes .rf-hint{display:none}
 }
 
-
   #recent-fixes { --ink: #f3f7fa; --muted: #a9b8c6; --line: #96c9df26; scroll-margin-top: 88px; }
   #recent-fixes { padding-bottom: clamp(24px, 3vw, 40px); border-bottom: 0; }
   #recent-fixes .rf-copy[hidden] { display: none; }
@@ -161,7 +153,6 @@
   #recent-fixes dl { grid-template-columns: minmax(0, 1fr); }
   #recent-fixes dt, #recent-fixes dd { padding: 0; border: 0; }
   #recent-fixes .rf-read { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; }
-  #recent-fixes .rf-motion { display: inline-flex; align-items: center; gap: 5px; min-height: 44px; }
   #recent-fixes .rf-nav > button { min-height: 44px; }
   #recent-fixes .rf-pages button { min-height: 44px; }
   @media (max-width: 850px) { #recent-fixes .rf-art { grid-row: 1; } }

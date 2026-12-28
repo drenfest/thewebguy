@@ -4,6 +4,7 @@
   import LogoMark from "./LogoMark.svelte";
   import BrandWordmark from "./BrandWordmark.svelte";
   import { trackEvent } from "$lib/analytics.js";
+  import { observeMotion, reducedMotion, setReducedMotion, systemReduced } from "$lib/motion/preference.js";
   import { contactHrefWithContext } from "$lib/contact-context.js";
   import { headerCta, mainNavItems, megaMenus, mobileNavSections, utilityNavItems } from "$lib/data/navigation.js";
 
@@ -266,6 +267,8 @@
     void refreshDesktopMenuPosition();
   });
 
+  onMount(observeMotion);
+
   onMount(() => {
     function updateScrollState() {
       scrolled = window.scrollY > 12;
@@ -421,6 +424,23 @@
       {/if}
     {/each}
   </div>
+
+  <button
+    class="motion-preference"
+    type="button"
+    role="switch"
+    aria-checked={$reducedMotion}
+    aria-disabled={$systemReduced}
+    aria-describedby={$systemReduced ? "motion-device" : undefined}
+    title={$systemReduced ? "Reduced motion is on in your device settings" : "Reduce decorative motion across this site"}
+    onclick={() => { if (!$systemReduced) setReducedMotion(!$reducedMotion); }}
+  >
+    <span>Reduce motion</span>
+    <span class="motion-track" aria-hidden="true"></span>
+  </button>
+  {#if $systemReduced}
+    <span id="motion-device" hidden>Reduced motion is on in your device settings.</span>
+  {/if}
 
   <button class="search-open" type="button" aria-label="Search pages" aria-haspopup="dialog" onclick={openSearch}><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></button>
 

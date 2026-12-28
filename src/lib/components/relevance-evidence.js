@@ -1,3 +1,6 @@
+import { get } from "svelte/store";
+import { reducedMotion } from "../motion/preference.js";
+
 /** Animated evidence disclosures and cosine details, scoped to the article. */
 export function mountRelevanceEvidence(root) {
   const controller = new AbortController();
@@ -30,7 +33,7 @@ export function mountRelevanceEvidence(root) {
         viewport.style.height = opening ? 'auto' : '0px';
         if (!opening) panels.forEach(panel => { panel.hidden = true; });
       };
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return finish();
+      if (get(reducedMotion)) return finish();
       animation = viewport.animate([{ height: `${from}px`, opacity: opening && from === 0 ? 0 : 1 }, { height: `${to}px`, opacity: opening ? 1 : 0 }], { duration: 180, easing: 'cubic-bezier(.2,.8,.2,1)' });
       animations.add(animation);
       const current = animation;

@@ -1,5 +1,6 @@
 <script>
   import { onMount } from "svelte";
+  import { reducedMotion } from "$lib/motion/preference.js";
   import SignalTrace from "./SignalTrace.svelte";
 
   let {
@@ -22,18 +23,16 @@
 
   function move(direction) {
     if (!track) return;
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     track.scrollBy({
       left: direction * Math.max(track.clientWidth * 0.78, 280),
-      behavior: reduceMotion ? "auto" : "smooth"
+      behavior: $reducedMotion ? "auto" : "smooth"
     });
   }
 
   function keepFocusedCardVisible(event) {
     const card = event.target.closest("article");
     if (!card) return;
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    card.scrollIntoView({ block: "nearest", inline: "nearest", behavior: reduceMotion ? "auto" : "smooth" });
+    card.scrollIntoView({ block: "nearest", inline: "nearest", behavior: $reducedMotion ? "auto" : "smooth" });
   }
 
   onMount(() => {

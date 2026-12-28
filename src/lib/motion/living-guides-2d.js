@@ -16,7 +16,15 @@ let nodes=[];for(let j=0;j<6;j++){let a=j*TAU/6+T*.12;nodes.push({x:58*Math.cos(
 // Fine signal exits toward the article link on hover, never obscuring text.
 for(let k=0;k<9;k++){let u=(T*.19+k*.11)%1, y=57+Math.sin(k*.9+T*.7)*13;let a=[28,y],b=[150,y+18];seg(a,b,`rgba(96,216,194,${.025+glow*.09})`,.6);if(glow>.04)dot([mix(a[0],b[0],u),mix(a[1],b[1],u)],1.4,`rgba(124,240,204,${glow*.8})`,5)}c.restore()}
 
- function drawAll(){ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,canvas.width/dpr,canvas.height/dpr);for(const o of cards){if(!o.visible)continue;ctx.save();ctx.translate(o.x,o.y);ctx.beginPath();ctx.rect(0,0,o.w,o.h);ctx.clip();draw(o);ctx.restore();}}
+ function drawAll(){
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  ctx.clearRect(0,0,canvas.width/dpr,canvas.height/dpr);
+  for(const o of cards){
+   // At rest there is no next frame when a card scrolls into view.
+   if(!o.visible && !paused)continue;
+   ctx.save();ctx.translate(o.x,o.y);ctx.beginPath();ctx.rect(0,0,o.w,o.h);ctx.clip();draw(o);ctx.restore();
+  }
+ }
  function resize(){const r=canvas.getBoundingClientRect();dpr=Math.min(devicePixelRatio||1,1.5);canvas.width=Math.max(1,Math.round(r.width*dpr));canvas.height=Math.max(1,Math.round(r.height*dpr));elements.forEach((el,i)=>{const p=el.getBoundingClientRect();Object.assign(cards[i],{x:p.left-r.left,y:p.top-r.top,w:p.width,h:p.height});});drawAll();}
  function loop(now){frame=0;if(paused||!visible||destroyed||document.hidden){last=0;return;}if(!last||now-last>=1000/30-.5){const dt=last?Math.min(.08,(now-last)/1000):0;last=now;t+=dt;cards.forEach(o=>o.focus+=(o.target-o.focus)*Math.min(1,dt*6));drawAll();}frame=requestAnimationFrame(loop);}
  function sync(){cancelAnimationFrame(frame);last=0;if(!paused&&visible&&!destroyed&&!document.hidden)frame=requestAnimationFrame(loop);}

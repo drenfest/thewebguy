@@ -1,7 +1,7 @@
 <script>
   import { onMount } from "svelte";
   let { items = [] } = $props();
-  let trail = $state(), paused = $state(false), reduced = $state(false), visible = $state(false), documentHidden = $state(false);
+  let trail = $state(), visible = $state(false), documentHidden = $state(false);
 
   const crumbs = $derived(items.filter((item) => item?.label));
 
@@ -14,20 +14,17 @@
   }
   onMount(() => {
     if (!trail) return;
-    const preference = matchMedia("(prefers-reduced-motion: reduce)");
-    const updatePreference = () => { reduced = preference.matches; };
     const updateVisibility = () => { documentHidden = document.hidden; };
-    updatePreference(); updateVisibility();
+    updateVisibility();
     const observer = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; });
     observer.observe(trail);
-    preference.addEventListener("change", updatePreference);
     document.addEventListener("visibilitychange", updateVisibility);
-    return () => { observer.disconnect(); preference.removeEventListener("change", updatePreference); document.removeEventListener("visibilitychange", updateVisibility); };
+    return () => { observer.disconnect(); document.removeEventListener("visibilitychange", updateVisibility); };
   });
 </script>
 
 {#if crumbs.length}
-  <nav class="breadcrumb-nav twg-trail" class:trail-paused={paused || reduced || !visible || documentHidden} aria-label="Breadcrumb" bind:this={trail}>
+  <nav class="breadcrumb-nav twg-trail" class:trail-paused={!visible || documentHidden} aria-label="Breadcrumb" bind:this={trail}>
     <div class="trail-inner"><ol>
       {#each crumbs as item, index}
         <li>
@@ -48,7 +45,6 @@
         </li>
       {/each}
     </ol>
-    {#if crumbs.length > 1}<button class="trail-pause" type="button" aria-label={reduced ? "Breadcrumb motion disabled by reduced motion preference" : paused ? "Play breadcrumb motion" : "Pause breadcrumb motion"} title={reduced ? "Reduced motion enabled" : paused ? "Play breadcrumb motion" : "Pause breadcrumb motion"} aria-pressed={paused || reduced} disabled={reduced} onclick={() => paused = !paused}><span aria-hidden="true">{paused || reduced ? "▷" : "Ⅱ"}</span></button>{/if}
     </div>
   </nav>
 {/if}
@@ -56,7 +52,7 @@
 <style>
   :global(body.twg-ui) .breadcrumb-nav.twg-trail { position:relative; padding:0 clamp(20px,6vw,100px); margin:0; background:linear-gradient(90deg,#0c1821f5,#10232df5,#0b1721f5); border-top:1px solid #8ccce72b; border-bottom:1px solid #93d7e62e; isolation:isolate; color:#abc3d5; box-shadow:none; font-family:Inter,system-ui,sans-serif; letter-spacing:0; }
   .twg-trail::after { position:absolute; inset:auto 0 0; content:""; height:1px; background:linear-gradient(90deg,transparent,#61b7ef55,#82efb7a0,transparent); opacity:.8; pointer-events:none; }
-  .trail-inner { display:flex; align-items:center; gap:12px; max-width:1440px; margin:auto; }
+  .trail-inner { max-width:1440px; margin:auto; }
   .twg-trail ol { margin:0; list-style:none; display:flex; flex:1; min-width:0; width:auto; align-items:center; flex-wrap:wrap; gap:6px 0; padding:10px 0; min-height:65px; }
   .twg-trail li { display:flex; align-items:center; min-width:0; max-width:100%; gap:0; font-size:13px; font-weight:550; line-height:1.4; }
   .twg-trail li+li::before { content:none; }
@@ -77,13 +73,10 @@
   .linkwave .fiber3 { stroke:#b2f6c4; animation-delay:-1.6s; }
   .linkwave .arrow { stroke:#8ba8b6; stroke-width:1.2; }
   .twg-trail li:hover .fiber,.twg-trail li:focus-within .fiber { stroke-width:2.1; filter:drop-shadow(0 0 3px #7ae4de); }
-  .trail-pause { flex-shrink:0; display:grid; place-items:center; width:36px; height:36px; border:1px solid #a0c5dc30; background:#111d29; border-radius:6px; color:#bdceda; cursor:pointer; padding:0; box-shadow:none; }
-  :global(body.twg-ui) .twg-trail .trail-pause span { font:12px/1 monospace; min-height:0; padding:0; color:inherit; background:none; border:0; border-radius:0; }
-  .trail-pause:disabled { cursor:default; opacity:.6; }
   .twg-trail :focus-visible { outline:2px solid #64e3d8; outline-offset:4px; }
   .trail-paused .fiber,.trail-paused .node { animation-play-state:paused; }
   @keyframes stream { from { stroke-dashoffset:54; } to { stroke-dashoffset:0; } }
   @keyframes nodebreathe { 50% { box-shadow:0 0 19px #a3edb1; opacity:.72; } }
-  @media(max-width:700px) { .twg-trail ol { padding:9px 0; gap:3px 0; min-height:0; } .twg-trail li { font-size:12px; flex-shrink:1; } :global(body.twg-ui) .twg-trail :is(a,.trail-item) { padding:8px 9px; min-height:44px; font-size:12px; } .linkwave { width:26px; flex-basis:26px; } .trail-inner { gap:4px; } }
+  @media(max-width:700px) { .twg-trail ol { padding:9px 0; gap:3px 0; min-height:0; } .twg-trail li { font-size:12px; flex-shrink:1; } :global(body.twg-ui) .twg-trail :is(a,.trail-item) { padding:8px 9px; min-height:44px; font-size:12px; } .linkwave { width:26px; flex-basis:26px; } }
   @media(prefers-reduced-motion:reduce) { .twg-trail * { animation:none!important; transition:none!important; } }
 </style>

@@ -1,5 +1,6 @@
 <script>
   import { onMount } from "svelte";
+  import { reducedMotion } from "$lib/motion/preference.js";
 
   onMount(() => {
     const selector = [
@@ -11,7 +12,7 @@
       ".section-presentation--handoff-board",
       ".review-gate-card"
     ].join(",");
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let atRest = true;
     const controllers = new Map();
     let halloween = document.documentElement.classList.contains("season-halloween");
     let rescanFrame;
@@ -179,7 +180,7 @@
 
     function schedule(controller, immediate = false) {
       clear(controller);
-      if (!halloween || reduceMotion.matches || !controller.visible) return;
+      if (!halloween || atRest || !controller.visible) return;
       const generation = controller.generation;
       controller.timer = window.setTimeout(() => {
         if (generation === controller.generation) strike(controller);
@@ -187,7 +188,7 @@
     }
 
     function strike(controller) {
-      if (!halloween || reduceMotion.matches || !controller.visible) return;
+      if (!halloween || atRest || !controller.visible) return;
       // Synchronize the drawing buffer immediately before each strike. This
       // prevents a bolt created for a content-visibility placeholder from
       // being scaled into the host's resolved dimensions.
@@ -284,21 +285,21 @@
       controllers.forEach((controller) => schedule(controller, halloween));
     }
 
-    function handleMotionChange() {
-      controllers.forEach((controller) => schedule(controller, !reduceMotion.matches));
-    }
+    const unsubscribe = reducedMotion.subscribe(reduced => {
+      atRest = reduced;
+      controllers.forEach((controller) => schedule(controller, !atRest));
+    });
 
     const mutationObserver = new MutationObserver(queueScan);
     mutationObserver.observe(document.body, { childList: true, subtree: true });
     document.addEventListener("seasonchange", handleSeasonChange);
-    reduceMotion.addEventListener("change", handleMotionChange);
     scan();
 
     return () => {
       cancelAnimationFrame(rescanFrame);
       mutationObserver.disconnect();
       document.removeEventListener("seasonchange", handleSeasonChange);
-      reduceMotion.removeEventListener("change", handleMotionChange);
+      unsubscribe();
       for (const [host, controller] of controllers) {
         clear(controller);
         controller.resizeObserver.disconnect();

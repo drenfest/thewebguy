@@ -1,5 +1,6 @@
 <script>
   import { onMount } from "svelte";
+  import { followMotion } from "$lib/motion/preference.js";
   import { page } from "$app/state";
   import { contactHrefWithContext, isContactTarget } from "$lib/contact-context.js";
   import { createBinaryRibbon } from "$lib/motion/binary-ribbon.js";
@@ -17,8 +18,6 @@
     image = null
   } = $props();
   let canvas;
-  let paused = $state(false);
-  let ribbon;
   const isHome = $derived(page.url.pathname === "/");
   const hasPanel = $derived(!compact && !!(panel || panelCta));
   const contextualCtaHref = $derived(contactHrefWithContext(ctaHref, {
@@ -39,14 +38,8 @@
     return isContactTarget(href) ? "Get a free quote for website repairs and development" : `View ${label} website support`;
   }
   onMount(() => {
-    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
-    paused = preference.matches;
-    ribbon = createBinaryRibbon(canvas, paused);
-    const updatePreference = () => { paused = preference.matches; ribbon.setPaused(paused); };
-    preference.addEventListener("change", updatePreference);
-    return () => { preference.removeEventListener("change", updatePreference); ribbon.destroy(); };
+    return followMotion(createBinaryRibbon(canvas, true));
   });
-  function toggleMotion() { paused = !paused; ribbon?.setPaused(paused); }
 </script>
 
 <section class="binary-hero" class:binary-hero--home={isHome} class:binary-hero--compact={compact} class:binary-hero--panel={hasPanel} class:binary-hero--wide={wide}>
@@ -89,12 +82,9 @@
         </aside>
       {/if}
     {/if}
-    <div class="binary-hero__footer">
-      {#if isHome}<p class="binary-hero__stages">Scope <span aria-hidden="true">·</span> Code <span aria-hidden="true">·</span> Review <span aria-hidden="true">·</span> Ship</p>{/if}
-      <button type="button" class="binary-hero__motion" aria-pressed={paused} onclick={toggleMotion}>
-        <span aria-hidden="true">{paused ? "▷" : "Ⅱ"}</span> {paused ? "Resume motion" : "Pause motion"}
-      </button>
-    </div>
+    {#if isHome}
+      <p class="binary-hero__stages">Scope <span aria-hidden="true">·</span> Code <span aria-hidden="true">·</span> Review <span aria-hidden="true">·</span> Ship</p>
+    {/if}
   </div>
 </section>
 
@@ -125,17 +115,14 @@
   .binary-hero .binary-hero__button--primary { background: #b6f0c8; border-color: #b6f0c8; color: #071c19; }
   .binary-hero .binary-hero__button--primary:hover { background: #d5ffe0; }
   .binary-hero .binary-hero__note { margin: 0; color: #93a3b1; font-size: 12px; line-height: 1.6; }
-  .binary-hero__footer { position: absolute; left: clamp(24px, 8vw, 150px); right: clamp(24px, 5vw, 92px); bottom: 25px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-  .binary-hero .binary-hero__stages { display: flex; align-items: center; gap: 14px; margin: 0; color: #8aa9b5; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; }
-  .binary-hero .binary-hero__motion { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 9px 13px; color: #b4c7d0; background: #101923ba; border: 1px solid #a6b4c033; border-radius: 5px; font: inherit; font-size: 11px; cursor: pointer; }
-  .binary-hero .binary-hero__motion:hover { color: #fff; background: #273746; }
-  .binary-hero :is(a, button):focus-visible { outline: 2px solid #b6f0c8; outline-offset: 5px; }
+  .binary-hero .binary-hero__stages { position: absolute; left: clamp(24px, 8vw, 150px); bottom: 38px; display: flex; align-items: center; gap: 14px; margin: 0; color: #8aa9b5; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; }
+  .binary-hero a:focus-visible { outline: 2px solid #b6f0c8; outline-offset: 5px; }
   @media (max-width: 1000px) and (min-width: 801px) {
     .binary-hero__copy, .binary-hero__custom { width: 65%; }
     .binary-hero .binary-hero__eyebrow { font-size: 9px; letter-spacing: .08em; gap: 8px; }
   }
   @media (max-width: 800px) {
-    .binary-hero__inner { min-height: calc(100svh - 74px); padding: clamp(180px, 24svh, 260px) 24px 94px; align-items: flex-end; }
+    .binary-hero__inner { min-height: calc(100svh - 74px); padding: clamp(180px, 24svh, 260px) 24px 48px; align-items: flex-end; }
     .binary-hero__copy, .binary-hero__custom { width: 100%; padding: 0; }
     .binary-hero__wall::after { background: linear-gradient(0deg, #070d15 4%, #070d15ee 42%, #070d1588 65%, transparent 88%), linear-gradient(90deg, #070d1555, transparent 60%); }
     :global(body.twg-ui) .binary-hero :global(h1) { max-width: 600px; margin-bottom: 18px; font-size: clamp(43px, 8.4vw, 68px); }
@@ -144,7 +131,6 @@
     .binary-hero__actions { margin: 24px 0 14px; gap: 10px; }
     .binary-hero .binary-hero__button { padding-inline: 16px; gap: 18px; }
     .binary-hero .binary-hero__stages { display: none; }
-    .binary-hero__footer { justify-content: flex-end; right: 24px; bottom: 20px; }
   }
   @media (max-width: 360px) {
     .binary-hero__inner { padding-inline: 20px; }
@@ -153,7 +139,7 @@
   }
   @media (prefers-reduced-motion: reduce) { .binary-hero .binary-hero__button { transition: none; } }
 
-  .binary-hero:not(.binary-hero--home) .binary-hero__inner { min-height: min(720px, 85svh); padding-top: 80px; padding-bottom: 110px; }
+  .binary-hero:not(.binary-hero--home) .binary-hero__inner { min-height: min(720px, 85svh); padding-block: 80px; }
   .binary-hero--compact:not(.binary-hero--home) .binary-hero__inner { min-height: min(600px, 78svh); }
   :global(body.twg-ui) .binary-hero:not(.binary-hero--home) :global(h1) { font-size: clamp(42px, 4.6vw, 76px); }
   .binary-hero__inner { gap: clamp(32px, 5vw, 80px); }
@@ -161,7 +147,6 @@
   .binary-hero__capabilities { display: flex; flex-wrap: wrap; gap: 10px 20px; margin-top: 25px; }
   .binary-hero__capabilities a { color: #a4cee2; font-size: 12px; text-decoration: none; border-bottom: 1px solid #a4cee240; }
   .binary-hero__capabilities a:hover { color: #fff; }
-  .binary-hero:not(.binary-hero--home) .binary-hero__footer { justify-content: flex-end; }
   .binary-hero.binary-hero--panel .binary-hero__copy { width: min(700px, 55%); }
   :global(body.twg-ui) .binary-hero .binary-hero__panel { flex: 1; min-width: 0; padding: 28px; color: #b1c2cd; background: #0b1722d9; border: 1px solid #a4cee233; border-radius: 10px; box-shadow: none; }
   :global(body.twg-ui) .binary-hero .binary-hero__panel :global(h2),
@@ -191,7 +176,7 @@
     .binary-hero--panel .binary-hero__inner { display: block; }
     .binary-hero.binary-hero--panel .binary-hero__copy { width: 100%; }
     .binary-hero .binary-hero__panel { margin-top: 32px; }
-    .binary-hero:not(.binary-hero--home) .binary-hero__inner { min-height: calc(100svh - 74px); padding-top: clamp(180px, 24svh, 260px); }
+    .binary-hero:not(.binary-hero--home) .binary-hero__inner { min-height: calc(100svh - 74px); padding-block: clamp(180px, 24svh, 260px) 48px; }
     :global(body.twg-ui) .binary-hero:not(.binary-hero--home) :global(h1) { font-size: clamp(36px, 7.5vw, 60px); }
   }
 </style>

@@ -1,5 +1,6 @@
 <script>
   import { onMount } from "svelte";
+  import { followMotion } from "$lib/motion/preference.js";
   import { blogCategoryMap, blogUrl } from "$lib/data/content.js";
   import { formatContentDate, publishedDateForUrl } from "$lib/data/content-dates.js";
   import { createLivingGuides } from "$lib/motion/living-guides.js";
@@ -8,7 +9,6 @@
   let canvas = $state();
   let artElements = $state([]);
   let animation;
-  let paused = $state(false);
   const sceneBySlug = {
     "ai-built-website-not-ready-to-launch": 0,
     "javascript-issues-website-troubleshooting": 1,
@@ -24,15 +24,10 @@
   function sceneFor(post, index) { return sceneBySlug[post.slug] ?? index % scenes.length; }
   function postTitle(post) { return post.title.replace(" | The Web Guy", ""); }
   function categoryLabel(post) { return blogCategoryMap[post.category]?.label || post.eyebrow || "Website support"; }
-  function toggleMotion() { paused = !paused; animation?.setPaused(paused); }
   onMount(() => {
     if (!canvas || !posts.length) return;
-    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
-    paused = preference.matches;
-    animation = createLivingGuides(canvas, [...artElements], posts.map(sceneFor), paused);
-    const updatePreference = () => { paused = preference.matches; animation.setPaused(paused); };
-    preference.addEventListener("change", updatePreference);
-    return () => { preference.removeEventListener("change", updatePreference); animation.destroy(); };
+    animation = createLivingGuides(canvas, [...artElements], posts.map(sceneFor), true);
+    return followMotion(animation);
   });
 </script>
 
@@ -67,7 +62,7 @@
           </article>
         {/each}
       </div>
-      <div class="tj-foot"><span>{posts.length} practical reading paths · animated illustrations</span><button class="tj-pause" type="button" aria-pressed={paused} onclick={toggleMotion}><span aria-hidden="true">{paused ? "▷" : "Ⅱ"}</span> {paused ? "Play motion" : "Pause motion"}</button></div>
+      <div class="tj-foot"><span>{posts.length} practical reading paths · animated illustrations</span></div>
     </div>
   </section>
 {/if}
@@ -103,8 +98,7 @@
 .tj-read span{display:inline-grid; place-items:center; border:1px solid #75d5c13b; border-radius:50%; height:28px; width:28px; transition:background .25s,transform .25s}
 .tj-card:hover .tj-read span{background:#27645f; transform:translateX(4px)}
 .tj-foot{display:flex; justify-content:space-between; align-items:center; gap:12px; margin-top:21px; color:#8298a8; font-size:11px}
-.tj-pause{font:12px system-ui; background:#142230; border:1px solid #a3c8d133; color:#cfdee7; border-radius:5px; padding:9px 12px; cursor:pointer}
-.twg-journal a:focus-visible,.twg-journal button:focus-visible{outline:2px solid #8ff4cc; outline-offset:4px}
+.twg-journal a:focus-visible{outline:2px solid #8ff4cc; outline-offset:4px}
 @media(max-width:1080px){.tj-grid{grid-template-columns:1fr}
 .tj-card{grid-template-columns:minmax(180px,38%) 1fr; min-height:250px}
 }
@@ -118,7 +112,6 @@
 @media(prefers-reduced-motion:reduce){.twg-journal *{transition:none!important}
 }
 
-
   .twg-journal { --ink: #f0f5f7; --muted: #b2c2ce; --line: #8eb9ce24; font-family: Inter, system-ui, sans-serif; scroll-margin-top: 88px; }
   .twg-journal h2, .twg-journal h3 { color: #f0f5f7; font-family: inherit; }
   .twg-journal .tj-kicker { color: #95d6d8; margin: 0; font-size: 11px; }
@@ -128,5 +121,4 @@
   .tj-copy { z-index: 2; }
   .tj-art::after { z-index: 2; }
   .tj-art-index, .tj-art-label { z-index: 3; }
-  .tj-pause { min-height: 44px; }
 </style>

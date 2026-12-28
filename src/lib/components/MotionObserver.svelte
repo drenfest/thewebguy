@@ -1,15 +1,12 @@
 <script>
   import { afterNavigate, onNavigate } from "$app/navigation";
   import { onMount } from "svelte";
+  import { reducedMotion } from "$lib/motion/preference.js";
 
   let refresh = () => {};
 
-  function prefersReducedMotion() {
-    return typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  }
-
   onNavigate((navigation) => {
-    if (typeof document === "undefined" || !document.startViewTransition || prefersReducedMotion()) return;
+    if (typeof document === "undefined" || !document.startViewTransition || $reducedMotion) return;
 
     const from = navigation.from?.url;
     const to = navigation.to?.url;
@@ -42,7 +39,6 @@
   });
 
   onMount(() => {
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const selectors = [
       ".section-heading",
       ".card",
@@ -96,8 +92,6 @@
     }
 
     function setup() {
-      document.documentElement.classList.toggle("reduced-motion", reduceMotion.matches);
-
       if (observer) {
         observer.disconnect();
       }
@@ -109,10 +103,10 @@
       const targets = Array.from(document.querySelectorAll(selectors.join(",")));
       const effectTargets = Array.from(document.querySelectorAll(effectSelectors.join(",")));
 
-      if (reduceMotion.matches) {
+      if ($reducedMotion) {
         for (const target of targets) {
           target.removeAttribute("data-reveal");
-          target.removeAttribute("style");
+          target.style.removeProperty("--reveal-delay");
         }
 
         for (const target of effectTargets) {
@@ -169,20 +163,18 @@
       }, delay);
     }
 
-    function handleMotionPreferenceChange() {
-      scheduleSetup();
-    }
-
-    document.documentElement.classList.toggle("reduced-motion", reduceMotion.matches);
     refresh = () => scheduleSetup(160);
-    scheduleSetup(900);
-    reduceMotion.addEventListener("change", handleMotionPreferenceChange);
+    let initialDelay = 900;
+    const unsubscribe = reducedMotion.subscribe(() => {
+      scheduleSetup(initialDelay);
+      initialDelay = 0;
+    });
 
     return () => {
       clearScheduledSetup();
       if (observer) observer.disconnect();
       if (effectObserver) effectObserver.disconnect();
-      reduceMotion.removeEventListener("change", handleMotionPreferenceChange);
+      unsubscribe();
     };
   });
 </script>

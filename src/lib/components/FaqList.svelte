@@ -1,5 +1,6 @@
 <script>
   import { onMount } from "svelte";
+  import { followMotion } from "$lib/motion/preference.js";
   import { page } from "$app/state";
   import { servicePages, skillPages } from "$lib/data/content.js";
   import { faqTopic } from "$lib/data/faq-topics.js";
@@ -7,7 +8,7 @@
   import FaqQuestionForm from "./FaqQuestionForm.svelte";
 
   let { items = [], groups = [], showLinks = false, askQuestion = true, questionContext = "faq_list", featured = false } = $props();
-  let filter = $state("All"), activeIndex = $state(0), expanded = $state(true), paused = $state(false), canvas = $state();
+  let filter = $state("All"), activeIndex = $state(0), expanded = $state(true), canvas = $state();
   let animation;
   const entries = $derived(items.map(([question, answer, link], index) => ({ question, answer, link, index, ...faqTopic(question, link) })));
   const topics = $derived(["All", ...new Set(entries.map(item => item.topic))]);
@@ -31,14 +32,10 @@
     return record?.eyebrow || "Website services";
   }
   function answerParts(answer) { return Array.isArray(answer) ? answer.filter(Boolean) : [answer].filter(Boolean); }
-  function toggleMotion() { paused = !paused; animation?.setPaused(paused); }
   onMount(() => {
     if (!canvas) return;
-    const preference = matchMedia("(prefers-reduced-motion: reduce)"); paused = preference.matches;
-    animation = createFaqSculpture(canvas, paused, active?.scene || 0);
-    const update = () => { paused = preference.matches; animation.setPaused(paused); };
-    preference.addEventListener("change", update);
-    return () => { preference.removeEventListener("change", update); animation.destroy(); };
+    animation = createFaqSculpture(canvas, true, active?.scene || 0);
+    return followMotion(animation);
   });
 </script>
 
@@ -77,7 +74,7 @@
         <div class="faq-aside">
           <div class="fq-art">
             <canvas bind:this={canvas} aria-hidden="true"></canvas>
-            <div class="fq-art-top"><span>THE WEB GUY / CLARITY</span><button type="button" class="fq-pause" aria-pressed={paused} onclick={toggleMotion}>{paused ? "Play motion" : "Pause motion"}</button></div>
+            <div class="fq-art-top"><span>THE WEB GUY / CLARITY</span></div>
             <div class="fq-art-bottom" aria-live="polite"><small>{String(active.index + 1).padStart(2, "0")} / {active.topic}</small><strong>{active.caption}</strong></div>
           </div>
           {#if askQuestion}
@@ -102,7 +99,7 @@
 .twg-faq .fq-filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
 .twg-faq button,.twg-faq a{font:inherit}
 .twg-faq button{cursor:pointer}
-.twg-faq .fq-filter,.twg-faq .fq-pause{border:1px solid #92c7d42b;border-radius:5px;background:#0d1822;color:#a7bcc9;padding:9px 12px;font-size:12px}
+.twg-faq .fq-filter{border:1px solid #92c7d42b;border-radius:5px;background:#0d1822;color:#a7bcc9;padding:9px 12px;font-size:12px}
 .twg-faq .fq-filter[aria-pressed=true]{background:#a5e2d2;color:#10232b;border-color:#a5e2d2;font-weight:700}
 .twg-faq .fq-list{border-top:1px solid #b3d8e32a}
 .twg-faq details{border-bottom:1px solid #b3d8e32a;position:relative}
@@ -123,7 +120,6 @@
 .twg-faq .fq-art{position:relative;width:100%;min-width:0;min-height:350px;aspect-ratio:1.16;overflow:hidden;border:1px solid #b6d9e329;border-radius:16px;background:radial-gradient(ellipse at 50% 45%,#173542,#0b1721 65%,#0a121b);box-shadow:0 28px 90px #0005}
 .twg-faq canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .twg-faq .fq-art-top{position:absolute;top:16px;left:18px;right:18px;display:flex;justify-content:space-between;align-items:center;gap:8px;font:10px monospace;color:#91b2c2;letter-spacing:.12em}
-.twg-faq .fq-pause{padding:6px 9px;letter-spacing:0}
 .twg-faq .fq-art-bottom{position:absolute;bottom:18px;left:20px;right:20px;pointer-events:none}
 .twg-faq .fq-art-bottom small{display:block;font:10px monospace;letter-spacing:.13em;text-transform:uppercase;color:#93c8c8}
 .twg-faq .fq-art-bottom strong{display:block;font-size:clamp(18px,2vw,27px);letter-spacing:-.04em;margin-top:7px;line-height:1.2}
@@ -148,7 +144,6 @@
 .twg-faq .fq-list details[open]>summary::after { background:none; border:0; color:#a5e2d2; }
 .twg-faq .fq-list .fq-answer p { color:#bdcbd5; margin:0 0 12px; padding:0; font-size:15px; line-height:1.7; }
 .twg-faq .fq-art-bottom strong { color:#eef4f8; }
-.twg-faq .fq-pause { min-height:36px; flex-shrink:0; }
 .twg-faq button { font-family:inherit; box-shadow:none; }
 .twg-faq .fq-filter { display:inline-block; }
 .twg-faq .fq-filters { gap:8px; }

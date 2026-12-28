@@ -12,8 +12,6 @@
   let selectedIndex = $state(0);
   let stateFilter = $state("all");
   let query = $state("");
-  let paused = $state(false);
-  let manualMotion = $state(false);
   let inView = $state(false);
   let tabVisible = $state(true);
   let atlas = $state();
@@ -25,28 +23,23 @@
   const quoteHref = $derived(contactHrefWithContext("/contact/#request-form", { sourcePath: page.url.pathname, sourceTitle: "Local and remote website support", sourceCta: "Get a free quote" }));
   $effect(() => { if (matches.length && !matches.includes(selectedIndex)) selectedIndex = matches[0]; });
   function selectCity(index) { if (matches.includes(index)) selectedIndex = index; }
-  function toggleMotion() { paused = !paused; manualMotion = !paused; }
   onMount(() => {
-    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
-    paused = preference.matches;
-    const updatePreference = () => { paused = preference.matches; manualMotion = false; };
     const updateVisibility = () => { tabVisible = !document.hidden; };
     updateVisibility();
     const observer = new IntersectionObserver(([entry]) => { inView = entry.isIntersecting; });
     if (atlas) observer.observe(atlas);
-    preference.addEventListener("change", updatePreference);
     document.addEventListener("visibilitychange", updateVisibility);
-    return () => { observer.disconnect(); preference.removeEventListener("change", updatePreference); document.removeEventListener("visibilitychange", updateVisibility); };
+    return () => { observer.disconnect(); document.removeEventListener("visibilitychange", updateVisibility); };
   });
 </script>
 
 {#if selected}
-  <section id="locations" class="twg-locations" class:loc-paused={paused || !inView || !tabVisible} class:loc-motion-opt-in={manualMotion} aria-labelledby={uid + "-title"}>
+  <section id="locations" class="twg-locations" class:loc-paused={!inView || !tabVisible} aria-labelledby={uid + "-title"}>
     <div class="loc-wrap">
       <div class="loc-top"><div><p class="loc-kicker">Local roots · remote reach</p><h2 id={uid + "-title"}>Based in Freeport.<br /><em>Connected to your business.</em></h2></div><p>Independent web development for businesses across northern Illinois, southern Wisconsin and eastern Iowa — and remote teams wherever they work. Find your city to explore website fixes, WordPress, SEO and ongoing support.</p></div>
       <div class="loc-shell">
         <div class="loc-map">
-          <div class="loc-maphead"><span><b>Regional service area</b> / IL · WI · IA</span><button type="button" class="loc-pause" aria-pressed={paused} onclick={toggleMotion}><span aria-hidden="true">{paused ? "▷" : "Ⅱ"}</span> {paused ? "Play motion" : "Pause motion"}</button></div>
+          <div class="loc-maphead"><span><b>Regional service area</b> / IL · WI · IA</span></div>
           <div class="loc-atlas" bind:this={atlas}>
             <img class="loc-atlas-background" src="/images/locations/regional-service-area.svg" width="960" height="670" alt="" loading="lazy" decoding="async" />
             <svg viewBox="0 0 960 670" aria-hidden="true">
@@ -116,7 +109,6 @@
 .loc-map{position:relative; min-width:0; display:flex; flex-direction:column; justify-content:center; overflow:hidden; background:radial-gradient(ellipse at 44% 50%,#183a48,#0a1a29 67%,#08121d)}
 .loc-maphead{display:flex; justify-content:space-between; align-items:center; gap:12px; padding:16px 20px; color:#98b3c5; font:10px/1.5 ui-monospace,monospace; letter-spacing:.08em; border-bottom:1px solid #91bac519}
 .loc-maphead b{font-weight:600; color:#d0e7ec}
-.loc-maphead button{background:#122733; border:1px solid #8ac7d33b; border-radius:5px; padding:6px 10px; font-size:11px; color:#c9dde6}
 .loc-atlas{position:relative; aspect-ratio:960/670; width:100%; overflow:hidden; isolation:isolate}
 .loc-atlas svg{position:absolute; inset:0; width:100%; height:100%; display:block}
 .loc-route path{fill:none}
@@ -124,7 +116,6 @@
 .loc-flow{ stroke-width:2.6; stroke-linecap:round; stroke-dasharray:9 91; stroke-dashoffset:100; animation:loc-travel var(--dur) linear infinite; animation-delay:var(--delay);  opacity:.74}
 .loc-flow.loc-tail{stroke-width:7; stroke-dasharray:20 80; opacity:.22; filter:url(#loc-glow)}
 .loc-route.active .loc-flow.loc-tail{stroke-width:11; opacity:.3}
-.loc-maphead button{white-space:nowrap}
 .loc-route.active .loc-arc{stroke:#a5ffda; stroke-width:2.4; opacity:.95}
 .loc-route.active .loc-flow{stroke:#cbffeb; stroke-width:4; opacity:1}
 .loc-route.dim{opacity:.19}
@@ -180,7 +171,7 @@
 .loc-bottom a{color:#b5e3de; font-size:13px; font-weight:600; white-space:nowrap}
 .loc-bottom a:hover{text-decoration:underline}
 .loc-bottom-links{display:flex; gap:22px; flex-wrap:wrap}
-.loc-paused *{animation-play-state:paused!important}
+.loc-paused *, .loc-paused .loc-dot::after{animation-play-state:paused!important}
 .loc-sr{position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%)}
 @keyframes loc-travel{to{stroke-dashoffset:0}
 }
@@ -233,10 +224,5 @@
   .loc-sweep { will-change: transform; }
   .loc-route.dim .loc-flow { animation-play-state: paused; }
   .loc-cityrow[hidden], .loc-selected[hidden] { display: none !important; }
-  .twg-locations .loc-citypick, .twg-locations .loc-cityrow > a, .twg-locations .loc-pause { min-height: 44px; }
-  @media (prefers-reduced-motion: reduce) {
-    .loc-motion-opt-in:not(.loc-paused) .loc-flow { animation: loc-travel var(--dur) linear infinite !important; animation-delay: var(--delay) !important; }
-    .loc-motion-opt-in:not(.loc-paused) .loc-dot::after { animation: loc-pulse 3s ease-out infinite !important; }
-    .loc-motion-opt-in:not(.loc-paused) .loc-sweep { animation: loc-scan 12s linear infinite !important; }
-  }
+  .twg-locations .loc-citypick, .twg-locations .loc-cityrow > a { min-height: 44px; }
 </style>

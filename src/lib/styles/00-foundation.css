@@ -54,8 +54,18 @@ html {
   scroll-behavior: smooth;
 }
 
-html.reduced-motion {
-  scroll-behavior: auto;
+html.reduced-motion,
+html.reduced-motion *,
+html.reduced-motion *::before,
+html.reduced-motion *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+
+html.reduced-motion [data-reveal] {
+  opacity: 1 !important;
+  transform: none !important;
 }
 
 body {

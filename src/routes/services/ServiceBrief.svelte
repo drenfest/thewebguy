@@ -63,7 +63,6 @@
   let { slug = '', prompts = undefined } = $props();
   const id = $props.id();
   let selected = $state(0);
-  let paused = $state(false);
   let visible = $state(false);
   let hidden = $state(false);
   let stage;
@@ -75,18 +74,13 @@
   const strands = Array.from({ length: 19 }, (_, i) => i - 9);
 
   onMount(() => {
-    const motion = matchMedia('(prefers-reduced-motion: reduce)');
-    const syncMotion = () => { paused = motion.matches; };
     const syncTab = () => { hidden = document.hidden; };
     const observer = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; });
-    syncMotion();
     syncTab();
     observer.observe(stage);
-    motion.addEventListener('change', syncMotion);
     document.addEventListener('visibilitychange', syncTab);
     return () => {
       observer.disconnect();
-      motion.removeEventListener('change', syncMotion);
       document.removeEventListener('visibilitychange', syncTab);
     };
   });
@@ -109,10 +103,9 @@
   </div>
 {/if}
 
-<div class="service-brief" bind:this={stage} class:at-rest={paused || !visible || hidden} style:--light={colors[layer]}>
+<div class="service-brief" bind:this={stage} class:at-rest={!visible || hidden} style:--light={colors[layer]}>
   <div class="brief-label">
     <span>{slug ? 'What to send' : 'Website services'}</span>
-    <button type="button" aria-pressed={paused} onclick={() => paused = !paused}>{paused ? 'Play motion' : 'Pause motion'}</button>
   </div>
   <svg class="brief-model" viewBox="0 0 600 362" fill="none" aria-hidden="true">
     <defs>
@@ -242,7 +235,6 @@
     border-radius:6px; box-shadow:none; background:#0a1724b8; color:#b8cfdc; font:500 13px/1.35 var(--font-body);
     transition:background-color .2s ease, border-color .2s ease;
   }
-  .brief-label button { font-size:11px; min-height:36px; }
   .service-brief button:hover { color:#fff; border-color:#90cbd9; }
   .brief-model { display:block; margin:auto; width:100%; height:auto; max-height:345px; }
   .strand { stroke-dasharray:12 320; animation:brief-flow 5s linear infinite; }

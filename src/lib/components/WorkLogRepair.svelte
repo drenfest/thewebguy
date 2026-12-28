@@ -1,32 +1,16 @@
 <script>
   import { onMount } from "svelte";
+  import { followMotion } from "$lib/motion/preference.js";
   import { fixNoteUrl } from "$lib/data/content.js";
   import { createFormSignal } from "$lib/motion/form-signal.js";
 
   let { note } = $props();
   let canvas;
-  let paused = $state(false);
-  let animation;
 
   onMount(() => {
-    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
-    paused = preference.matches;
-    animation = createFormSignal(canvas, paused);
-    const updatePreference = () => {
-      paused = preference.matches;
-      animation.setPaused(paused);
-    };
-    preference.addEventListener("change", updatePreference);
-    return () => {
-      preference.removeEventListener("change", updatePreference);
-      animation.destroy();
-    };
+    return followMotion(createFormSignal(canvas, true));
   });
 
-  function toggleMotion() {
-    paused = !paused;
-    animation?.setPaused(paused);
-  }
 </script>
 
 <section class="work-repair" id="work-log-repair" aria-labelledby="home-repair-heading">
@@ -50,9 +34,6 @@
     </div>
   </div>
   <p class="work-repair__caption"><span aria-hidden="true"></span> Signal flow / failed vs. working form</p>
-  <button class="work-repair__motion" type="button" aria-pressed={paused} onclick={toggleMotion}>
-    <span aria-hidden="true">{paused ? "▷" : "Ⅱ"}</span> {paused ? "Resume motion" : "Pause motion"}
-  </button>
 </section>
 
 <style>
@@ -79,11 +60,9 @@
   .work-repair__index span { color: #b1d9e6; }
   .work-repair .work-repair__caption { position: absolute; bottom: 34px; left: clamp(24px, 7vw, 125px); display: flex; align-items: center; gap: 12px; margin: 0; color: #93aebb; font-size: 10px; line-height: 1.6; letter-spacing: .12em; text-transform: uppercase; }
   .work-repair__caption span { width: 24px; height: 1px; background: linear-gradient(90deg, #50a8e3, #9cefae); }
-  .work-repair .work-repair__motion { position: absolute; bottom: 24px; right: clamp(24px, 7vw, 125px); display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 9px 13px; color: #adcad9; background: #0e1b25; border: 1px solid #89c9e433; border-radius: 5px; font: inherit; font-size: 11px; cursor: pointer; }
-  .work-repair .work-repair__motion:hover { color: #fff; background: #1b3544; }
-  .work-repair :is(a, button):focus-visible { outline: 2px solid #b6f0c8; outline-offset: 5px; }
+  .work-repair a:focus-visible { outline: 2px solid #b6f0c8; outline-offset: 5px; }
   @media (max-width: 800px) {
-    .work-repair { display: block; min-height: 0; padding: 40px 24px 90px; }
+    .work-repair { display: block; min-height: 0; padding: 40px 24px; }
     .work-repair__grid { grid-template-columns: 1fr; gap: 0; }
     .work-repair__grid::before { grid-column: 1; grid-row: 1; height: 48vw; min-height: 350px; max-height: 440px; }
     .work-repair__copy { grid-column: 1; grid-row: 2; }
@@ -92,6 +71,5 @@
     .work-repair__row { grid-template-columns: 70px 1fr; }
     .work-repair .work-repair__caption { display: none; }
     .work-repair .work-repair__index { top: 22px; left: 24px; font-size: 9px; }
-    .work-repair .work-repair__motion { bottom: 20px; right: 24px; }
   }
 </style>

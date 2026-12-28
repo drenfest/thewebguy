@@ -1,12 +1,12 @@
 <script>
   import { onMount } from "svelte";
+  import { followMotion } from "$lib/motion/preference.js";
   import { page } from "$app/state";
   import { quoteOptions } from "$lib/data/quote-options.js";
   import { contactHrefWithContext } from "$lib/contact-context.js";
   import { createQuoteStart } from "$lib/motion/quote-start.js";
 
   let activeIndex = $state(0);
-  let paused = $state(false);
   let canvas;
   let animation;
   const activeOption = $derived(quoteOptions[activeIndex]);
@@ -23,14 +23,9 @@
     event.preventDefault();
     selectOption(event.key === "Home" ? 0 : event.key === "End" ? quoteOptions.length - 1 : (index + (event.key === "ArrowDown" ? 1 : -1) + quoteOptions.length) % quoteOptions.length, true);
   }
-  function toggleMotion() { paused = !paused; animation?.setPaused(paused); }
   onMount(() => {
-    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
-    paused = preference.matches;
-    animation = createQuoteStart(canvas, paused);
-    const updatePreference = () => { paused = preference.matches; animation.setPaused(paused); };
-    preference.addEventListener("change", updatePreference);
-    return () => { preference.removeEventListener("change", updatePreference); animation.destroy(); };
+    animation = createQuoteStart(canvas, true);
+    return followMotion(animation);
   });
 </script>
 
@@ -51,7 +46,7 @@
       <div>
         <div class="qs-visual">
           <canvas bind:this={canvas} aria-hidden="true"></canvas>
-          <div class="qs-paneltop"><span class="qs-overline">Different starting points. One way forward.</span><button class="qs-pause" type="button" aria-pressed={paused} onclick={toggleMotion}><span aria-hidden="true">{paused ? "▷" : "Ⅱ"}</span> {paused ? "Play motion" : "Pause motion"}</button></div>
+          <div class="qs-paneltop"><span class="qs-overline">Different starting points. One way forward.</span></div>
           <div class="qs-panelbottom">
             <p class="qs-overline">{activeOption.overline}</p>
             <div aria-live="polite"><h3 class="qs-active">{activeOption.heading}</h3><p class="qs-detail">{activeOption.detail}</p></div>
@@ -90,7 +85,6 @@
 .twg-start .qs-paneltop,.twg-start .qs-panelbottom{position:relative; z-index:1}
 .twg-start .qs-paneltop{display:flex; justify-content:space-between; align-items:center; gap:10px}
 .twg-start .qs-overline{font:10px ui-monospace,monospace; letter-spacing:.14em; text-transform:uppercase; color:#9cbfcf}
-.twg-start .qs-pause{border:1px solid #b3d8e32a; border-radius:5px; background:#101b25a0; color:#a8c2cf; font-size:11px; padding:7px 10px; cursor:pointer}
 .twg-start .qs-panelbottom{padding-top:280px}
 .twg-start .qs-detail{font-size:13px; color:#a6bac6; line-height:1.6; margin:10px 0 20px; min-height:44px}
 .twg-start .qs-active{font-size:clamp(22px,2vw,32px); font-weight:600; letter-spacing:-.035em; margin:8px 0 0; line-height:1.2}
@@ -121,12 +115,10 @@
 @media(prefers-reduced-motion:reduce){.twg-start *{transition:none!important}
 }
 
-
   .twg-start { --ink: #eef4f8; --muted: #b9c7d0; scroll-margin-top: 88px; }
   .twg-start h2, .twg-start .qs-active { color: #eef4f8; font-family: inherit; }
   .twg-start .qs-tag { margin: 0; }
   .twg-start .qs-option strong { color: inherit; }
   .twg-start .qs-overline { margin: 0; font: 10px ui-monospace, monospace; color: #9cbfcf; letter-spacing: .14em; text-transform: uppercase; }
-  .twg-start .qs-pause { flex-shrink: 0; min-height: 44px; }
   .qs-anchor { position: absolute; top: 0; left: 0; scroll-margin-top: 88px; }
 </style>

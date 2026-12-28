@@ -1,5 +1,6 @@
 <script>
   import { onMount } from "svelte";
+  import { followMotion } from "$lib/motion/preference.js";
   import { page } from "$app/state";
   import { contactHrefWithContext, isContactTarget } from "$lib/contact-context.js";
   import { createLivingCta } from "$lib/motion/living-cta.js";
@@ -17,18 +18,12 @@
   let primary;
   let secondary = $state();
   let animation;
-  let paused = $state(false);
   const primaryTarget = $derived(contactHrefWithContext(primaryHref, { sourcePath: page.url.pathname, sourceTitle, sourceCta: label }));
   const secondaryTarget = $derived(contactHrefWithContext(secondaryHref, { sourcePath: page.url.pathname, sourceTitle, sourceCta: secondaryLabel }));
   function linkTitle(text, href) { return isContactTarget(href) ? "Request a free quote for website development and repairs" : text; }
-  function toggleMotion() { paused = !paused; animation?.setPaused(paused); }
   onMount(() => {
-    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
-    paused = preference.matches;
-    animation = createLivingCta(canvas, [primary, secondary], paused);
-    const updatePreference = () => { paused = preference.matches; animation.setPaused(paused); };
-    preference.addEventListener("change", updatePreference);
-    return () => { preference.removeEventListener("change", updatePreference); animation.destroy(); };
+    animation = createLivingCta(canvas, [primary, secondary], true);
+    return followMotion(animation);
   });
 </script>
 
@@ -58,7 +53,6 @@
       {#if note}<p class="tc-note">{note}</p>{/if}
     </div>
   </div>
-  <div class="tc-foot"><button class="tc-pause" type="button" aria-pressed={paused} onclick={toggleMotion}><span aria-hidden="true">{paused ? "▷" : "Ⅱ"}</span> {paused ? "Resume motion" : "Pause motion"}</button></div>
 </section>
 
 <style>
@@ -79,14 +73,11 @@
 .twg-cta .tc-arrow{font-size:25px; font-weight:400; line-height:1}
 .twg-cta .tc-secondary{display:flex; justify-content:space-between; gap:10px; align-items:center; padding:17px 20px; min-height:54px; border:1px solid #a1dbd645; border-radius:9px; background:#0b1723d9; color:#e3f7f5; font-size:14px; font-weight:650; text-decoration:none; backdrop-filter:blur(10px); transition:background .2s,border-color .2s}
 .twg-cta .tc-secondary:hover,.twg-cta .tc-secondary:focus-visible{border-color:#a5f5df; background:#19363e}
-.twg-cta a:focus-visible,.twg-cta button:focus-visible{outline:2px solid white; outline-offset:4px}
+.twg-cta a:focus-visible{outline:2px solid white; outline-offset:4px}
 .twg-cta .tc-detail{background:#0b141eeb; border:1px solid #91b4c625; border-radius:9px; padding:17px 20px}
 .twg-cta .tc-detail h3{font-size:14px; margin:0 0 6px; color:#e4f0f5}
 .twg-cta .tc-detail p{font-size:13px; line-height:1.6; color:#b4c3ce}
 .twg-cta .tc-note{font-size:12px; color:#b3c9cd; line-height:1.5; text-align:center; text-shadow:0 1px 8px #000}
-.twg-cta .tc-foot{max-width:1500px; display:flex; justify-content:flex-end; margin:10px auto 0}
-.twg-cta .tc-pause{color:#aabfc9; background:none; border:1px solid #8db0c02e; border-radius:5px; padding:6px 10px; font:11px system-ui; cursor:pointer}
-.twg-cta .tc-pause:hover{color:white}
 .twg-cta .tc-compact{min-height:310px}
 .twg-cta .tc-corner{position:absolute; inset:12px; pointer-events:none; border:1px solid #b2ede90c; border-radius:12px}
 .twg-cta .tc-copy,.twg-cta .tc-actions{z-index:1}
@@ -100,12 +91,10 @@
 @media(prefers-reduced-motion:reduce){.twg-cta *{transition:none!important}
 }
 
-
   .twg-cta { --ink: #edf7fc; --muted: #b7c5d0; --line: #91b4c625; scroll-margin-top: 88px; }
   .twg-cta.twg-cta--inset { padding: 48px 0 0; background: transparent; border: 0; }
   .twg-cta .tc-copy .tc-kicker { margin: 0; font-size: 11px; color: #a1e4d7; }
   .twg-cta h2, .twg-cta h3 { font-family: inherit; }
   .twg-cta .tc-detail p { font-size: 13px; }
   .twg-cta .tc-actions .tc-note { font-size: 12px; color: #b3c9cd; }
-  .twg-cta .tc-pause { min-height: 44px; }
 </style>

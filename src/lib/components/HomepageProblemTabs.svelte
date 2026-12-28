@@ -1,11 +1,11 @@
 <script>
   import { onMount } from "svelte";
+  import { followMotion } from "$lib/motion/preference.js";
   import { contactHrefWithContext } from "$lib/contact-context.js";
   import { createProblemGuide } from "$lib/motion/problem-guide.js";
 
   let { items = [] } = $props();
   let activeIndex = $state(0);
-  let paused = $state(false);
   let canvas = $state();
   let animation;
   const activeRoute = $derived(items[activeIndex] || items[0]);
@@ -25,17 +25,12 @@
     selectRoute(next);
     document.getElementById("homepage-problem-tab-" + next)?.focus();
   }
-  function toggleMotion() { paused = !paused; animation?.setPaused(paused); }
 
   onMount(() => {
     if (!canvas || !items.length) return;
-    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
-    paused = preference.matches;
-    animation = createProblemGuide(canvas, items, paused);
+    animation = createProblemGuide(canvas, items, true);
     animation.setActiveIndex(activeIndex);
-    const updatePreference = () => { paused = preference.matches; animation.setPaused(paused); };
-    preference.addEventListener("change", updatePreference);
-    return () => { preference.removeEventListener("change", updatePreference); animation.destroy(); };
+    return followMotion(animation);
   });
 </script>
 
@@ -80,7 +75,6 @@
             <div class="pg-viz">
               <canvas bind:this={canvas} aria-hidden="true"></canvas>
               <div class="pg-viz-caption"><span>{activeRoute.visual}</span><span>Illustration</span></div>
-              <button type="button" class="pg-pause" aria-pressed={paused} onclick={toggleMotion}>{paused ? "Play motion" : "Pause motion"}</button>
             </div>
           </div>
           <div class="pg-detail">
@@ -122,7 +116,7 @@
 .pg-choice:hover{background:#203a4355; color:white}
 .pg-choice[aria-selected=true]{background:linear-gradient(90deg,#77dca91c,#75c6f00b); border-left-color:#9af1b7; color:#f1fff6; font-weight:650}
 .pg-choice[aria-selected=true] .pg-arrow,.pg-choice[aria-selected=true] .pg-number{color:#a0edb8}
-.pg-choice:focus-visible,.pg-link:focus-visible,.pg-pause:focus-visible{outline:2px solid #a9eac0; outline-offset:-3px}
+.pg-choice:focus-visible,.pg-link:focus-visible{outline:2px solid #a9eac0; outline-offset:-3px}
 .pg-main{padding:clamp(23px,3vw,43px); min-width:0; position:relative}
 .pg-top{display:grid; grid-template-columns:minmax(0,1fr) minmax(190px,.86fr); gap:26px; align-items:start}
 .pg-kicker{color:#91d8af; font:10px/1.5 ui-monospace,monospace; letter-spacing:.12em; text-transform:uppercase}
@@ -132,7 +126,6 @@
 .pg-viz canvas{position:absolute; inset:0; width:100%; height:100%; display:block}
 .pg-viz-caption{position:absolute; inset:11px 12px auto; display:flex; justify-content:space-between; align-items:center; color:#a4c9d6; font:9px ui-monospace,monospace; letter-spacing:.08em; text-transform:uppercase; pointer-events:none}
 .pg-viz-caption span:last-child{color:#6f8b97}
-.pg-pause{position:absolute; bottom:7px; right:8px; background:#08121bd9; border:1px solid #8fb2c038; color:#a3bdc7; border-radius:4px; padding:5px 8px; font:10px ui-monospace,monospace}
 .pg-detail{display:grid; grid-template-columns:1fr 1fr; gap:24px; margin:27px 0 25px; padding-top:23px; border-top:1px solid #9ac4d31e}
 .pg-detail h4,.pg-related-label{font-size:10px; text-transform:uppercase; letter-spacing:.13em; color:#80a7b7; margin:0 0 12px; font-weight:700}
 .pg-detail ul{padding:0; margin:0; list-style:none; display:grid; gap:9px; color:#d2dce2; font-size:13px; line-height:1.5}
@@ -172,7 +165,6 @@
 .pg-head p{font-size:14px}
 }
 
-
   .problem-guide .pg-eyebrow { display: flex; align-items: center; gap: 12px; margin: 0; color: #86cbdd; font-size: 10px; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; }
 
   .pg-eyebrow::before { content: ""; width: 26px; height: 1px; flex-shrink: 0; background: #7ddcaa; }
@@ -194,8 +186,6 @@
   .problem-guide .pg-quote { display: inline-flex; align-items: center; gap: 20px; min-height: 44px; padding: 12px 15px; border: 1px solid #b6f0c8; border-radius: 6px; color: #071c19; background: #b6f0c8; font-size: 12px; font-weight: 600; text-decoration: none; white-space: nowrap; }
 
   .problem-guide .pg-quote:hover { background: #d5ffe0; }
-
-  .problem-guide .pg-pause { min-height: 32px; cursor: pointer; }
 
   .problem-guide .pg-quote:focus-visible, .problem-guide .pg-mobile select:focus-visible { outline: 2px solid #a9eac0; outline-offset: 4px; }
 
