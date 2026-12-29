@@ -50,7 +50,7 @@
 </script>
 
 <Seo
-  title={`${tag.label} Blog Tag | The Web Guy`}
+  title={tag.metaTitle || `${tag.label} Blog Tag | The Web Guy`}
   description={`${tag.label} posts from The Web Guy. ${tag.description}`}
   schema={seoSchema}
 />

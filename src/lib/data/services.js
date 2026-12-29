@@ -671,7 +671,7 @@ export const coreServicePages = [
   },
   {
     slug: "security-hosting-reliability",
-    title: "Website Security, Hosting and Reliability Support | The Web Guy",
+    title: "Website Security, Hosting and Reliability | The Web Guy",
     meta: "Get practical website reliability support for DNS, SSL, Cloudflare, hosting, backups, WordPress hardening, suspicious scripts, and stability fixes.",
     h1: "Website Security, Hosting and Reliability Support",
     eyebrow: "Security & Reliability",

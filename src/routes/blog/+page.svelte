@@ -182,7 +182,7 @@
 
 <Seo
   title="Website Troubleshooting Blog | The Web Guy"
-  description="Practical website troubleshooting posts about broken layouts, JavaScript bugs, forms, embeds, tracking scripts, CMS weirdness, WordPress, SEO, and technical website support."
+  description="Find practical guides to fixing website layouts, JavaScript errors, forms, embeds and tracking. Explore WordPress and technical SEO troubleshooting."
   schema={seoSchema}
 />
 

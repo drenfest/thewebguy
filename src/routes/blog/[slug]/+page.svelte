@@ -307,7 +307,7 @@
   }
 </script>
 
-<Seo title={post.title.includes("|") ? post.title : `${post.title} | The Web Guy`} description={post.meta} schema={seoSchema} />
+<Seo title={post.metaTitle || (post.title.includes("|") ? post.title : `${post.title} | The Web Guy`)} description={post.meta} schema={seoSchema} />
 
 <main class={`blog-post-page blog-post-${post.slug}`}>
   {#if post.informational}

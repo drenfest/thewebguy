@@ -18,7 +18,7 @@
   import { quotePricing as pricing, quoteQuestions as questions } from "$lib/data/quote-options.js";
 </script>
 
-<Seo title="How Website Quotes Work | The Web Guy" description="Website support typically ranges from $70 to $90 per hour, with volume rates and fixed project quotes available. Agree the scope and cost before paid work begins." schema={schemaList(breadcrumbSchema(breadcrumbs, "/rate/"), faqSchema(questions))} />
+<Seo title="How Website Quotes Work | The Web Guy" description="Website support typically costs $70 to $90 per hour. Volume rates and fixed quotes are available. We agree on scope and cost before paid work starts." schema={schemaList(breadcrumbSchema(breadcrumbs, "/rate/"), faqSchema(questions))} />
 <main>
   <Hero compact={true} showCapabilityLinks={false} eyebrow="How quotes work" h1="Start With the Problem. Get a Clear Quote." intro="You should know what the work covers and what it costs before committing. Send the site or project goal, and I will help define a useful next step." cta="Get a Free Quote" ctaHref="#quote-form" secondary="What to Send" secondaryHref="#quote-details" image={staticHeroImages.rate} />
   <Breadcrumbs items={breadcrumbs} />

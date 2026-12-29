@@ -144,6 +144,9 @@
       <dl class="stat-list">
         {#each site.quickStats as [label, value]}<div><dt>{label}</dt><dd>{value}</dd></div>{/each}
       </dl>
+      {#if site.slug === "hammernest-handyman"}
+        <p>For another local service website, compare the service pages and search history in the <a class="text-link" href={siteForSaleUrl("roof-king")} title="Review the sold Roof King roofing website, page inventory and search performance">sold Roof King listing</a>.</p>
+      {/if}
     </div>
     <div class="listing-breakdown">
       {#each site.sections as section, index}

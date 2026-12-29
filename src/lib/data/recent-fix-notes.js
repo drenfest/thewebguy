@@ -39,7 +39,7 @@ export const recentFixNotes = [
     ],
     "screenshot": null,
     "screenshotAlt": null,
-    "metaTitle": "Published Local Treatment Pages With Correct Clinic Maps | The Web Guy",
+    "metaTitle": "Matched Local Treatment Pages to Clinic Maps | The Web Guy",
     "metaDescription": "Local treatment pages needed approved content, correct maps and links from their parent location page."
   },
   {
@@ -124,7 +124,7 @@ export const recentFixNotes = [
     ],
     "screenshot": null,
     "screenshotAlt": null,
-    "metaTitle": "Built Reusable Careers Cards and Filtered Project Galleries | The Web Guy",
+    "metaTitle": "Built Careers Cards and Gallery Filters | The Web Guy",
     "metaDescription": "A site needed reusable job listings and browsable project-theme galleries within its existing design."
   },
   {
@@ -166,7 +166,7 @@ export const recentFixNotes = [
     ],
     "screenshot": null,
     "screenshotAlt": null,
-    "metaTitle": "Restored an Embed Loader and Repaired Its Responsive Styling | The Web Guy",
+    "metaTitle": "Repaired an Embed Loader and Mobile Styles | The Web Guy",
     "metaDescription": "Saving a page removed a project-and-review embed loader, while insecure assets and shared button styles disrupted its appearance."
   },
   {
@@ -208,7 +208,7 @@ export const recentFixNotes = [
     ],
     "screenshot": null,
     "screenshotAlt": null,
-    "metaTitle": "Launched a Reviewed Store Theme With Accessibility Checks | The Web Guy",
+    "metaTitle": "Launched a Store Theme With Accessibility Work | The Web Guy",
     "metaDescription": "A prepared store theme needed a rollback copy, accessibility corrections and final public verification before launch."
   },
   {
@@ -250,7 +250,7 @@ export const recentFixNotes = [
     ],
     "screenshot": null,
     "screenshotAlt": null,
-    "metaTitle": "Restored Shared Styles and Resources Across a Static Website | The Web Guy",
+    "metaTitle": "Restored Styles and Assets on a Static Site | The Web Guy",
     "metaDescription": "Broken stylesheet bundles and malformed resource URLs disrupted multiple page families and shared interactions."
   },
   {
@@ -292,7 +292,7 @@ export const recentFixNotes = [
     ],
     "screenshot": null,
     "screenshotAlt": null,
-    "metaTitle": "Published Illustrated Guide Posts Through a Draft Review Workflow | The Web Guy",
+    "metaTitle": "Published Illustrated Guides From Drafts | The Web Guy",
     "metaDescription": "Supplied guides needed consistent WordPress layouts, optimized illustrations and a draft review before publication."
   },
   {
@@ -334,7 +334,7 @@ export const recentFixNotes = [
     ],
     "screenshot": null,
     "screenshotAlt": null,
-    "metaTitle": "Prepared a Domain Launch and Verified Form Delivery | The Web Guy",
+    "metaTitle": "Prepared a Domain and Verified Form Delivery | The Web Guy",
     "metaDescription": "A staged website needed production URLs, indexability and working form notifications before its DNS cutover."
   },
   {
@@ -373,7 +373,7 @@ export const recentFixNotes = [
     ],
     "screenshot": null,
     "screenshotAlt": null,
-    "metaTitle": "Traced Email DNS Verification to the Authoritative Provider | The Web Guy",
+    "metaTitle": "Found the DNS Host for Email Verification | The Web Guy",
     "metaDescription": "Email verification records had been entered at a DNS provider that was not authoritative for the domain."
   },
   {
@@ -415,7 +415,7 @@ export const recentFixNotes = [
     ],
     "screenshot": null,
     "screenshotAlt": null,
-    "metaTitle": "Restored a WordPress Backup and Optimized Its Media Delivery | The Web Guy",
+    "metaTitle": "Restored WordPress and Improved Media Delivery | The Web Guy",
     "metaDescription": "A WordPress migration package needed restoration, host-specific cleanup and smaller media assets before transfer."
   },
   {
@@ -458,7 +458,7 @@ export const recentFixNotes = [
     ],
     "screenshot": null,
     "screenshotAlt": null,
-    "metaTitle": "Recorded a Single Conversion From a Cross-Domain Form Confirmation | The Web Guy",
+    "metaTitle": "Counted One Conversion Across Two Domains | The Web Guy",
     "metaDescription": "A third-party embedded form did not reliably report successful lead creation to the website measurement setup."
   },
   {
@@ -498,7 +498,7 @@ export const recentFixNotes = [
     ],
     "screenshot": null,
     "screenshotAlt": null,
-    "metaTitle": "Aligned Homepage Phone Wording Across Visible Copy and Metadata | The Web Guy",
+    "metaTitle": "Aligned Homepage Phone Copy and Metadata | The Web Guy",
     "metaDescription": "A homepage phone reference needed consistent wording in its introduction and search and sharing descriptions."
   },
   {
@@ -540,7 +540,7 @@ export const recentFixNotes = [
     ],
     "screenshot": null,
     "screenshotAlt": null,
-    "metaTitle": "Published a PDF Article and Separated Unbilled Accessibility Work | The Web Guy",
+    "metaTitle": "Published a PDF and Logged Accessibility Work | The Web Guy",
     "metaDescription": "A supplied PDF article needed the established web layout, responsive imagery and publication metadata."
   },
   {
@@ -578,8 +578,8 @@ export const recentFixNotes = [
     ],
     "screenshot": null,
     "screenshotAlt": null,
-    "metaTitle": "Replaced a Website Logo With the Approved Asset | The Web Guy",
-    "metaDescription": "The public website still displayed an outdated logo."
+    "metaTitle": "Replaced an Outdated Website Logo | The Web Guy",
+    "metaDescription": "I replaced an outdated website logo with the approved image and checked that the new logo displayed correctly."
   },
   {
     "title": "Added a Single Project and Review Embed to a Homepage",
@@ -620,7 +620,7 @@ export const recentFixNotes = [
     ],
     "screenshot": null,
     "screenshotAlt": null,
-    "metaTitle": "Added a Single Project and Review Embed to a Homepage | The Web Guy",
+    "metaTitle": "Added a Homepage Project and Review Embed | The Web Guy",
     "metaDescription": "A homepage needed a supplied project-and-review embed without duplicate containers or loader scripts."
   },
   {
@@ -663,7 +663,7 @@ export const recentFixNotes = [
     ],
     "screenshot": null,
     "screenshotAlt": null,
-    "metaTitle": "Cleaned Homepage SEO and Consolidated Duplicate Responsive Forms | The Web Guy",
+    "metaTitle": "Fixed Homepage SEO and Duplicate Forms | The Web Guy",
     "metaDescription": "A homepage contained duplicate responsive forms, inconsistent headings and outdated search and business information."
   },
   {
@@ -705,7 +705,7 @@ export const recentFixNotes = [
     ],
     "screenshot": null,
     "screenshotAlt": null,
-    "metaTitle": "Published a Linked Article Pair With Source and Image Checks | The Web Guy",
+    "metaTitle": "Published Linked Articles After Source Checks | The Web Guy",
     "metaDescription": "Two supplied articles needed the existing article layout, contextual links, responsive visuals and checked technical claims."
   },
   {
@@ -747,7 +747,7 @@ export const recentFixNotes = [
     ],
     "screenshot": null,
     "screenshotAlt": null,
-    "metaTitle": "Published an Owner Profile With Authorship and Navigation Links | The Web Guy",
+    "metaTitle": "Published an Owner Profile With Author Links | The Web Guy",
     "metaDescription": "A business needed a supplied owner biography represented consistently in its website navigation and structured data."
   },
   {
@@ -789,7 +789,7 @@ export const recentFixNotes = [
     ],
     "screenshot": null,
     "screenshotAlt": null,
-    "metaTitle": "Published a Blog Batch Using Shared Templates and Existing Photography | The Web Guy",
+    "metaTitle": "Published Blog Posts Using Existing Templates | The Web Guy",
     "metaDescription": "Supplied blog drafts needed faithful content implementation using an established article template and image library."
   },
   {
@@ -832,7 +832,7 @@ export const recentFixNotes = [
     ],
     "screenshot": null,
     "screenshotAlt": null,
-    "metaTitle": "Prepared Article Pair and Published One After Content Review | The Web Guy",
+    "metaTitle": "Prepared Two Articles and Published One | The Web Guy",
     "metaDescription": "Related assignments covered an article pair, additional website content previews and a separately approved article publication."
   },
   {
@@ -875,7 +875,7 @@ export const recentFixNotes = [
     ],
     "screenshot": null,
     "screenshotAlt": null,
-    "metaTitle": "Built a Service Page With Scoped Claims and Related Destinations | The Web Guy",
+    "metaTitle": "Built a Service Page With Related Links | The Web Guy",
     "metaDescription": "A new specialist service page needed useful process details and related links within an existing builder-based site."
   },
   {
@@ -916,7 +916,7 @@ export const recentFixNotes = [
     "screenshot": null,
     "screenshotAlt": null,
     "metaTitle": "Removed an Obsolete Shared Footer Credit | The Web Guy",
-    "metaDescription": "A shared footer still linked to a former website provider."
+    "metaDescription": "I removed a former provider’s credit and link from the shared footer, then checked the published site to confirm the change."
   },
   {
     "title": "Optimized Sitewide Loading With Preserved Analytics and Content",
@@ -958,7 +958,7 @@ export const recentFixNotes = [
     ],
     "screenshot": null,
     "screenshotAlt": null,
-    "metaTitle": "Optimized Sitewide Loading With Preserved Analytics and Content | The Web Guy",
+    "metaTitle": "Optimized Site Loading and Preserved Analytics | The Web Guy",
     "metaDescription": "A content site needed faster mobile loading alongside approved homepage, disclosure and technical SEO updates."
   },
   {
@@ -1000,7 +1000,7 @@ export const recentFixNotes = [
     ],
     "screenshot": null,
     "screenshotAlt": null,
-    "metaTitle": "Implemented a Sitewide Brief With Redirects and Stored URL Cleanup | The Web Guy",
+    "metaTitle": "Added Redirects and Cleaned Up Stored URLs | The Web Guy",
     "metaDescription": "A multi-page website brief required content changes, new service pages and consistent production URLs without disturbing leads or tracking."
   },
   {
@@ -1043,7 +1043,7 @@ export const recentFixNotes = [
     ],
     "screenshot": null,
     "screenshotAlt": null,
-    "metaTitle": "Reduced Shared Layout Work While Preserving Builder Editing | The Web Guy",
+    "metaTitle": "Simplified Layouts for Visual Page Editing | The Web Guy",
     "metaDescription": "Repeated header measurements, heavy assets and third-party scripts limited sitewide performance on a builder-managed website."
   },
   {
@@ -1086,7 +1086,7 @@ export const recentFixNotes = [
     ],
     "screenshot": null,
     "screenshotAlt": null,
-    "metaTitle": "Replaced a WordPress Website With Preserved Redirects and Mail Setup | The Web Guy",
+    "metaTitle": "Replaced a WordPress Site and Kept Redirects | The Web Guy",
     "metaDescription": "A replacement website needed its historical URL paths, form entries, access and tracking preserved across domains."
   },
   {
@@ -1129,7 +1129,7 @@ export const recentFixNotes = [
     ],
     "screenshot": null,
     "screenshotAlt": null,
-    "metaTitle": "Removed Matching Malware From Theme Files and Stored Scripts | The Web Guy",
+    "metaTitle": "Removed Malware From Theme Files and Scripts | The Web Guy",
     "metaDescription": "A WordPress infection appeared in both theme code and database-managed global script settings."
   },
   {
@@ -1172,7 +1172,7 @@ export const recentFixNotes = [
     ],
     "screenshot": null,
     "screenshotAlt": null,
-    "metaTitle": "Replaced Submit Attempt Conversions With Confirmed Form Success | The Web Guy",
+    "metaTitle": "Counted Confirmed Form Submissions | The Web Guy",
     "metaDescription": "A generic form trigger counted invalid submissions with required-field errors as successful conversions."
   },
   {
@@ -1214,11 +1214,11 @@ export const recentFixNotes = [
     ],
     "screenshot": null,
     "screenshotAlt": null,
-    "metaTitle": "Added a Registration Credential With Its Supporting Document | The Web Guy",
+    "metaTitle": "Linked a Registration Statement to Its Permit | The Web Guy",
     "metaDescription": "A shared licensing footer needed an approved registration statement linked to its supporting permit."
   },
   {
-    "title": "Updated Service Coverage and Quote Options Without Losing Existing Content",
+    "title": "Updated Service Coverage and Quote Options While Keeping Existing Copy",
     "slug": "updated-service-coverage-and-quote-options-without-losing-existing-content",
     "date": "2026-12-10",
     "displayDate": "December 10, 2026",
@@ -1256,7 +1256,7 @@ export const recentFixNotes = [
     ],
     "screenshot": null,
     "screenshotAlt": null,
-    "metaTitle": "Updated Service Coverage and Quote Options Without Losing Existing Content | The Web Guy",
+    "metaTitle": "Updated Service Coverage and Quote Options | The Web Guy",
     "metaDescription": "A business needed revised service coverage, public contact links and an additional service in its quote flow."
   },
   {
@@ -1299,7 +1299,7 @@ export const recentFixNotes = [
     ],
     "screenshot": null,
     "screenshotAlt": null,
-    "metaTitle": "Published a Resource Article With Nonrepeating Internal Destinations | The Web Guy",
+    "metaTitle": "Published a Guide With Distinct Internal Links | The Web Guy",
     "metaDescription": "A supplied educational article needed source checks, relevant imagery and contextual links without repeated destinations."
   },
   {
@@ -1342,7 +1342,7 @@ export const recentFixNotes = [
     ],
     "screenshot": null,
     "screenshotAlt": null,
-    "metaTitle": "Published an Article Pair With Verified File Hashes | The Web Guy",
+    "metaTitle": "Verified File Hashes for Two Articles | The Web Guy",
     "metaDescription": "A pair of supplied documents needed complete web articles and a controlled file-transfer release."
   },
   {
@@ -1384,7 +1384,7 @@ export const recentFixNotes = [
     ],
     "screenshot": null,
     "screenshotAlt": null,
-    "metaTitle": "Unclipped a Mobile Dropdown and Preserved Its Scrollable Links | The Web Guy",
+    "metaTitle": "Fixed a Clipped Mobile Dropdown Menu | The Web Guy",
     "metaDescription": "A mobile dropdown inherited its narrow trigger width and clipped most menu labels and destinations."
   },
   {
@@ -1427,7 +1427,7 @@ export const recentFixNotes = [
     ],
     "screenshot": null,
     "screenshotAlt": null,
-    "metaTitle": "Published a Guide With a Captioned Material Comparison Gallery | The Web Guy",
+    "metaTitle": "Published a Material Comparison Photo Guide | The Web Guy",
     "metaDescription": "A supplied guide needed contextual photography and a clear comparison gallery within its existing article layout."
   },
   {
@@ -1470,7 +1470,7 @@ export const recentFixNotes = [
     ],
     "screenshot": null,
     "screenshotAlt": null,
-    "metaTitle": "Contained a Recurring Plugin Infection and Restored Deleted Content | The Web Guy",
+    "metaTitle": "Contained a Plugin Attack and Restored Content | The Web Guy",
     "metaDescription": "Recurring malicious plugins injected scripts, and a later compromise removed legitimate published content."
   },
   {
@@ -1513,7 +1513,7 @@ export const recentFixNotes = [
     ],
     "screenshot": null,
     "screenshotAlt": null,
-    "metaTitle": "Consolidated Analytics Loading and Improved a Hosted Form Page | The Web Guy",
+    "metaTitle": "Updated Analytics and a Hosted Contact Form | The Web Guy",
     "metaDescription": "A site needed a published tag container and a clearer contact page while preserving its existing hosted form workflow."
   },
   {
@@ -1556,7 +1556,7 @@ export const recentFixNotes = [
     ],
     "screenshot": null,
     "screenshotAlt": null,
-    "metaTitle": "Standardized Visible FAQ Accordions and Their Schema Source | The Web Guy",
+    "metaTitle": "Matched FAQ Accordion Content and Schema | The Web Guy",
     "metaDescription": "FAQ presentation and legacy schema had drifted across a site while a new resource article was being prepared."
   },
   {
@@ -1599,11 +1599,11 @@ export const recentFixNotes = [
     ],
     "screenshot": null,
     "screenshotAlt": null,
-    "metaTitle": "Reconciled an Onsite SEO Brief and Installed Legacy Redirects | The Web Guy",
+    "metaTitle": "Updated Onsite SEO and Added Legacy Redirects | The Web Guy",
     "metaDescription": "An extensive onsite brief required checking prior work, implementing remaining changes and mapping retired URL variants."
   },
   {
-    "title": "Repaired a Builder Site With Responsive Images and Editable Footer Menus",
+    "title": "Repaired Responsive Images and Editable Footer Menus",
     "slug": "repaired-a-builder-site-with-responsive-images-and-editable-footer-menus",
     "date": "2026-12-10",
     "displayDate": "December 10, 2026",
@@ -1642,7 +1642,7 @@ export const recentFixNotes = [
     ],
     "screenshot": null,
     "screenshotAlt": null,
-    "metaTitle": "Repaired a Builder Site With Responsive Images and Editable Footer Menus | The Web Guy",
+    "metaTitle": "Fixed Responsive Images and Footer Menus | The Web Guy",
     "metaDescription": "A builder-managed site needed layout repairs, restored galleries and smaller image delivery without losing editable content."
   },
   {
@@ -1685,7 +1685,7 @@ export const recentFixNotes = [
     ],
     "screenshot": null,
     "screenshotAlt": null,
-    "metaTitle": "Implemented an Approved Multi-Page SEO Brief With Shared FAQ Data | The Web Guy",
+    "metaTitle": "Updated SEO and Shared FAQs Across Pages | The Web Guy",
     "metaDescription": "A multi-page service website needed approved onsite copy, new routes and consistent visible FAQ and schema output."
   },
   {
@@ -1728,7 +1728,7 @@ export const recentFixNotes = [
     ],
     "screenshot": null,
     "screenshotAlt": null,
-    "metaTitle": "Configured Authenticated Form Mail and Added a Review Widget | The Web Guy",
+    "metaTitle": "Set Up Form Email and Added a Review Widget | The Web Guy",
     "metaDescription": "A WordPress site needed authenticated form notifications and a supplied review widget."
   },
   {
@@ -1770,7 +1770,7 @@ export const recentFixNotes = [
     ],
     "screenshot": null,
     "screenshotAlt": null,
-    "metaTitle": "Updated a Store Banner Heading and Call to Action | The Web Guy",
+    "metaTitle": "Updated a Store Banner and Call to Action | The Web Guy",
     "metaDescription": "A store homepage banner needed approved heading and button wording while retaining its collection destination."
   },
   {
@@ -1813,7 +1813,7 @@ export const recentFixNotes = [
     ],
     "screenshot": null,
     "screenshotAlt": null,
-    "metaTitle": "Published a Technical Guide With Reusable Benefit Cards | The Web Guy",
+    "metaTitle": "Published a Guide With Reusable Benefit Cards | The Web Guy",
     "metaDescription": "A supplied technical article needed faithful implementation, supporting visuals and a reusable benefit-card layout."
   },
   {
@@ -1896,7 +1896,7 @@ export const recentFixNotes = [
     ],
     "screenshot": null,
     "screenshotAlt": null,
-    "metaTitle": "Applied Storewide Metadata and Redirect Corrections From Audit Reports | The Web Guy",
+    "metaTitle": "Fixed Store Metadata and Redirects | The Web Guy",
     "metaDescription": "A store audit identified repetitive or oversized metadata, heading gaps, incomplete social output and broken destinations."
   },
   {
@@ -1939,7 +1939,7 @@ export const recentFixNotes = [
     ],
     "screenshot": null,
     "screenshotAlt": null,
-    "metaTitle": "Updated a Business Address Across Content Maps and Directions | The Web Guy",
+    "metaTitle": "Updated an Address in Maps and Directions | The Web Guy",
     "metaDescription": "A business address change needed consistent updates in stored content, shared directions and map embeds."
   },
   {
@@ -1981,7 +1981,7 @@ export const recentFixNotes = [
     ],
     "screenshot": null,
     "screenshotAlt": null,
-    "metaTitle": "Restored a Static Homepage After an Archives Listing Appeared | The Web Guy",
+    "metaTitle": "Restored a Homepage That Showed Archives | The Web Guy",
     "metaDescription": "The main URL displayed a blog archive because WordPress no longer had its static homepage assigned."
   },
   {
@@ -2024,7 +2024,7 @@ export const recentFixNotes = [
     ],
     "screenshot": null,
     "screenshotAlt": null,
-    "metaTitle": "Replaced Provisional Gallery Images With Deduplicated Project Photos | The Web Guy",
+    "metaTitle": "Replaced Gallery Images With Project Photos | The Web Guy",
     "metaDescription": "Project-theme galleries still used provisional imagery while a large supplied photo set contained duplicates and oversized originals."
   },
   {
@@ -2064,8 +2064,8 @@ export const recentFixNotes = [
     ],
     "screenshot": null,
     "screenshotAlt": null,
-    "metaTitle": "Removed Unsupported Service Claims From Visible FAQs and Schema | The Web Guy",
-    "metaDescription": "Website FAQs described services that the business did not offer."
+    "metaTitle": "Corrected Service Claims in FAQs and Schema | The Web Guy",
+    "metaDescription": "I removed FAQ claims about services the business did not offer and checked that the visible answers matched the structured data."
   },
   {
     "title": "Recovered WordPress Site From Clean Packages and Backups",
@@ -2107,7 +2107,7 @@ export const recentFixNotes = [
     ],
     "screenshot": null,
     "screenshotAlt": null,
-    "metaTitle": "Recovered WordPress Site From Clean Packages and Backups | The Web Guy",
+    "metaTitle": "Restored WordPress From Clean Files and Backup | The Web Guy",
     "metaDescription": "A compromised WordPress installation contained malicious plugins, hidden administrator persistence and injected content."
   },
   {
@@ -2150,7 +2150,7 @@ export const recentFixNotes = [
     ],
     "screenshot": null,
     "screenshotAlt": null,
-    "metaTitle": "Cleaned Infected Legacy Files and Repaired Duplicate Form Markup | The Web Guy",
+    "metaTitle": "Cleaned Infected Files and Fixed Form Markup | The Web Guy",
     "metaDescription": "Infected cached and legacy theme files required cleanup, while obsolete form markup interfered with active forms."
   },
   {
@@ -2193,7 +2193,7 @@ export const recentFixNotes = [
     ],
     "screenshot": null,
     "screenshotAlt": null,
-    "metaTitle": "Redesigned a Service Website While Preserving Its Copy and Forms | The Web Guy",
+    "metaTitle": "Redesigned a Site and Preserved Existing Forms | The Web Guy",
     "metaDescription": "A service website needed clearer page structure, simpler navigation and more usable galleries without discarding established copy and branding."
   },
   {
@@ -2274,7 +2274,7 @@ export const recentFixNotes = [
     ],
     "screenshot": null,
     "screenshotAlt": null,
-    "metaTitle": "Repaired a Fleet Website and Updated Its Vehicle Galleries | The Web Guy",
+    "metaTitle": "Repaired a Fleet Website and Vehicle Galleries | The Web Guy",
     "metaDescription": "A fleet website needed its hero restored, outdated imagery replaced and vehicle gallery interactions brought into the established layout."
   },
   {
@@ -2316,7 +2316,7 @@ export const recentFixNotes = [
     ],
     "screenshot": null,
     "screenshotAlt": null,
-    "metaTitle": "Updated a Shared Licensing Statement Without Removing Credentials | The Web Guy",
+    "metaTitle": "Updated Licensing Copy and Kept Credentials | The Web Guy",
     "metaDescription": "A shared licensing footer needed an approved authorization paragraph while retaining its existing permits and registration links."
   },
   {
@@ -2359,7 +2359,7 @@ export const recentFixNotes = [
     ],
     "screenshot": null,
     "screenshotAlt": null,
-    "metaTitle": "Removed Malicious Plugins and Audited Files Against Publisher Copies | The Web Guy",
+    "metaTitle": "Removed Malicious Plugins and Verified Files | The Web Guy",
     "metaDescription": "A compromised site needed plugin removal, account containment and a broader audit of files and preserved archives."
   },
   {
@@ -2402,7 +2402,7 @@ export const recentFixNotes = [
     ],
     "screenshot": null,
     "screenshotAlt": null,
-    "metaTitle": "Repaired Form Mail Routing and Customer Confirmation Mapping | The Web Guy",
+    "metaTitle": "Fixed Form Routing and Customer Confirmations | The Web Guy",
     "metaDescription": "A shared quote form needed authenticated owner notifications and a correctly saved customer-confirmation field."
   },
   {
@@ -2445,7 +2445,7 @@ export const recentFixNotes = [
     ],
     "screenshot": null,
     "screenshotAlt": null,
-    "metaTitle": "Rebuilt Site With Editable Block Theme and Preserved Integrations | The Web Guy",
+    "metaTitle": "Rebuilt a Site With an Editable Block Theme | The Web Guy",
     "metaDescription": "A builder-based site needed a custom editable theme across its existing content while retaining media, accounts and operational integrations."
   }
 ];

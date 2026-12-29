@@ -1,5 +1,6 @@
 import { error } from "@sveltejs/kit";
-import { fixNoteMap, serviceUrl } from "$lib/data/content.js";
+import { relatedWork } from "$lib/server/related-work.js";
+import { fixNoteMap, fixNoteUrl, serviceUrl } from "$lib/data/content.js";
 
 // Keep the reader's next step separate from the historical work and billing record.
 const nextSteps = {
@@ -40,7 +41,15 @@ export function load({ params }) {
   }
 
   const step = nextSteps[params.slug];
-  if (!step) return { note, nextStep: null };
-  const [before, slug, text, after] = step;
-  return { note, nextStep: [before, { text, href: serviceUrl(slug), title: text }, after] };
+  if (step) {
+    const [before, slug, text, after] = step;
+    return { note, nextStep: [before, { text, href: serviceUrl(slug), title: text }, after] };
+  }
+
+  const example = relatedWork[note.slug];
+  const target = example && fixNoteMap[example.slug];
+  if (!target) return { note, nextStep: null };
+
+  const link = { text: example.text, href: fixNoteUrl(target.slug), title: `Read the Web Fix: ${target.title}` };
+  return { note, nextStep: [example.before, link, example.after] };
 }

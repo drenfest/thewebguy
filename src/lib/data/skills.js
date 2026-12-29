@@ -81,7 +81,7 @@ export const skillPages = [
       afterBody: "I keep reusable behavior, stored data, scheduled tasks, integrations, and admin settings in plugin code when that work needs to survive a theme change. Theme code is the better fit when a change mainly controls how the site looks."
     },
     title: "WordPress Plugin Developer | Custom Plugin Development",
-    meta: "Hire a WordPress plugin developer for custom plugin development, existing plugin modification, APIs, WooCommerce extensions, admin tools, automation, debugging, and maintenance.",
+    meta: "Hire a WordPress plugin developer to extend an existing plugin or build custom features, WooCommerce integrations and admin tools.",
     h1: "WordPress Plugin Developer for Custom Features and Integrations",
     eyebrow: "WordPress Plugin Development",
     intro: "WordPress plugin developer help for custom plugin development, existing plugin modification, API integrations, WooCommerce extensions, admin tools, automation, shortcodes, and site-specific functionality that should not be buried in a theme file.",
@@ -138,7 +138,7 @@ export const skillPages = [
   {
     slug: "performance-engineering",
     title: "Website Performance Engineering Diagnostics | The Web Guy",
-    meta: "Get technical performance diagnostics for Core Web Vitals, Lighthouse, script bloat, bundle analysis, hydration issues, caching behavior, layout shift, and front-end optimization.",
+    meta: "Diagnose Core Web Vitals and Lighthouse issues. Find which scripts, bundles, caching rules or layout shifts are slowing your website.",
     h1: "Website Performance Engineering Diagnostics",
     eyebrow: "Performance Engineering",
     intro: "Technical diagnostics for performance problems that need more than a plugin setting: Core Web Vitals, Lighthouse findings, render-blocking scripts, bundle weight, hydration behavior, caching headers, layout shift, and front-end optimization tradeoffs.",
@@ -163,7 +163,7 @@ export const skillPages = [
   {
     slug: "production-debugging",
     title: "Production Website Debugging | The Web Guy",
-    meta: "Debug production website issues including broken layouts, JavaScript errors, forms, APIs, tracking, CMS issues, integrations, cache, and unstable live-site behavior.",
+    meta: "Get help debugging live website issues, from broken layouts and JavaScript errors to failed forms, API connections and cache problems.",
     h1: "Production Website Debugging",
     eyebrow: "Production Debugging",
     intro: "Debugging support for real production websites when something is broken, weird, unstable, or hard to trace across the CMS, front end, scripts, APIs, hosting, tracking, cache, and third-party tools.",

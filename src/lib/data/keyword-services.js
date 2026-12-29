@@ -4,7 +4,7 @@ import { applyEditorialService } from "./editorial-updates.js";
 export const keywordLandingSpecs = [
   {
     slug: "wordpress-help",
-    title: "WordPress Help | The Web Guy",
+    title: "WordPress Help for Website Owners | The Web Guy",
     meta: "Get practical WordPress help for broken pages, plugin issues, Elementor cleanup, forms, theme edits, and small website tasks.",
     h1: "WordPress Help",
     eyebrow: "WordPress Help",
@@ -19,7 +19,7 @@ export const keywordLandingSpecs = [
   {
     slug: "wordpress-website-support",
     title: "WordPress Website Support | The Web Guy",
-    meta: "Hourly or project-based WordPress website support for existing business sites, page edits, plugin issues, forms, SEO implementation, cleanup, and recurring tasks.",
+    meta: "Get WordPress website support for ongoing edits, plugin issues, form repairs and technical SEO. Set priorities and review each task as it’s completed.",
     h1: "WordPress Website Support",
     eyebrow: "WordPress Website Support",
     cluster: "WordPress support",
@@ -402,7 +402,7 @@ export const keywordLandingSpecs = [
       copy: "Disabling a plugin can remove the symptom and also remove a needed feature. I test the interaction so the fix can address settings, asset loading, hooks, or compatibility without treating a permanent shutdown as the finished repair."
     },
     title: "WordPress Plugin Conflict Help | The Web Guy",
-    meta: "Get developer help diagnosing and fixing WordPress plugin conflicts affecting forms, checkout, layouts, admin behavior, JavaScript, performance, updates, or site stability.",
+    meta: "Get help finding WordPress plugin conflicts that break forms, checkout, layouts or admin screens. Share what changed and when the issue started.",
     h1: "Fix WordPress Plugin Conflicts Without Breaking Your Site",
     eyebrow: "Plugin Conflict Help",
     cluster: "WordPress support",
@@ -520,7 +520,7 @@ export const keywordLandingSpecs = [
   {
     slug: "hourly-wordpress-developer",
     title: "Hourly WordPress Developer | The Web Guy",
-    meta: "Hourly or project-based WordPress developer support for existing sites, small tasks, technical fixes, SEO implementation, page cleanup, plugins, and agency overflow.",
+    meta: "Hire an hourly WordPress developer for plugin issues, page cleanup, technical fixes or SEO work. Send a task list for a quote.",
     h1: "Hourly WordPress Developer",
     eyebrow: "Hourly WordPress Developer",
     cluster: "WordPress support",
@@ -739,7 +739,7 @@ export const keywordLandingSpecs = [
   {
     slug: "web-services-automation",
     title: "Web Services Automation | The Web Guy",
-    meta: "Web services automation help for crawlers, scheduled reports, SEO QA checks, API workflows, dashboards, data cleanup, tracking checks, and recurring website operations.",
+    meta: "Automate recurring website tasks, including scheduled SEO reports, API transfers, dashboard updates, tracking checks and data cleanup.",
     h1: "Web Services Automation",
     eyebrow: "Web Services Automation",
     cluster: "Automation and internal tools",
@@ -1024,7 +1024,7 @@ export const keywordLandingSpecs = [
       ]
     },
     title: "White Label WordPress Development & Support | The Web Guy",
-    meta: "White-label WordPress development and support for agencies needing full builds, themes, plugins, WooCommerce, migrations, integrations, SEO implementation, fixes, and ongoing technical execution.",
+    meta: "Get white-label WordPress support for your agency, including site builds, theme and plugin work, WooCommerce, migrations and ongoing fixes.",
     h1: "White Label WordPress Development and Support",
     eyebrow: "White Label WordPress Development",
     cluster: "Agency support",

@@ -186,7 +186,7 @@ export const fixNotes = [
     metaDescription: "Short WordPress note about fixing a firewall-blocked form editor and making the replacement iframe responsive."
   },
   {
-    title: "Added Call Tracking, Tag Management, and Site Verification to a Static Site",
+    title: "Added Call Tracking, Tag Management and Static Site Verification",
     slug: "added-call-tracking-tag-management-site-verification-static-site",
     date: "2026-09-29",
     displayDate: "September 29, 2026",

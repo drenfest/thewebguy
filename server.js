@@ -5,7 +5,7 @@ import { handler } from "./build/handler.js";
 const host = process.env.HOST || "0.0.0.0";
 const port = process.env.PORT || 3000;
 
-const longLivedAsset = /^\/(?:_app\/immutable\/|fonts\/|images\/|icons\/|favicon(?:-\d+x\d+)?\.(?:ico|png|svg)|apple-touch-icon\.png|site\.webmanifest)/;
+const longLivedAsset = /^\/(?:app\/immutable\/|fonts\/|images\/|icons\/|favicon(?:-\d+x\d+)?\.(?:ico|png|svg)|apple-touch-icon\.png|site\.webmanifest)/;
 
 function cleanEnv(name) {
   return String(process.env[name] || "").trim();
@@ -55,6 +55,9 @@ function applyAssetCacheHeaders(req, res) {
 }
 
 const server = http.createServer((req, res) => {
+  // Render terminates TLS. Scope HSTS to this host, leaving subdomains independent.
+  res.setHeader("Strict-Transport-Security", "max-age=31536000");
+  res.setHeader("X-Content-Type-Options", "nosniff");
   applyAssetCacheHeaders(req, res);
 
   handler(req, res, (error) => {

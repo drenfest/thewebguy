@@ -9,7 +9,7 @@
 <section class="article-section" id="why-meaning-and-intent-matter" aria-labelledby="why-meaning-and-intent-matter-heading">
 <h2 id="why-meaning-and-intent-matter-heading">Why meaning and intent matter</h2>
 <p>Search intent is what someone is trying to accomplish through a search. An explanation, a diagnosis, a comparison, and a request for help can all concern the same subject while requiring different content.</p>
-<p>Google describes systems that interpret meaning and intent, match concepts in queries and pages, and analyze connections between documents. Its guidance on helpful content also emphasizes whether readers learn enough to achieve their goal. Together, those ideas explain why a page's relevance involves both its subject and the purpose it serves. <a href="https://developers.google.com/search/docs/appearance/ranking-systems-guide">Google's ranking-systems guide</a>, <a href="https://developers.google.com/search/docs/fundamentals/creating-helpful-content">Google's guidance on helpful content</a>.</p>
+<p>Google describes systems that interpret meaning and intent, match concepts in queries and pages, and analyze connections between documents. Its guidance on helpful content also emphasizes whether readers learn enough to achieve their goal. Together, those ideas explain why a page's relevance involves both its subject and the purpose it serves. <a href="https://developers.google.com/search/docs/appearance/ranking-systems-guide" title="How Google Search ranking systems work">Google's ranking-systems guide</a>, <a href="https://developers.google.com/search/docs/fundamentals/creating-helpful-content" title="Google’s guide to creating helpful, reliable content">Google's guidance on helpful content</a>.</p>
 <p>On a technical website, that purpose often changes as the reader learns more. “My form isn't working” may become “the form submits, but the CRM never receives the lead.” The second description is more specific. It connects the visible symptom to a different technical layer, and it changes which explanation is useful next.</p>
 <p>That progression appears in the relationships TopoRank found.</p>
 </section>
@@ -19,7 +19,7 @@
 <p>The content gets two complementary readings. The <strong>lexical analysis</strong> uses TF-IDF to identify informative terms within the collection. Words such as payload, endpoint, authentication, and retry make an integration page's subject explicit. The <strong>semantic analysis</strong> represents the text as an embedding vector, allowing pages with related meaning to be compared across different wording.</p>
 <p>Clustering and additional heuristics organize the pages into topic groups, also called pillars. These groups describe the surrounding subject area. A service overview, a skill explanation, and a practical example can belong to one topic while playing different roles within it.</p>
 <p>The link graph adds the connections between those documents. A link embedded in a discussion of a failed CRM handoff carries an explanation of why the destination belongs there. A navigation link supplies a more general route through the site. TopoRank records that difference and weighs repeated navigation and footer connections differently from links in the main content.</p>
-<p>Google’s link guidance emphasizes descriptive anchor text and the words around the link. Together, they help explain what the destination contributes to the surrounding discussion. <a href="https://developers.google.com/search/docs/crawling-indexing/links-crawlable">Google’s link best practices</a>.</p>
+<p>Google’s link guidance emphasizes descriptive anchor text and the words around the link. Together, they help explain what the destination contributes to the surrounding discussion. <a href="https://developers.google.com/search/docs/crawling-indexing/links-crawlable" title="Google’s recommendations for crawlable links and anchor text">Google’s link best practices</a>.</p>
 </section>
 <section class="article-section" id="the-math-behind-the-page-comparisons" aria-labelledby="the-math-behind-the-page-comparisons-heading">
 <h2 id="the-math-behind-the-page-comparisons-heading">The math behind the page comparisons</h2>
@@ -251,7 +251,7 @@
 </strong> represents the search phrase’s meaning, and <strong>e<sub>p</sub>
 </strong> represents the page’s meaning. A value closer to 1 means their directions are more alike. The query’s Vector number uses zero as its lower limit and displays the result on a 0–100 scale.</p>
 <p>Page-to-page cosine uses the same direction comparison with two page vectors. Its full range is −1 to +1: opposite directions at −1, perpendicular directions at 0 and the same direction at +1. It is a different comparison from matching a search phrase to a page.</p>
-<p>One worked example is the <a href="/services/api-integrations/">API integration service</a> and <a href="/skills/rest-api-webhook-integrations/">REST API/webhook skill page</a>: their measured cosine is 0.853678, displayed as <span class="score-wrap">
+<p>One worked example is the <a href="/services/api-integrations/" title="Connect business tools with a custom API integration">API integration service</a> and <a href="/skills/rest-api-webhook-integrations/" title="Explore REST API and webhook integration work">REST API/webhook skill page</a>: their measured cosine is 0.853678, displayed as <span class="score-wrap">
 <button type="button" class="cosine-score" data-score-type="cosine" data-score="0.853678" data-score-display="0.854" data-score-meaning="Topic grouping: Website Fixes And Troubleshooting" aria-label="Show cosine direction scale for 0.854" aria-controls="cosine-tooltip" aria-expanded="false">0.854</button>
 <span class="score-meaning"> (Topic grouping: Website Fixes And Troubleshooting)</span>
 </span>. The service describes a website-to-system handoff, while the skill explains payloads, endpoints, authentication and retries. Their shared work is expressed at different levels of detail.</p>
@@ -278,7 +278,7 @@
 <div class="v4-card" id="example-freeport" aria-labelledby="example-freeport-title">
 <div class="v4-card-heading">
 <h3 id="example-freeport-title">
-<a href="/locations/freeport-il/">Website Support &amp; Technical SEO in Freeport, IL</a>
+<a href="/locations/freeport-il/" title="Explore website support and technical SEO in Freeport, Illinois">Website Support &amp; Technical SEO in Freeport, IL</a>
 </h3>
 <span class="v4-topic">
 <strong>Assigned topic:</strong> Local Website Support</span>
@@ -1524,7 +1524,7 @@
 <div class="v4-related">
 <h4>Related page</h4>
 <p>
-<a href="/locations/beloit-wi/">Website Support &amp; Technical SEO in Beloit, WI</a>
+<a href="/locations/beloit-wi/" title="Explore website support and technical SEO in Beloit, Wisconsin">Website Support &amp; Technical SEO in Beloit, WI</a>
 </p>
 <p class="v4-topic">
 <strong>Assigned topic:</strong> Local Website Support</p>
@@ -1549,7 +1549,7 @@
 <div class="v4-card" id="example-beloit" aria-labelledby="example-beloit-title">
 <div class="v4-card-heading">
 <h3 id="example-beloit-title">
-<a href="/locations/beloit-wi/">Website Support &amp; Technical SEO in Beloit, WI</a>
+<a href="/locations/beloit-wi/" title="Explore website support and technical SEO in Beloit, Wisconsin">Website Support &amp; Technical SEO in Beloit, WI</a>
 </h3>
 <span class="v4-topic">
 <strong>Assigned topic:</strong> Local Website Support</span>
@@ -2795,7 +2795,7 @@
 <div class="v4-related">
 <h4>Related page</h4>
 <p>
-<a href="/locations/freeport-il/">Website Support &amp; Technical SEO in Freeport, IL</a>
+<a href="/locations/freeport-il/" title="Explore website support and technical SEO in Freeport, Illinois">Website Support &amp; Technical SEO in Freeport, IL</a>
 </p>
 <p class="v4-topic">
 <strong>Assigned topic:</strong> Local Website Support</p>
@@ -2820,7 +2820,7 @@
 <div class="v4-card" id="example-woocommerce_support" aria-labelledby="example-woocommerce_support-title">
 <div class="v4-card-heading">
 <h3 id="example-woocommerce_support-title">
-<a href="/services/woocommerce-support/">WooCommerce Support</a>
+<a href="/services/woocommerce-support/" title="Get technical support for a WooCommerce store">WooCommerce Support</a>
 </h3>
 <span class="v4-topic">
 <strong>Assigned topic:</strong> Website Support Services — Ecommerce Support</span>
@@ -4578,7 +4578,7 @@
 <div class="v4-related">
 <h4>Related page</h4>
 <p>
-<a href="/services/woocommerce-checkout-error-fix/">WooCommerce Checkout Error Fix Help</a>
+<a href="/services/woocommerce-checkout-error-fix/" title="Troubleshoot WooCommerce checkout errors">WooCommerce Checkout Error Fix Help</a>
 </p>
 <p class="v4-topic">
 <strong>Assigned topic:</strong> Website Troubleshooting Resources — Woocommerce Checkout</p>
@@ -4597,7 +4597,7 @@
 <blockquote>
 <p>A failing purchase path deserves the focused checks in WooCommerce checkout repair, while unrelated catalog or presentation changes can remain separately scoped.</p>
 </blockquote>
-<figcaption>Passage from <a href="/services/woocommerce-support/">WooCommerce Support</a>.</figcaption>
+<figcaption>Passage from <a href="/services/woocommerce-support/" title="Get technical support for a WooCommerce store">WooCommerce Support</a>.</figcaption>
 </figure>
 <div class="v4-tab-copy">
 <p>The broad store-support page names a failing purchase path as the point where focused checkout work becomes relevant. The linked checkout page concentrates on payment, order, shipping and tax failures. The pages share an ecommerce subject while explaining different scopes of work.</p>
@@ -4609,7 +4609,7 @@
 <div class="v4-card" id="example-woocommerce_checkout" aria-labelledby="example-woocommerce_checkout-title">
 <div class="v4-card-heading">
 <h3 id="example-woocommerce_checkout-title">
-<a href="/services/woocommerce-checkout-error-fix/">WooCommerce Checkout Error Fix Help</a>
+<a href="/services/woocommerce-checkout-error-fix/" title="Troubleshoot WooCommerce checkout errors">WooCommerce Checkout Error Fix Help</a>
 </h3>
 <span class="v4-topic">
 <strong>Assigned topic:</strong> Website Troubleshooting Resources — Woocommerce Checkout</span>
@@ -6367,7 +6367,7 @@
 <div class="v4-related">
 <h4>Related page</h4>
 <p>
-<a href="/services/woocommerce-support/">WooCommerce Support</a>
+<a href="/services/woocommerce-support/" title="Get technical support for a WooCommerce store">WooCommerce Support</a>
 </p>
 <p class="v4-topic">
 <strong>Assigned topic:</strong> Website Support Services — Ecommerce Support</p>
@@ -6386,7 +6386,7 @@
 <blockquote>
 <p>I investigate the failure in context and scope the checks needed; broader store changes belong in WooCommerce support.</p>
 </blockquote>
-<figcaption>Passage from <a href="/services/woocommerce-checkout-error-fix/">WooCommerce Checkout Error Fix Help</a>.</figcaption>
+<figcaption>Passage from <a href="/services/woocommerce-checkout-error-fix/" title="Troubleshoot WooCommerce checkout errors">WooCommerce Checkout Error Fix Help</a>.</figcaption>
 </figure>
 <div class="v4-tab-copy">
 <p>After discussing the failed purchase path, the checkout page distinguishes the focused repair from broader changes to the store. Its link to WooCommerce Support explains that boundary. This is the same semantic pair as the support card, seen from the narrower problem page.</p>
@@ -6399,7 +6399,7 @@
 <div class="v4-card" id="example-wordpress_plugin_conflicts" aria-labelledby="example-wordpress_plugin_conflicts-title">
 <div class="v4-card-heading">
 <h3 id="example-wordpress_plugin_conflicts-title">
-<a href="/services/wordpress-plugin-conflict-help/">WordPress Plugin Conflict Help</a>
+<a href="/services/wordpress-plugin-conflict-help/" title="Find and resolve WordPress plugin conflicts">WordPress Plugin Conflict Help</a>
 </h3>
 <span class="v4-topic">
 <strong>Assigned topic:</strong> Website Support Services</span>
@@ -8541,7 +8541,7 @@
 <div class="v4-related">
 <h4>Related page</h4>
 <p>
-<a href="/skills/wordpress-plugin-development/">WordPress Plugin Developer | Custom Plugin Development</a>
+<a href="/skills/wordpress-plugin-development/" title="Explore custom WordPress plugin development">WordPress Plugin Developer | Custom Plugin Development</a>
 </p>
 <p class="v4-topic">
 <strong>Assigned topic:</strong> Website Support Services — Ecommerce Support</p>
@@ -8560,7 +8560,7 @@
 <blockquote>
 <p>For example, when a WordPress form or embed changes systems, a small compatibility layer built through custom WordPress plugin development can preserve existing shortcodes and update the output without editing every saved page.</p>
 </blockquote>
-<figcaption>Passage from <a href="/services/wordpress-plugin-conflict-help/">WordPress Plugin Conflict Help</a>.</figcaption>
+<figcaption>Passage from <a href="/services/wordpress-plugin-conflict-help/" title="Find and resolve WordPress plugin conflicts">WordPress Plugin Conflict Help</a>.</figcaption>
 </figure>
 <div class="v4-tab-copy">
 <p>The passage connects a specific compatibility problem with custom plugin work. A small compatibility layer can preserve shortcodes when a form or embed changes systems. The link therefore connects the symptom being diagnosed with a concrete implementation technique.</p>
@@ -8572,7 +8572,7 @@
 <div class="v4-card" id="example-performance_engineering" aria-labelledby="example-performance_engineering-title">
 <div class="v4-card-heading">
 <h3 id="example-performance_engineering-title">
-<a href="/skills/performance-engineering/">Website Performance Engineering Diagnostics</a>
+<a href="/skills/performance-engineering/" title="Review website performance diagnostics">Website Performance Engineering Diagnostics</a>
 </h3>
 <span class="v4-topic">
 <strong>Assigned topic:</strong> Performance And Reliability</span>
@@ -8794,7 +8794,7 @@
 <div class="v4-related">
 <h4>Related page</h4>
 <p>
-<a href="/services/site-speed-performance/">Site Speed Cleanup and Core Web Vitals Help</a>
+<a href="/services/site-speed-performance/" title="Improve site speed and Core Web Vitals">Site Speed Cleanup and Core Web Vitals Help</a>
 </p>
 <p class="v4-topic">
 <strong>Assigned topic:</strong> Performance And Reliability</p>
@@ -8813,7 +8813,7 @@
 <blockquote>
 <p>Speed cleanup often depends on Performance Engineering, Cloudflare / DNS / SSL, and WordPress Support when scripts, plugins, hosting, cache, or templates are slowing the site down.</p>
 </blockquote>
-<figcaption>Passage from <a href="/services/site-speed-performance/">Site Speed Cleanup and Core Web Vitals Help</a>.</figcaption>
+<figcaption>Passage from <a href="/services/site-speed-performance/" title="Improve site speed and Core Web Vitals">Site Speed Cleanup and Core Web Vitals Help</a>.</figcaption>
 </figure>
 <div class="v4-tab-copy">
 <p>The site-speed service introduces Performance Engineering while discussing scripts, plugins, hosting, cache and templates that can cause a slowdown. The incoming passage explains why diagnostic work belongs with the service. The performance page also links back to the speed service in content and shared navigation structures.</p>
@@ -8826,12 +8826,12 @@
 <section class="article-section v4-examples" id="observed-query-divergences" aria-labelledby="observed-query-divergences-heading" data-comparison="no-observed-queries">
 <h2 id="observed-query-divergences-heading">Three pages with no observed queries</h2>
 <p>The first six examples connect pages with search phrases that appeared in Search Console. These three pages have no query rows returned for the same comparison period, September 28–October 25, 2026. They provide a contrast between a page’s relationship to its subject and an observed connection to a search.</p>
-<p>An empty returned query list does not establish zero search visibility. Search Console omits some queries for privacy and does not show every row. Check the page-level performance data before treating an empty query list as zero impressions. Here, the absence means there is no disclosed page-query pair to score. <a href="https://support.google.com/webmasters/answer/17011259?hl=en">Search Console query-reporting limitations</a> explain why the returned rows are incomplete.</p>
+<p>An empty returned query list does not establish zero search visibility. Search Console omits some queries for privacy and does not show every row. Check the page-level performance data before treating an empty query list as zero impressions. Here, the absence means there is no disclosed page-query pair to score. <a href="https://support.google.com/webmasters/answer/17011259?hl=en" title="Understand query reporting limits in Google Search Console">Search Console query-reporting limitations</a> explain why the returned rows are incomplete.</p>
 <p>The page-and-topic measurements remain available. A query-specific score needs a query to compare with the page, so an absent phrase is not assigned a zero score.</p>
 <div class="v4-card" id="no-query-rebuilt-wordpress-site-from-crawl-into-reusable-blocks" data-query-status="none-observed" aria-labelledby="no-query-rebuilt-wordpress-site-from-crawl-into-reusable-blocks-title">
 <div class="v4-card-heading">
 <h3 id="no-query-rebuilt-wordpress-site-from-crawl-into-reusable-blocks-title">
-<a href="/fix-notes/rebuilt-wordpress-site-from-crawl-into-reusable-blocks/">Rebuilt a WordPress Site From a Crawl Into Reusable Blocks</a>
+<a href="/fix-notes/rebuilt-wordpress-site-from-crawl-into-reusable-blocks/" title="How I rebuilt a WordPress site with reusable blocks">Rebuilt a WordPress Site From a Crawl Into Reusable Blocks</a>
 </h3>
 <span class="v4-topic">
 <strong>Assigned topic:</strong> Fix Notes — Production Debugging</span>
@@ -8920,7 +8920,7 @@
 <div class="v4-card" id="no-query-refactored-nextjs-site-static-hosting" data-query-status="none-observed" aria-labelledby="no-query-refactored-nextjs-site-static-hosting-title">
 <div class="v4-card-heading">
 <h3 id="no-query-refactored-nextjs-site-static-hosting-title">
-<a href="/fix-notes/refactored-nextjs-site-static-hosting/">Refactored a Next.js Site for Static Hosting</a>
+<a href="/fix-notes/refactored-nextjs-site-static-hosting/" title="How I adapted a Next.js site for static hosting">Refactored a Next.js Site for Static Hosting</a>
 </h3>
 <span class="v4-topic">
 <strong>Assigned topic:</strong> API Integrations And Automation</span>
@@ -9009,7 +9009,7 @@
 <div class="v4-card" id="no-query-built-static-site-lead-handler-contact-popup-flow" data-query-status="none-observed" aria-labelledby="no-query-built-static-site-lead-handler-contact-popup-flow-title">
 <div class="v4-card-heading">
 <h3 id="no-query-built-static-site-lead-handler-contact-popup-flow-title">
-<a href="/fix-notes/built-static-site-lead-handler-contact-popup-flow/">Built a Static-Site Lead Handler and Contact Popup Flow</a>
+<a href="/fix-notes/built-static-site-lead-handler-contact-popup-flow/" title="How I handled contact form leads on a static website">Built a Static-Site Lead Handler and Contact Popup Flow</a>
 </h3>
 <span class="v4-topic">
 <strong>Assigned topic:</strong> Website Troubleshooting Resources</span>

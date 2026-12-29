@@ -120,7 +120,7 @@
 
 <Seo
   title="Website Support Service Areas | The Web Guy"
-  description="Explore local-friendly, remote website support across Illinois, Wisconsin, Iowa, and other service areas for WordPress, technical SEO, tracking, ecommerce, and site fixes."
+  description="Find remote website support in Illinois, Wisconsin and Iowa for WordPress, technical SEO, ecommerce, tracking and site repairs."
   schema={seoSchema}
 />
 

@@ -5,7 +5,7 @@ export const locationPages = [
     city: "Freeport",
     state: "IL",
     region: "Illinois",
-    title: "Website Support & Technical SEO in Freeport, IL | The Web Guy",
+    title: "Freeport, IL Technical SEO and Website Support | The Web Guy",
     meta: "Need website help in Freeport, IL? Get WordPress fixes, technical SEO implementation, landing pages, tracking, and ongoing webmaster support. Free quote.",
     context: [
       "Freeport-area businesses often need practical website support without hiring a full agency or full-time developer. Local service companies, shops, contractors, nonprofits, organizations, and regional businesses all run into the same problem: the site needs work, but nobody has time to touch it.",
@@ -89,7 +89,7 @@ export const locationPages = [
     city: "Janesville",
     state: "WI",
     region: "Wisconsin",
-    title: "Website Support & Technical SEO in Janesville, WI | The Web Guy",
+    title: "Janesville, WI Technical SEO and Web Support | The Web Guy",
     meta: "Need website help in Janesville, WI? Get WordPress fixes, technical SEO implementation, landing pages, tracking, and ongoing webmaster support. Free quote.",
     context: [
       "Janesville has enough regional competition that outdated pages, broken tracking, slow templates, and weak technical SEO can quietly cost businesses leads.",
@@ -123,7 +123,7 @@ export const locationPages = [
     state: "IL",
     region: "Illinois",
     title: "Local Website Support in Sterling, IL | The Web Guy",
-    meta: "The Web Guy provides hourly or project-based WordPress support, website fixes, technical SEO implementation, landing pages, and webmaster help for Sterling, IL businesses.",
+    meta: "Find website support in Sterling, IL for older WordPress sites, slow service pages, local SEO and form repairs. Get an hourly or project quote.",
     context: [
       "Sterling-area companies often need practical support for older WordPress sites, service pages, ecommerce cleanup, local campaigns, and technical maintenance.",
       "Hourly or project-based help works well when the site needs consistent updates, tracking fixes, broken layout repair, performance cleanup, or technical SEO work without a full agency package."
@@ -139,7 +139,7 @@ export const locationPages = [
     state: "IL",
     region: "Illinois",
     title: "Local Website Support in Galena, IL | The Web Guy",
-    meta: "The Web Guy provides hourly or project-based WordPress support, website fixes, technical SEO implementation, landing pages, and webmaster help for Galena, IL businesses.",
+    meta: "Get WordPress support for Galena, IL businesses, from booking form repairs and mobile fixes to seasonal landing pages and technical SEO.",
     context: [
       "Galena businesses often depend on mobile visitors, seasonal traffic, booking or lead flow, local search visibility, and pages that explain services clearly.",
       "The Web Guy can help tourism, hospitality, retail, appointment-based businesses, and local service companies with landing pages, tracking, WordPress cleanup, technical SEO, and mobile UX fixes."

@@ -61,12 +61,17 @@ export const sitesForSale = [
     screenshots: [
       {
         src: "/images/sites-for-sale/hammernest-home-live-fullpage.png",
-        alt: "HammerNest live homepage screenshot on desktop",
+        width: 1265, height: 9283,
+        thumbnail: { src: "/images/sites-for-sale/hammernest-home-card.webp", width: 1152, height: 648 },
+        preview: { src: "/images/sites-for-sale/hammernest-home-preview.avif", width: 608, height: 4462 },
+        alt: "HammerNest homepage with home repair services and an estimate request form",
         label: "Live homepage screenshot"
       },
       {
         src: "/images/sites-for-sale/hammernest-estimate-live-fullpage.png",
-        alt: "HammerNest live request estimate page screenshot on desktop",
+        width: 1265, height: 8333,
+        preview: { src: "/images/sites-for-sale/hammernest-estimate-preview.avif", width: 608, height: 4005 },
+        alt: "HammerNest estimate page with options to start a repair request or browse services",
         label: "Live estimate page screenshot"
       }
     ],
@@ -188,7 +193,10 @@ export const sitesForSale = [
     screenshots: [
       {
         src: "/images/sites-for-sale/roof-king-homepage.webp",
-        alt: "Roof King & Restoration live homepage with roofing services, project photography and Ohio service areas",
+        width: 1200, height: 9166,
+        thumbnail: { src: "/images/sites-for-sale/roof-king-home-card.webp", width: 1152, height: 648 },
+        preview: { src: "/images/sites-for-sale/roof-king-home-preview.avif", width: 608, height: 4644 },
+        alt: "Roof King homepage featuring roofing and siding services in Columbus, Ohio",
         label: "Live homepage captured December 10, 2026"
       }
     ],
@@ -279,12 +287,14 @@ export const sitesForSale = [
     liveLabel: "Visit Live App",
     market: "Private local-first productivity product",
     availabilityNote: "Archive example only. The original asset is sold and no longer available for acquisition.",
+    metaDescription: "Explore the sold ModeMind app and its operating modes, local storage, timers and exports. See how the product worked at the time of sale.",
     cardSummary: "A sold archive example showing the level of product depth behind these listings: local-first storage, structured operating modes, timers, exports, and private continuity.",
     heroSummary:
       "ModeMind stays in the catalog as proof that the inventory is not limited to brochure sites. It was a private workflow product built around local-first storage, operational modes, timer logic, and continuity between sessions.",
     screenshots: [
       {
         src: "/images/sites-for-sale/modemind-live-fullpage.png",
+        width: 1265, height: 712,
         alt: "ModeMind live work mode screen screenshot",
         label: "Live work mode screenshot"
       }

@@ -93,11 +93,11 @@ export const archiveGuidance = {
   "/blog/tag/crawl-analysis/": {
     topic: "Internal discovery",
     heading: "A page is in the sitemap. Can a visitor reach it?",
-    intro: "A crawler can find a page through an XML sitemap even when the rest of the site barely links to it. Compare two lists to see how people could discover that page.",
+    intro: "Suppose your sitemap lists a furnace repair page, but a customer starting at Home can only find the general heating page. A crawl that starts with every sitemap URL can miss that gap. Compare the pages reachable by links with the addresses in your sitemap.",
     checks: [
       ["Start from the homepage", "Run a link crawl of your site with sitemap discovery turned off. Keep the domain, page limits and JavaScript settings in your notes so you can reproduce the result."],
       ["Compare the missing addresses", "Match the linked URLs against the sitemap. For each gap, check redirects, alternate URL formats and crawl exclusions before marking the page as unlinked."],
-      ["Find a useful entry point", "Choose a page where the missing resource answers a reader’s next question. Add a descriptive link, follow it on the live site and repeat the homepage crawl."]
+      ["Trace a customer’s route", "On the heating page, link the description of furnace repairs to the repair page. Follow the link from Home through Heating, then repeat the crawl. Check the referring URLs in the new report. A card title and a button on the same page still count as one source."]
     ],
     next: {
       label: "Review an internal linking repair",

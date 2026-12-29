@@ -123,7 +123,7 @@
 
 <Seo
   title="About The Web Guy | Practical Website Support"
-  description="Learn about The Web Guy's practical experience with WordPress, technical SEO implementation, website fixes, tracking, integrations, and related contract web work."
+  description="Meet The Web Guy and explore his work on WordPress sites, technical SEO, website repairs, tracking and integrations."
   schema={seoSchema}
 />
 

@@ -5,6 +5,17 @@ const config = {
   preprocess: vitePreprocess(),
   kit: {
     adapter: adapter(),
+    appDir: "app",
+    csp: {
+      mode: "auto",
+      directives: {
+        "base-uri": ["self"],
+        "object-src": ["none"],
+        "frame-ancestors": ["self"],
+        "form-action": ["self", "https://*.tawk.to"],
+        "script-src": ["self", "https://www.googletagmanager.com", "https://*.tawk.to", "https://cdn.jsdelivr.net"]
+      }
+    },
     alias: {
       $lib: "src/lib"
     },

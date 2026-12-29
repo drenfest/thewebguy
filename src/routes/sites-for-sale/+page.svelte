@@ -57,7 +57,7 @@
 </script>
 
 <Seo
-  title="Sites For Sale | The Web Guy"
+  title="Websites and Web Apps for Sale | The Web Guy"
   description={updates.static["/sites-for-sale/"].meta}
   schema={seoSchema}
 />

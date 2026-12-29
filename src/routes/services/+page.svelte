@@ -222,7 +222,7 @@
 
 <Seo
   title="Website Services | The Web Guy"
-  description="Explore contract website services from The Web Guy, including WordPress support, technical SEO implementation, landing pages, site speed, tracking, ecommerce, and agency overflow."
+  description="Explore WordPress support, technical SEO, landing pages, speed, tracking and ecommerce services. Get help with a single task or agency overflow."
   schema={seoSchema}
 />
 

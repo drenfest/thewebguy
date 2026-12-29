@@ -56,11 +56,11 @@ export const blogCategoryDefinitions = [
 
 export const blogTagDefinitions = [
   { slug: "website-fixes", label: "Website Fixes", description: "General broken-site symptoms and practical website repair paths.", menuGroup: "Troubleshooting Tags" },
-  { slug: "css", label: "CSS", description: "Style conflicts, responsive rules, and layout-specific fixes.", menuGroup: "Troubleshooting Tags" },
+  { slug: "css", metaTitle: "CSS Troubleshooting Guides | The Web Guy", label: "CSS", description: "Style conflicts, responsive rules, and layout-specific fixes.", menuGroup: "Troubleshooting Tags" },
   { slug: "javascript", label: "JavaScript", description: "Browser errors, script order, broken interactions, and front-end behavior.", menuGroup: "Troubleshooting Tags" },
   { slug: "mobile-layout", label: "Mobile Layout", description: "Responsive layout problems, overlapping sections, and viewport-specific bugs.", menuGroup: "Troubleshooting Tags" },
   { slug: "embeds-iframes", label: "Embeds & Iframes", description: "Maps, widgets, videos, calendars, iframes, and third-party embeds.", menuGroup: "Troubleshooting Tags" },
-  { slug: "forms", label: "Forms", description: "Lead forms, validation, notifications, success states, and broken submissions.", menuGroup: "Tracking & Data Tags" },
+  { slug: "forms", metaTitle: "Website Form Troubleshooting Guides | The Web Guy", label: "Forms", description: "Lead forms, validation, notifications, success states, and broken submissions.", menuGroup: "Tracking & Data Tags" },
   { slug: "ga4-gtm", label: "GA4 & GTM", description: "Google Analytics, Google Tag Manager, events, triggers, and DebugView work.", menuGroup: "Tracking & Data Tags" },
   { slug: "conversion-tracking", label: "Conversion Tracking", description: "Missing, duplicated, delayed, or unreliable conversion reporting.", menuGroup: "Tracking & Data Tags" },
   { slug: "analytics-tracking", label: "Analytics & Tracking", description: "Measurement cleanup across forms, pixels, ecommerce events, and reports.", menuGroup: "Tracking & Data Tags" },
@@ -68,7 +68,7 @@ export const blogTagDefinitions = [
   { slug: "dashboards", label: "Dashboards", description: "Reporting views, source data, definitions, and workflow visibility.", menuGroup: "Tracking & Data Tags" },
   { slug: "wordpress", label: "WordPress", description: "WordPress support, plugin stacks, themes, builders, PHP, CSS, and cleanup.", menuGroup: "Platform Tags" },
   { slug: "plugin-conflicts", label: "Plugin Conflicts", description: "Plugin updates, overlapping behavior, shortcodes, hooks, and compatibility issues.", menuGroup: "Platform Tags" },
-  { slug: "themes", label: "Themes", description: "Theme output, child themes, templates, overrides, and layout structure.", menuGroup: "Platform Tags" },
+  { slug: "themes", metaTitle: "WordPress Theme Troubleshooting Guides | The Web Guy", label: "Themes", description: "Theme output, child themes, templates, overrides, and layout structure.", menuGroup: "Platform Tags" },
   { slug: "page-builders", label: "Page Builders", description: "Elementor, builder spacing, reusable sections, and CMS-generated layouts.", menuGroup: "Platform Tags" },
   { slug: "woocommerce", label: "WooCommerce", description: "WooCommerce checkout, product data, templates, extensions, and store behavior.", menuGroup: "Platform Tags" },
   { slug: "ecommerce", label: "Ecommerce", description: "Product pages, checkout, product data, revenue tracking, and store cleanup.", menuGroup: "Platform Tags" },
@@ -89,7 +89,7 @@ export const blogPosts = [
     slug: "something-broke-on-your-website",
     title: "Website Repair Help: Safe Triage & Next Steps",
     h1: "Something Broke on Your Website? Diagnose the Symptom First",
-    meta: "Website suddenly broken? Use this repair-help guide to identify the symptom, recent changes, browser errors, hosting, cache, forms, scripts, and the safest next step.",
+    meta: "Find out what broke on your website. Check recent changes, browser errors, hosting, caching and forms to choose the next repair step.",
     eyebrow: "Something broke",
     summary: "If your website is broken and the next thought is fix my broken website, identify what is broken, when it started, what changed, and whether rollback, cache cleanup, plugin/theme isolation, hosting review, or developer repair is the safest first move.",
     heroIntro: "A blank page, failed form, broken layout, or checkout error can come from different parts of a site. Start with the visible symptom, what changed, and the business action affected. That gives you a safer first check before changing plugins, content, or hosting settings.",
@@ -1186,6 +1186,7 @@ export const blogPosts = [
   },
   {
     slug: "css-javascript-errors-website-bugs",
+    metaTitle: "Diagnose CSS and JavaScript Errors | The Web Guy",
     title: "JavaScript Issues on Websites: Console & Broken Actions",
     h1: "JavaScript Issues on Websites: Start With the Console and the Broken Action",
     meta: "JavaScript problems on a website? Start with console and network checks, failed requests, CORS/CSP, cache, and the broken action before changing code.",
@@ -1338,6 +1339,7 @@ export const blogPosts = [
   },
   {
     slug: "javascript-issues-website-troubleshooting",
+    metaTitle: "Troubleshoot JavaScript on Your Website | The Web Guy",
     title: "JavaScript Not Working? Website Troubleshooting | The Web Guy",
     h1: "JavaScript Issues on Websites: How to Find the Break Without Guessing",
     meta: "JavaScript not working? Trace the failed action through console/network errors, missing scripts, load order, duplicate libraries, plugins, and cache.",
@@ -1476,6 +1478,7 @@ export const blogPosts = [
   },
   {
     slug: "forms-modals-not-working",
+    metaTitle: "When Forms and Modals Lose Website Leads | The Web Guy",
     title: "Forms and Modals Not Working: Where Website Leads Disappear",
     meta: "Troubleshoot website forms, popups, modals, validation, redirects, notifications, hidden fields, and thank-you page issues.",
     eyebrow: "Forms and modals",
@@ -1520,6 +1523,7 @@ export const blogPosts = [
   },
   {
     slug: "embeds-iframes-widgets-breaking-pages",
+    metaTitle: "How to Fix Broken Embeds, Iframes and Widgets | The Web Guy",
     title: "Embeds, Iframes, and Widgets Breaking Website Pages",
     meta: "Learn how maps, calendars, videos, chat widgets, CRM embeds, iframes, and third-party scripts can break layouts, speed, tracking, and mobile usability.",
     eyebrow: "Embeds and iframes",
@@ -1562,6 +1566,7 @@ export const blogPosts = [
   },
   {
     slug: "tracking-scripts-pixels-broken",
+    metaTitle: "How to Spot Broken Tracking Scripts and Pixels | The Web Guy",
     title: "Tracking Scripts and Pixels Are Broken: How to Spot the Problem",
     meta: "Troubleshoot broken GA4, Google Tag Manager, pixels, duplicate scripts, missing conversions, and tracking snippets placed in the wrong part of a website.",
     eyebrow: "Tracking scripts",
@@ -1605,6 +1610,7 @@ export const blogPosts = [
   },
   {
     slug: "cms-plugin-theme-weirdness",
+    metaTitle: "WordPress Plugin or Theme Problem? | The Web Guy",
     title: "CMS, Plugin, and Theme Weirdness: Why Existing Sites Get Strange",
     meta: "A practical guide to WordPress, Shopify, WooCommerce, page builder, plugin, and theme problems that make existing websites behave strangely.",
     eyebrow: "CMS weirdness",
@@ -1647,8 +1653,9 @@ export const blogPosts = [
   },
   {
     slug: "woocommerce-checkout-not-working",
+    metaTitle: "Troubleshoot a Broken WooCommerce Checkout | The Web Guy",
     title: "WooCommerce Checkout Not Working? Start With the Failure Point",
-    h1: "WooCommerce Checkout Not Working? Find the Failure Before Changing Plugins",
+    h1: "WooCommerce Checkout Not Working? Find the Failed Step",
     meta: "WooCommerce checkout stuck, reloading, showing payment errors, redirecting to an empty cart, or missing purchase tracking? Learn what to check first.",
     eyebrow: "WooCommerce checkout",
     heroImageSlug: "service-ecommerce-support",
@@ -1735,6 +1742,7 @@ export const blogPosts = [
   },
   {
     slug: "wordpress-site-broken-after-plugin-update",
+    metaTitle: "WordPress Broken After a Plugin Update? | The Web Guy",
     title: "WordPress Broken After Plugin Update? What to Check",
     h1: "WordPress Site Broken After a Plugin Update? Start With the Change Log",
     meta: "A WordPress plugin update can break layouts, forms, checkout, scripts, admin behavior, or the whole site. Learn what to document before fixing it.",
@@ -1825,8 +1833,9 @@ export const blogPosts = [
   },
   {
     slug: "gtm-form-tracking-ga4",
+    metaTitle: "GTM Form Tracking for GA4 and Missing Events | The Web Guy",
     title: "GTM Form Tracking for GA4: Why Form Events Go Missing",
-    h1: "GTM Form Tracking for GA4: Standard Forms, AJAX Forms, and Thank-You States",
+    h1: "GTM Form Tracking for GA4, AJAX Forms and Thank-You Pages",
     meta: "Track form submissions in GA4 with Google Tag Manager by matching the method to the form: submit trigger, thank-you page, success message, or custom event.",
     eyebrow: "GTM form tracking",
     heroImageSlug: "blog-tracking-scripts-pixels-broken",
@@ -1916,8 +1925,9 @@ export const blogPosts = [
   },
   {
     slug: "google-ads-conversion-tracking-not-working",
+    metaTitle: "Fix Google Ads Conversion Tracking | The Web Guy",
     title: "Google Ads Conversion Tracking Not Working? Check the Full Path",
-    h1: "Google Ads Conversion Tracking Not Working? Start With the Click-to-Conversion Path",
+    h1: "Google Ads Conversion Tracking From Click to Conversion",
     meta: "Troubleshoot Google Ads conversion tracking problems from landing page to tag firing, redirects, GA4 imports, thank-you pages, and duplicate events.",
     eyebrow: "Google Ads conversions",
     heroImageSlug: "blog-tracking-scripts-pixels-broken",
@@ -2002,8 +2012,9 @@ export const blogPosts = [
   },
   {
     slug: "ai-built-website-not-ready-to-launch",
+    metaTitle: "AI Website Cleanup Checklist Before Launch | The Web Guy",
     title: "AI-Built Website Not Ready to Launch? Cleanup Checklist",
-    h1: "AI-Built Website Not Ready to Launch? Check the Boring Parts AI Often Skips",
+    h1: "AI Website Launch Checklist for Commonly Missed Details",
     meta: "Before launching an AI-built website, check routing, forms, tracking, SEO basics, env vars, hosting, accessibility, performance, and maintainability.",
     eyebrow: "AI launch cleanup",
     heroImageSlug: "service-ai-built-website-cleanup",
@@ -2090,10 +2101,11 @@ export const blogPosts = [
   },
   {
     "slug": "topological-relevance-vector-seo",
+    "metaTitle": "Topological Relevance and Search Visibility | The Web Guy",
     "informational": true,
     "title": "Topological Relevance: What TopoRank Reveals About Search Visibility",
     "meta": "A TopoRank case study connecting page meaning, internal links and observed Search Console queries to practical search visibility opportunities.",
-    "h1": "How topological relevance connects your pages to the searches that matter",
+    "h1": "How topological relevance connects pages to search queries",
     "eyebrow": "TopoRank case study",
     "heroImageSlug": "skill-crawl-analysis-internal-linking",
     "summary": "Six pages and their observed search queries reveal how meaning, intent and internal links shape a page’s relationship to search language.",

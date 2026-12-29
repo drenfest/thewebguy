@@ -117,14 +117,14 @@
 
 <Seo
   title="Technical Web Skills Behind The Web Guy"
-  description="Explore the practical production skills behind The Web Guy, including WordPress engineering, Shopify Plus, performance, debugging, GA4/GTM, APIs, programmatic SEO, and Cloudflare support."
+  description="Explore The Web Guy’s skills in WordPress, Shopify Plus, technical SEO, web performance, production debugging, analytics and API integration."
   schema={seoSchema}
 />
 
 <main class="skills-page">
   <Hero
     eyebrow="Technical implementation skills"
-    h1="Technical Web Skills for WordPress, SEO, Tracking, APIs, and Performance"
+    h1="Web Skills for WordPress, SEO, Tracking, APIs and Performance"
     intro="These are practical production skills used to fix, stabilize, speed up, automate, measure, and improve websites. They support website fixes, improvements, and launch reviews."
     cta="Send a Technical Issue"
     image={staticHeroImages.skills}

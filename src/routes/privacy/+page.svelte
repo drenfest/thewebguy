@@ -25,7 +25,7 @@
 </script>
 
 <Seo
-  title="Privacy Policy | The Web Guy"
+  title="Website Privacy and Contact Data Policy | The Web Guy"
   description="Privacy Policy for The Web Guy, including contact form data, analytics, Gmail API email delivery, and how website support requests are handled."
   schema={seoSchema}
 />
