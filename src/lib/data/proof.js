@@ -365,6 +365,10 @@ export const skillProofBySlug = {
     subsections: true,
     items: [
       {
+        label: "Extend the form plugin or build a custom one?",
+        copy: "Say your team needs to resend a lead after the CRM goes offline. If the form plugin saves each entry and offers a way to retry delivery, I’d start there. A custom WordPress plugin makes sense when staff need a shared queue, permission to retry specific entries and a history of each attempt. Either way, I’d check that retrying a completed entry leaves just one lead in the CRM."
+      },
+      {
         label: "Form submissions delivered through a queue",
         copy: "Built a PHP plugin that receives saved Fluent Forms submissions, maps fields to an external CRM, and queues delivery for WordPress's scheduler. The admin settings support separate form mappings, credentials, and a recorded delivery outcome. A live submission was accepted by the receiving API."
       },
@@ -494,6 +498,10 @@ export const locationProofBySlug = {
       {
         label: "Service pages that connect search visits to inquiries",
         copy: "A service page needs to make the business, service, and coverage area clear, then give visitors a working route to a call or quote. I can tighten the page structure, connect related services, repair broken links and redirects, and check the form or call-button tracking. The work addresses the website problems between finding the page and contacting the business."
+      },
+      {
+        label: "Which page should a Freeport driver find for brake repair?",
+        copy: "Suppose a Freeport shop has a brake repair page, but Google sends people to its general services list. I’d compare the two pages in Search Console, link directly to brake repair from the list and check that a driver can request an estimate on a phone. Then I’d track which page shows up for brake repair searches and how many estimate requests come through it."
       }
     ]
   },
@@ -536,6 +544,10 @@ export const locationProofBySlug = {
       {
         label: "Fix the page and the path to a lead",
         copy: "A slow service page, a broken mobile menu, or an untracked quote form can undermine an otherwise useful website. I work through the affected template, scripts, links, and form behavior so the repair addresses how visitors use the site. WordPress, front-end code, and measurement can be handled together when the same problem crosses those systems."
+      },
+      {
+        label: "From a Janesville service search to an estimate",
+        copy: "Imagine a homeowner finds a Janesville contractor’s window replacement page. The page shows finished projects, but the only way to ask for a price is through the main menu. I’d check which searches bring people there, explain what the estimate covers beside the photos and put a request button within reach on mobile. Then I’d verify that a test request reaches the estimator with the service already identified."
       }
     ]
   },

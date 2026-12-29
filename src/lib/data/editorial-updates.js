@@ -300,7 +300,13 @@ export function applyEditorialService(source) {
       service.audienceHeading = "Give one repair a clear finish line";
       service.audience = "For a specific page, control, or feature that no longer does what you need. The request can stay focused on that behavior, with investigation agreed separately when the cause is still unknown.";
       service.intake = "Send the affected URL, the steps that show the issue, and what should happen instead. Include your device or login state if it changes the result, the last known working state, and any deadline.";
-      service.sections = [{h2:"Define what should work after the repair",cards:[
+      service.sections = [{h2:"Define what should work after the repair",
+        afterHeading: "How to check a repaired booking button",
+        afterParagraphs: [
+          "Suppose the Book an Appointment button opens the calendar while you’re signed in to WordPress, but does nothing for visitors. Send the page URL and tell me which calendar should open.",
+          "To check the fix, open the public page in a private window on your phone and computer. Tap the button and choose an available date. If the right calendar opens and shows the times for that date, you can verify the repair without making a booking."
+        ],
+        cards:[
         ["A page that displays correctly","Identify the clipped text, missing section, broken layout, or phone viewport. Check the same page and screen state after the approved change."],
         ["A control that completes its action","Describe the button, menu, form, or widget and its expected next step. A changed appearance alone does not establish that the action works."],
         ["A result you can review","Agree the affected behavior, acceptance checks, and reviewer. If the first finding calls for a larger repair, review that scope before adding work."]
@@ -417,6 +423,10 @@ export function applyEditorialService(source) {
       ];
       break;
     case "website-fixes":
+      service.sections = service.sections.map(section => section.h2 === "Common website fixes" ? {
+        ...section,
+        intro: "“On my phone, the menu covers the Submit button on the quote form.” That’s enough detail to start a repair request. If closing the menu lets the form send, I’ll check what’s blocking the button. If the button responds but the form keeps spinning, I’ll trace where the submission stops."
+      } : section);
       replace(/Where broken-site fixes usually lead/, "Start with a reproducible symptom", sections["Second troubleshooting-route paragraph"]);
       service.sections = service.sections.filter(section => !/^(Send the URL and the problem|Website fix triage path|Start with a reproducible symptom|The person to send annoying website problems to)$/.test(section.h2));
       service.evidenceSlugs = ["repaired-recaptcha-loading-without-disabling-page-optimization", "fixed-wordpress-critical-error-caused-cache-plugin"];
