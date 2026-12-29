@@ -36,10 +36,16 @@ function logGmailOauthSetupLink() {
 logGmailOauthSetupLink();
 
 export async function handle({ event, resolve }) {
+  // Apply the same policy when the host starts the adapter directly with node build.
+  const headers = {
+    "Strict-Transport-Security": "max-age=31536000",
+    "X-Content-Type-Options": "nosniff"
+  };
   const legacyPath = `${event.url.pathname.replace(/\/+$/, "")}/`;
   const canonicalPath = aiDevelopmentRedirects[legacyPath];
   if (canonicalPath) {
-    return new Response(null, { status: 301, headers: { location: `${canonicalPath}${event.url.search}` } });
+    return new Response(null, { status: 301, headers: { ...headers, location: `${canonicalPath}${event.url.search}` } });
   }
+  event.setHeaders(headers);
   return resolve(event);
 }
