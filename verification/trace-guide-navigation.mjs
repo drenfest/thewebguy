@@ -12,7 +12,7 @@ if (build.source.hash !== source.hash) throw new Error('Fresh build required');
 const dir = path.join(evidenceRoot, 'guide-navigation-trace', new Date().toISOString().replaceAll(':', '-'));
 await mkdir(dir, { recursive: true });
 const origin = 'http://127.0.0.1:4287';
-const server = spawn(process.execPath, ['tests/verification/server.mjs'], { cwd: root, windowsHide: true, env: { ...cleanEnv(), NODE_ENV: 'production', PORT: '4287', ORIGIN: origin, PUBLIC_SITE_URL: 'https://thewebguy.app', PUBLIC_TAWK_ENABLED: 'false', PUBLIC_GA_MEASUREMENT_ID: '' } });
+const server = spawn(process.execPath, ['tests/verification/server.mjs'], { cwd: root, windowsHide: true, env: { ...cleanEnv(), NODE_ENV: 'production', PORT: '4287', ORIGIN: origin, PUBLIC_SITE_URL: 'https://thewebguy.app', PUBLIC_GA_MEASUREMENT_ID: '' } });
 const events = [], phases = new WeakMap();
 try {
   await new Promise((resolve, reject) => {

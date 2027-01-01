@@ -313,13 +313,6 @@ export function trackEvent(eventName, params = {}) {
   if (eventName === "site_search") {
     params = { search_term_length: params.search_term_length, search_results_count: params.search_results_count, search_category: category(params.search_term) };
   }
-  if (eventName === "live_chat_event") {
-    const action = params.chat_action;
-    if (["maximized", "custom_intake_submitted", "started", "visitor_message", "offline_form_submitted"].includes(action)) {
-      signal(emit, "contact", 4);
-      step(emit, "chat", action === "maximized" ? "intent" : action);
-    }
-  }
   if (eventName === "contact_form_start" || eventName === "contact_form_submit") {
     const channel = formChannel(params.selected_service, params.work_type, params.source_cta);
     params = { ...params, funnel_channel: channel };

@@ -1,7 +1,7 @@
 // @ts-check
 import { category, routeSignal, safeStorage, stage } from "./commercial.js";
 
-/** @typedef {'journey_entry'|'journey_qualified'|'journey_engaged'|'journey_inquiry'|'cta_seen_click'|'cta_seen_lead'|'page_view'|'section_view'|'scroll_depth'|'faq_open'|'faq_question_asked'|'faq_question_rejected'|'site_search'|'site_search_result_click'|'internal_link_click'|'outbound_link_click'|'contact_intent'|'cta_click'|'cta_impression'|'cta_interaction'|'cta_lead'|'button_click'|'form_submit_click'|'form_field_focus'|'contact_event'|'contact_form_start'|'contact_form_select'|'contact_form_submit'|'contact_form_success'|'contact_form_error'|'contact_form_abandon'|'generate_lead'|'live_chat_event'|'exit_intent_prompt_view'|'exit_intent_prompt_close'|'exit_intent_feedback'|'commercial_stage'|'service_interest'|'funnel_step'|'active_read'|'page_exit'|'traffic_segment'|'return_visit'|'pricing_interaction'|'work_example_view'|'page_transition'} EventName */
+/** @typedef {'journey_entry'|'journey_qualified'|'journey_engaged'|'journey_inquiry'|'cta_seen_click'|'cta_seen_lead'|'page_view'|'section_view'|'scroll_depth'|'faq_open'|'faq_question_asked'|'faq_question_rejected'|'site_search'|'site_search_result_click'|'internal_link_click'|'outbound_link_click'|'contact_intent'|'cta_click'|'cta_impression'|'cta_interaction'|'cta_lead'|'button_click'|'form_submit_click'|'form_field_focus'|'contact_event'|'contact_form_start'|'contact_form_select'|'contact_form_submit'|'contact_form_success'|'contact_form_error'|'contact_form_abandon'|'generate_lead'|'exit_intent_prompt_view'|'exit_intent_prompt_close'|'exit_intent_feedback'|'commercial_stage'|'service_interest'|'funnel_step'|'active_read'|'page_exit'|'traffic_segment'|'return_visit'|'pricing_interaction'|'work_example_view'|'page_transition'} EventName */
 /** @typedef {Record<string, string|number|boolean|null|undefined>} Parameters */
 /** @typedef {(name:EventName, params:Parameters)=>void} Emit */
 
@@ -163,10 +163,10 @@ export function arrival(emit, path, segment) {
 
 /** @param {EventName} name @param {Parameters} params */
 export function acceptEvent(name, params) {
-  const key = [name, params.form_id, params.chat_action, params.field_name, params.faq_question,
+  const key = [name, params.form_id, params.field_name, params.faq_question,
     params.cta_id, params.destination_path, params.button_area, params.button_text, params.contact_action].join("|");
-  const max = name === "live_chat_event" || name === "form_field_focus" ? 1 : name === "site_search" ? 5 : 3;
-  if (!/click$|^contact_intent$|^form_field_focus$|^faq_open$|^site_search|^contact_form_select$|^live_chat_event$/.test(name)) return true;
+  const max = name === "form_field_focus" ? 1 : name === "site_search" ? 5 : 3;
+  if (!/click$|^contact_intent$|^form_field_focus$|^faq_open$|^site_search|^contact_form_select$/.test(name)) return true;
   const count = counts.get(key) || 0;
   if (count >= max) return false;
   counts.set(key, count + 1);
@@ -188,7 +188,7 @@ export function rememberCta(cta) {
 export function ctaContext(element, area, path) {
   const href = element.getAttribute("href") || "";
   if (href && /^(javascript|data|blob):/i.test(href.trim())) return;
-  if (!href && !element.matches("form.contact-form button[type=submit],.live-chat-preview-button,[data-cta-id],[data-cta-type]")) return;
+  if (!href && !element.matches("form.contact-form button[type=submit],[data-cta-id],[data-cta-type]")) return;
   let url;
   try { url = new URL(href, window.location.href); } catch { return; }
   const section = element.closest("section, header, footer, nav, form");
@@ -200,7 +200,6 @@ export function ctaContext(element, area, path) {
   if (!type) {
     if (url.protocol === "tel:") type = "phone";
     else if (url.protocol === "mailto:") type = "email";
-    else if (element.matches(".live-chat-preview-button")) type = "chat";
     else if (/calendly\.com$|cal\.com$/.test(url.hostname) || /^\/(book|schedule)\//.test(url.pathname)) type = "appointment";
     else if (element.matches("form.contact-form button[type=submit]")) type = "submit";
     else if (url.origin === window.location.origin && (/^\/contact\/?$/.test(url.pathname) || url.hash === "#request-form")) type = "contact";

@@ -16,9 +16,11 @@ try {
   const page = await browser.newPage({viewport:{width:1280,height:840}});
   const errors = [];
   const network = [];
+  const chatRequests = [];
   page.on("pageerror",error=>errors.push(error.message));
   await page.route("**/*",route=>{
     const url = new URL(route.request().url());
+    if (/(^|\.)tawk\.to$/.test(url.hostname)) chatRequests.push(url.hostname);
     if (url.origin === root.origin && !url.pathname.startsWith("/api/")) return route.continue();
     if (url.hostname==="www.googletagmanager.com") {
       network.push(url.pathname);
@@ -62,6 +64,10 @@ try {
   assert.equal(steps.filter(s=>s.funnel_step==="start").length,1);
   assert.equal((await events("journey_entry")).length,1);
   assert(!JSON.stringify(views).includes("private"));
+  // The previous widget loaded on an idle callback after the five-second layout delay.
+  await page.waitForTimeout(7600);
+  assert.deepEqual(chatRequests, []);
+  assert.equal(await page.locator('.live-chat-preview, iframe[src*="tawk.to"]').count(), 0);
   assert.deepEqual(errors,[]);
   const declined = await browser.newPage();
   await declined.route("**/*",route=>new URL(route.request().url()).origin===root.origin ? route.continue() : route.abort());

@@ -18,7 +18,7 @@ function requireBranch() {
 }
 async function runNode(args, logFile) {
   const output = [];
-  const child = spawn(process.execPath, args, { cwd: root, env: { ...cleanEnv(), PUBLIC_SITE_URL: 'https://thewebguy.app', PUBLIC_TAWK_ENABLED: 'false', PUBLIC_GA_MEASUREMENT_ID: '', NODE_ENV: 'production' }, windowsHide: true });
+  const child = spawn(process.execPath, args, { cwd: root, env: { ...cleanEnv(), PUBLIC_SITE_URL: 'https://thewebguy.app', PUBLIC_GA_MEASUREMENT_ID: '', NODE_ENV: 'production' }, windowsHide: true });
   child.stdout.on('data', data => { process.stdout.write(data); output.push(data); });
   child.stderr.on('data', data => { process.stderr.write(data); output.push(data); });
   const code = await new Promise((resolve, reject) => { child.on('error', reject); child.on('exit', resolve); });
@@ -39,7 +39,7 @@ async function startServer() {
   // A constant origin is part of equivalent-condition verification. Fail if occupied.
   const origin = 'http://127.0.0.1:4287';
   const child = spawn(process.execPath, ['tests/verification/server.mjs'], { cwd: root, windowsHide: true,
-    env: { ...cleanEnv(), NODE_ENV: 'production', PORT: '4287', ORIGIN: origin, PUBLIC_SITE_URL: 'https://thewebguy.app', PUBLIC_TAWK_ENABLED: 'false', PUBLIC_GA_MEASUREMENT_ID: '' } });
+    env: { ...cleanEnv(), NODE_ENV: 'production', PORT: '4287', ORIGIN: origin, PUBLIC_SITE_URL: 'https://thewebguy.app', PUBLIC_GA_MEASUREMENT_ID: '' } });
   let ready = false;
   child.stderr.on('data', data => process.stderr.write(data));
   await new Promise((resolve, reject) => {

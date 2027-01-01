@@ -21,7 +21,7 @@ export const performanceProfile = {
   screenEmulation: { mobile: true, width: 390, height: 844, deviceScaleFactor: 1, disabled: false },
   throttling: { rttMs: 150, throughputKbps: 1638.4, requestLatencyMs: 562.5, downloadThroughputKbps: 1474.56, uploadThroughputKbps: 675, cpuSlowdownMultiplier: 4 },
   onlyCategories: ['performance'], disableStorageReset: false,
-  blockedUrlPatterns: ['*google-analytics.com*', '*googletagmanager.com*', '*tawk.to*', '*doubleclick.net*'],
+  blockedUrlPatterns: ['*google-analytics.com*', '*googletagmanager.com*', '*doubleclick.net*'],
   maxWaitForLoad: 30000
 };
 export const median = values => {

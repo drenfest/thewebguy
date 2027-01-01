@@ -10,7 +10,6 @@
 
   let ExitIntentPromptComponent = $state(null);
   let MotionObserverComponent = $state(null);
-  let TawkLiveChatComponent = $state(null);
   let TopologyBridgeComponent = $state(null);
   let { children } = $props();
   const isInformationalArticle = $derived(page.url.pathname.replace(/\/$/, "") === "/blog/topological-relevance-vector-seo");
@@ -55,10 +54,9 @@
     syncSeasonalSkin();
 
     async function loadDeferredLayout() {
-      const [exitIntentPrompt, motionObserver, tawkLiveChat, topologyBridge] = await Promise.all([
+      const [exitIntentPrompt, motionObserver, topologyBridge] = await Promise.all([
         import("$lib/components/ExitIntentPrompt.svelte"),
         import("$lib/components/MotionObserver.svelte"),
-        import("$lib/components/TawkLiveChat.svelte"),
         import("$lib/components/TopologyBridge.svelte")
       ]);
 
@@ -66,7 +64,6 @@
 
       ExitIntentPromptComponent = exitIntentPrompt.default;
       MotionObserverComponent = motionObserver.default;
-      TawkLiveChatComponent = tawkLiveChat.default;
       TopologyBridgeComponent = topologyBridge.default;
     }
 
@@ -99,9 +96,6 @@
 {/if}
 {#if MotionObserverComponent}
   <MotionObserverComponent />
-{/if}
-{#if TawkLiveChatComponent && !isInformationalArticle}
-  <TawkLiveChatComponent />
 {/if}
 {@render children()}
 <SeasonalLightning />

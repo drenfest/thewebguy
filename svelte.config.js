@@ -12,8 +12,8 @@ const config = {
         "base-uri": ["self"],
         "object-src": ["none"],
         "frame-ancestors": ["self"],
-        "form-action": ["self", "https://*.tawk.to"],
-        "script-src": ["self", "https://www.googletagmanager.com", "https://*.tawk.to", "https://cdn.jsdelivr.net"]
+        "form-action": ["self"],
+        "script-src": ["self", "https://www.googletagmanager.com", "https://cdn.jsdelivr.net"]
       }
     },
     alias: {

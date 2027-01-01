@@ -226,7 +226,7 @@ export const keywordLandingSpecs = [
     anchorSlug: "website-fixes",
     intent: "urgent WordPress problems where the first useful move matters more than a long proposal",
     intro:
-      "24/7 emergency intake for WordPress outages, white screens, broken checkout, failed forms, update failures, and serious production bugs. Emergency inquiries receive an initial response target within two hours through the contact form or live chat; that response target is not a two-hour repair guarantee.",
+      "24/7 emergency intake for WordPress outages, white screens, broken checkout, failed forms, update failures, and serious production bugs. Send the request through the contact form at any time. I aim to respond within two hours. Repair time depends on the issue.",
     cta: "Request Emergency WordPress Help",
     audience:
       "Use emergency support when a live WordPress problem is blocking customers, leads, orders, access, or a business-critical page. Send the affected URL, the visible symptom, when it started, and any recent update, deployment, plugin, theme, PHP, hosting, or code change.",
@@ -248,7 +248,7 @@ export const keywordLandingSpecs = [
       {
         h2: "Emergency intake and response expectations",
         cards: [
-          ["24/7 emergency intake", "Send an emergency request at any time through the existing contact form or live chat."],
+          ["24/7 emergency intake", "Use the contact form to send an emergency request at any time."],
           ["Two-hour emergency response target", "Emergency inquiries target an initial response within two hours so the problem, access, and next safe step can be assessed."],
           ["Standard working hours", "Standard business hours are Monday through Friday, 9:00 AM–7:00 PM Central Time."],
           ["General inquiry response target", "Non-emergency inquiries target a response within 24 hours."],

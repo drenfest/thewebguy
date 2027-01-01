@@ -20,7 +20,7 @@ A first visit starts at zero. A returning browser with a permitted first touch l
 | At least 15 seconds of active reading | 1 |
 | At least 15 seconds of active reading on a service or skill page | 1 additional |
 | Form selection | 1 |
-| Contact action or supported chat interaction | 4 |
+| Contact action | 4 |
 | Form start or attempt | 5 |
 | Verified inquiry | Sets conversion directly |
 
@@ -41,7 +41,7 @@ Service categories follow the first matching route or coded selection. White-lab
 | Links and buttons | `internal_link_click`, `outbound_link_click`, `contact_intent`, `cta_click`, `button_click`, `form_submit_click` | Destination path, area, role and button type |
 | Visible CTA and activation | `cta_impression`, `cta_interaction`, `cta_seen_click`, `cta_lead`, `cta_seen_lead` | ID, type, placement, section, page and service |
 | Form activity | `contact_form_start`, `form_field_focus`, `contact_form_select`, `contact_form_submit`, `contact_form_error`, `contact_form_abandon`, `contact_form_success` | Form and field IDs, step, service category and route |
-| Channel milestones | `funnel_step`, `contact_event`, `live_chat_event`, `generate_lead`, `journey_inquiry` | Funnel channel and step, form, page and coded action |
+| Channel milestones | `funnel_step`, `contact_event`, `generate_lead`, `journey_inquiry` | Funnel channel and step, form, page and coded action |
 | Exit prompt and quality | `exit_intent_prompt_view`, `exit_intent_prompt_close`, `exit_intent_feedback`, `traffic_segment` | Coded feedback and technical or behavioral segment |
 
 GA4 reporting uses the event dimensions `intent_stage`, `service_category`, `traffic_segment`, `funnel_channel`, `funnel_step`, `cta_id`, `cta_page`, `cta_placement`, `entry_path` and `entry_channel`. Use the event-scoped names for HUD. Prior visits may lack these fields. HUD checks availability and displays missing coverage.

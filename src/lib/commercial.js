@@ -1,6 +1,6 @@
 // @ts-check
 /** @typedef {'informational'|'exploratory'|'high_intent'|'conversion'} IntentStage */
-/** @typedef {'contact'|'estimate'|'agency'|'chat'|'phone'|'appointment'|'email'} Channel */
+/** @typedef {'contact'|'estimate'|'agency'|'phone'|'appointment'|'email'} Channel */
 
 const interests = [
   ["white_label", /white[- ]label/],
