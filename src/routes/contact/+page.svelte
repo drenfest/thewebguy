@@ -9,7 +9,7 @@
   import { afterNavigate, beforeNavigate } from "$app/navigation";
   import { page } from "$app/state";
   import { onMount, tick } from "svelte";
-  import { journeySnapshot, trackContactEvent, trackEvent } from "$lib/analytics.js";
+  import { inquiryAttribution, verifiedInquiry, journeySnapshot, trackContactEvent, trackEvent } from "$lib/analytics.js";
   import { contactSourceType } from "$lib/contact-context.js";
   import { locationPages, servicePages, skillPages } from "$lib/data/content.js";
   import { staticHeroImages } from "$lib/data/hero-images.js";
@@ -319,7 +319,8 @@
     status = { type: "loading", message: "Sending your request…" };
 
     ensureContactSourceContext(page.url);
-    const formData = { ...contactState.draft, websiteCompany: botTrap, formLoadedAt };
+    const attribution = inquiryAttribution(contactState.draft.service, contactState.draft.workType, contactState.draft.sourceCta);
+    const formData = { ...contactState.draft, websiteCompany: botTrap, formLoadedAt, attribution };
     const trackingPayload = contactTrackingPayload(formData);
     let responseStatus = "network";
     trackEvent("contact_form_submit", { ...trackingPayload, ...journeySnapshot() });
@@ -348,7 +349,7 @@
 
       trackEvent("contact_form_success", { ...trackingPayload, response_status: responseStatus, ...journeySnapshot() });
       trackContactEvent("contact_form_success", { ...trackingPayload, response_status: responseStatus, ...journeySnapshot() });
-      trackEvent("generate_lead", { ...trackingPayload, response_status: responseStatus, ...journeySnapshot() });
+      verifiedInquiry(result, { ...trackingPayload, response_status: responseStatus, ...journeySnapshot() }, attribution);
       status = { type: "success", message: "Your request was submitted. Thank you for sharing the details. I will review the request and follow up about the next step." };
       return { ok: true, message: status.message };
     } catch (error) {

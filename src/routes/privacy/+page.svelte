@@ -25,7 +25,7 @@
 </script>
 
 <Seo
-  title="Website Privacy and Contact Data Policy | The Web Guy"
+  title="Privacy Policy | The Web Guy"
   description="Privacy Policy for The Web Guy, including contact form data, analytics, Gmail API email delivery, and how website support requests are handled."
   schema={seoSchema}
 />
@@ -86,8 +86,9 @@
   <section class="section split-section section-effect section-effect--grid section-effect--low">
     <div>
       <SectionHeading eyebrow="Analytics" h2="Website usage data" />
-      <p class="wide-copy">The site may use Google Analytics 4 to understand how visitors use the site, which pages are viewed, which links or calls to action are clicked, FAQ interactions, FAQ questions submitted through the ask-a-question form, scroll depth, site search, and broad contact form interaction events.</p>
-      <p class="wide-copy">Analytics events are designed to avoid private contact form content. Names, email addresses, website URLs, and detailed contact request message text are not intentionally sent to analytics. FAQ question text and site search terms may be sent to analytics so unanswered questions and content gaps can be reviewed.</p>
+      <p class="wide-copy" id="analytics">With your permission, Google Analytics measures pages viewed, active reading time, search and FAQ interactions, and inquiry steps. Your browser can remember the first campaign and landing page for 90 days. With an inquiry, campaign and page context can help me understand which services and links brought you here.</p>
+      <p class="wide-copy">I use activity to estimate interest in services. Analytics excludes contact details, your messages, FAQ submissions and search text. You can withdraw permission at any time. A Global Privacy Control signal turns analytics off.</p>
+      <button type="button" class="button" data-analytics-settings onclick={() => window.dispatchEvent(new Event("twg:analytics-settings"))}>Manage analytics preferences</button>
     </div>
     <div>
       <SectionHeading eyebrow="Technical data" h2="Hosting, logs, and browser behavior" />

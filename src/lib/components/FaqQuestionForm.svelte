@@ -64,7 +64,6 @@
 
       const suggestedContentType = contentSuggestion(trimmedQuestion);
       trackEvent("faq_question_asked", {
-        faq_question_text: trimmedQuestion,
         faq_question_length: trimmedQuestion.length,
         faq_question_length_bucket: questionBucket(trimmedQuestion),
         suggested_content_type: suggestedContentType,
@@ -84,7 +83,7 @@
       trackEvent("faq_question_rejected", {
         asked_on_page_path: window.location.pathname,
         asked_from_context: context,
-        error_message: error.message || "unknown"
+        error_type: "request_failed"
       });
       status = { type: "error", message: error.message || "The question could not be sent. Please try again." };
     }

@@ -235,9 +235,9 @@
 
   function handleSearchResultClick(result, index) {
     trackEvent("site_search_result_click", {
-      search_term: searchQuery.trim(),
+      search_term_length: searchQuery.trim().length,
       search_result_title: result.title,
-      search_result_url: result.href,
+
       search_result_type: result.type,
       search_result_position: index + 1
     });

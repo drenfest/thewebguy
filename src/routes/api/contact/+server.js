@@ -1,4 +1,5 @@
 import net from "node:net";
+import { randomUUID } from "node:crypto";
 import tls from "node:tls";
 import { json } from "@sveltejs/kit";
 import { env } from "$env/dynamic/private";
@@ -525,6 +526,21 @@ function clientOpsConfigured(config) {
   return Boolean(config.url && config.serviceToken && config.intakeSecret);
 }
 
+function commercialMetadata(raw) {
+  if (raw?.consent !== true) return {};
+  const code = value => typeof value === "string" && /^[a-z][a-z0-9._-]{0,95}$/i.test(value) && !/\d{7}/.test(value) ? value : undefined;
+  const path = value => typeof value === "string" && /^\/(?!\/)[a-z0-9/-]{0,110}$/i.test(value) && !/\d{7}/.test(value) ? value : undefined;
+  const touch = item => ({
+    channel: code(item?.channel), source: code(item?.source), medium: code(item?.medium),
+    campaign: code(item?.campaign), path: path(item?.path)
+  });
+  return {
+    first: touch(raw.first), session: touch(raw.session), channel: code(raw.channel),
+    service: code(raw.service), cta: code(raw.cta?.cta_id), placement: code(raw.cta?.cta_placement),
+    ctaPage: path(raw.cta?.cta_page)
+  };
+}
+
 async function sendClientOpsLead(contactRequest, idempotencyKey) {
   const config = clientOpsConfig();
   if (!clientOpsConfigured(config)) {
@@ -557,7 +573,8 @@ async function sendClientOpsLead(contactRequest, idempotencyKey) {
         sourcePagePath: contactRequest.sourcePagePath,
         sourcePageTitle: contactRequest.sourcePageTitle,
         sourcePageType: contactRequest.sourcePageType,
-        sourceCta: contactRequest.sourceCta
+        sourceCta: contactRequest.sourceCta,
+        commercial: contactRequest.commercial
       }
     })
   });
@@ -632,6 +649,9 @@ export async function POST({ request, getClientAddress }) {
     return json({ message: "This request was already received. Please wait before sending it again." }, { status: 409 });
   }
 
+  // The random correlation ID never leaves the private intake path.
+  const submissionId = randomUUID();
+  const commercial = { ...commercialMetadata(payload.attribution), submissionId };
   const subjectContext = normalized.sourcePageTitle || normalized.service || normalized.skill || normalized.location || "The Web Guy";
   const subjectText = `Website work request - ${cleanHeader(subjectContext).slice(0, 96)}`;
   const bodyText = buildTextEmail(normalized);
@@ -666,12 +686,13 @@ export async function POST({ request, getClientAddress }) {
         html: bodyHtml
       });
 
-      const clientOps = await recordClientOpsLead(normalized, `contact-${hashValue(duplicateKey)}`);
+      const clientOps = await recordClientOpsLead({ ...normalized, commercial }, `contact-${hashValue(duplicateKey)}`);
 
       return json({
         ok: true,
         mode: "gmail-api-email",
         clientOps: clientOps.status,
+        receipt: submissionId,
         request: normalized
       });
     } catch (error) {
@@ -706,12 +727,13 @@ export async function POST({ request, getClientAddress }) {
       html: bodyHtml
     });
 
-    const clientOps = await recordClientOpsLead(normalized, `contact-${hashValue(duplicateKey)}`);
+    const clientOps = await recordClientOpsLead({ ...normalized, commercial }, `contact-${hashValue(duplicateKey)}`);
 
     return json({
       ok: true,
       mode: "smtp-email",
       clientOps: clientOps.status,
+      receipt: submissionId,
       request: normalized
     });
   } catch (error) {

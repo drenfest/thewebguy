@@ -1,7 +1,8 @@
 <script>
+  import { formChannel as inquiryChannel } from "$lib/commercial.js";
   import { onMount, tick } from "svelte";
   import RequestSignal from "./RequestSignal.svelte";
-  import { journeySnapshot, trackContactEvent, trackEvent } from "$lib/analytics.js";
+  import { inquiryAttribution, verifiedInquiry, journeySnapshot, trackContactEvent, trackEvent } from "$lib/analytics.js";
   import { inquiryTool, registerWebMcpTools, waitForContactFormAge } from "$lib/webmcp.js";
 
   let {
@@ -89,8 +90,10 @@
 
     startForm();
     status = { type: "loading", message: "Sending your request..." };
+    const attribution = inquiryAttribution(service, workType, cta);
     const payload = {
       ...form,
+      attribution,
       service,
       workType,
       websiteCompany: botTrap,
@@ -123,7 +126,7 @@
       status = { type: "success", message: successText };
       trackEvent("contact_form_success", analytics);
       trackContactEvent("contact_form_success", analytics);
-      trackEvent("generate_lead", analytics);
+      verifiedInquiry(result, analytics, attribution);
       return { ok: true, message: status.message };
     } catch (error) {
       status = {
@@ -150,7 +153,7 @@
     </div>
   </div>
 
-  <form class="contact-form contact-form--tight inline-lead-form" bind:this={formElement} onsubmit={submit} onfocusin={startForm}>
+  <form data-channel={inquiryChannel(service, workType, sourceCta)} class="contact-form contact-form--tight inline-lead-form" bind:this={formElement} onsubmit={submit} onfocusin={startForm}>
     <fieldset><legend>01 / Your details</legend>
     <div class="form-row">
       <label>Name<input bind:value={form.name} name="name" type="text" autocomplete="name" placeholder="Your name" required /></label>
