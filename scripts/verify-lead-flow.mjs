@@ -113,6 +113,10 @@ try {
   assert.equal(trafficSegment("thewebguy.app","ordinary browser"),"unclassified");
   assert.equal(trafficSegment("thewebguy.app","UptimeRobot"),"monitor");
   assert.equal(trafficSegment("thewebguy.app","browser",true),"automation_signal");
+  assert.equal(trafficSegment("thewebguy.app","Googlebot"),"declared_crawler");
+  assert.equal(trafficSegment("thewebguy.app","HeadlessChrome"),"automation_signal");
+  assert.equal(trafficSegment("thewebguy.app","Googlebot",false,true),"internal");
+  assert.equal(trafficSegment("staging.thewebguy.app","HeadlessChrome",true),"qa");
   assert.equal(stage(6,false),"high_intent");
   assert.equal(stage(1,true),"conversion");
   assert.notEqual(category("/services/agency-overflow/"),category("/services/wordpress-support/"));

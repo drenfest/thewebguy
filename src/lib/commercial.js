@@ -38,7 +38,9 @@ export function trafficSegment(host = "", ua = "", webdriver = false, staff = fa
   if (staff) return "internal";
   if (/^(localhost|127\.0\.0\.1|\[::1\]|(qa|staging|dev)\.)/.test(host)) return "qa";
   if (/UptimeRobot|Pingdom|StatusCake|Better Uptime/i.test(ua)) return "monitor";
-  if (webdriver || /HeadlessChrome|Lighthouse|Googlebot|bingbot|GPTBot|AhrefsBot|Screaming Frog/i.test(ua)) return "automation_signal";
+  // A self-declared crawler and an automated browser supply different evidence.
+  if (/Googlebot|bingbot|GPTBot|AhrefsBot|Screaming Frog|YandexBot|DuckDuckBot|SemrushBot/i.test(ua)) return "declared_crawler";
+  if (webdriver || /HeadlessChrome|Lighthouse/i.test(ua)) return "automation_signal";
   return "unclassified";
 }
 
